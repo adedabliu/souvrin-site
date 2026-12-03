@@ -4,16 +4,17 @@ ns={}; exec(old.split("page=head+body+js")[0],ns)
 head,js1=ns['head'],ns['js']
 base=re.search(r'^base="(.*)"$',old,re.M).group(1)
 css='''<style>
-#vsim:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px;align-items:start}
-.band:has(#vsim){padding-top:24px}
+#vsim:not([hidden]),#vart:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px;align-items:start}
+.band:has(#vsim),.band:has(#vart){padding-top:24px}
 .capa{position:sticky;top:104px;height:calc(100vh - 132px);min-height:520px;max-height:760px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.5vw,48px);background:linear-gradient(180deg,rgba(11,27,51,.05) 0%,rgba(11,27,51,.62) 50%,rgba(11,27,51,.95) 100%),url(/assets/fotos/casa-pedra.webp) 72% center/cover #0B1B33}
 .capa h1,.capa p,.capa li,.capa .mi{color:#fff}.capa .mi{color:#E3C98F}.capa h1{font-size:clamp(30px,3.6vw,48px);margin:12px 0 14px}.capa ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:15px}.capa li{border-top:1px solid rgba(201,169,106,.45);padding-top:10px}
-@media(max-width:940px){#vsim:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.capa{position:static;height:auto;min-height:420px;max-height:none}}
-#vsim .col{margin:0;max-width:640px;width:100%;justify-self:center}
+.capa.casal{background:linear-gradient(180deg,rgba(11,27,51,0) 38%,rgba(11,27,51,.72) 66%,rgba(11,27,51,.95) 100%),url(/assets/fotos/hero-casal.webp) 50% 20%/cover #0B1B33}.capa.casal h1{font-size:clamp(28px,3vw,40px)}
+@media(max-width:940px){.capa.casal{min-height:560px;background-position:50% 0}#vsim:not([hidden]),#vart:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.capa{position:static;height:auto;min-height:420px;max-height:none}}
+#vsim .col,#vart .col{margin:0;max-width:640px;width:100%;justify-self:center}
 .col{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.pn[hidden]{display:none!important}
 .bar{display:grid;gap:5px;font-size:13px;color:var(--body)}.bar div{display:flex;justify-content:space-between;gap:10px}.bar b{color:var(--navy);white-space:nowrap}.bar i{display:block;height:12px;border-radius:6px;background:#C4C9D2}.bar.me i{background:var(--cob)}.bar.me span{font-weight:700;color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--navy)}
-svg{width:100%;height:auto}.amz{border:1px solid var(--ouro);background:#FBF6EA;border-radius:14px;padding:14px 16px;display:grid;gap:6px}.amz p{color:var(--navy);font-size:15px}.foto{width:100%;height:clamp(260px,56vw,360px);object-fit:cover;object-position:50% 18%;border-radius:20px;background:var(--line)}.leia{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--navy);font-size:15px;text-decoration:none}.leia span{color:var(--cob)}.art h2{font-size:24px;margin:26px 0 10px}.art p,.art li{color:var(--body);margin-bottom:10px}.art ul,.art ol{padding-left:20px}
+svg{width:100%;height:auto}.amz{border:1px solid var(--ouro);background:#FBF6EA;border-radius:14px;padding:14px 16px;display:grid;gap:6px}.amz p{color:var(--navy);font-size:15px}.leia{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--navy);font-size:15px;text-decoration:none}.leia span{color:var(--cob)}.art h2{font-size:24px;margin:26px 0 10px}.art p,.art li{color:var(--body);margin-bottom:10px}.art ul,.art ol{padding-left:20px}
 </style>'''
 # motor de cálculo único para as duas páginas
 core=js1[js1.index("const num="):js1.index("function prazos(){")]
@@ -65,9 +66,8 @@ sim_view='''<div id="vsim"><div class="capa"><span class="mi">Simulador</span><h
 md=open(glob.glob('*simulador-souvrin.md')[0]).read()
 md=re.sub(r'^---.*?---\s*','',md,flags=re.S)
 md=md.replace('são **estimativas da Souvrin**','são **estimativas da Souvrin**')
-art_view='''<div id="vart" class="col">
-<img class="foto" src="https://www.souvrin.com.br/assets/fotos/hero-casal.webp" alt="Casal em casa">
-<div class="head"><span class="mi">Sua proposta</span><h1 style="font-size:clamp(28px,4.6vw,44px);margin-top:12px">Existe uma forma de usar o patrimônio sem abrir mão dele</h1><p class="lead" id="intro"></p></div>
+art_view='''<div id="vart"><div class="capa casal" role="img" aria-label="Casal em casa"><span class="mi">Sua proposta</span><h1>Existe uma forma de usar o patrimônio sem abrir mão dele</h1><p id="intro"></p></div>
+<div class="col">
 <section class="pn"><h2 style="font-size:24px">Como fica para você</h2><div id="resumo"></div><p>O imóvel continua com você, em uso, enquanto o crédito trabalha pelo seu objetivo: empresa, família, sucessão ou uma nova oportunidade.</p></section>
 <section class="pn"><h2 style="font-size:24px">Você decide o prazo</h2><div class="amz" id="amz2"></div><div class="tb"><table id="tam"></table></div><p class="nt">Valores aproximados, sem contar a inflação. Valem as regras do contrato.</p></section>
 <section class="pn"><h2 style="font-size:24px">A parcela em outras opções</h2><div id="tc2" style="display:grid;gap:14px"></div><p class="nt" id="nc"></p></section>
@@ -75,7 +75,7 @@ art_view='''<div id="vart" class="col">
 <details><summary>Custos e condições em detalhe</summary><div class="adv"><div id="det"></div><div id="comp"></div><div class="tb"><table id="tp"></table></div><p class="nt" id="nipca"></p></div></details>
 <details><summary>Como calculamos</summary><div class="adv art">'''+markdown.markdown(md)+'''</div></details>
 <section class="pn"><h2 style="font-size:24px">Para entender antes de decidir</h2><div><a class="leia" href="https://www.souvrin.com.br/conteudo/home-equity-vale-a-pena/">Home equity vale a pena? Quando sim e quando não<span>→</span></a><a class="leia" href="https://www.souvrin.com.br/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/">O processo completo, etapa por etapa<span>→</span></a><a class="leia" href="https://www.souvrin.com.br/conteudo/documentos-credito-com-garantia-de-imovel/">Documentos necessários<span>→</span></a><a class="leia" href="https://www.souvrin.com.br/conteudo/avaliacao-do-imovel-estimar-valor/">Avaliação do imóvel: como estimar o valor<span>→</span></a><a class="leia" href="https://www.souvrin.com.br/conteudo/esteira-registro-em-cartorio/">Prazo do cartório para registrar a garantia<span>→</span></a></div></section>
-<a class="btn cta" id="wa2" target="_blank" rel="noopener">Agendar minha conversa reservada</a><a class="btn" id="volta">Ajustar a simulação</a>'''+aviso+'</div>'
+<a class="btn cta" id="wa2" target="_blank" rel="noopener">Agendar minha conversa reservada</a><a class="btn" id="volta">Ajustar a simulação</a>'''+aviso+'</div></div>'
 jsim=r'''const q0=le();if(q0){$('tipo').value=q0.t;$('imo').value=q0.i.toLocaleString('pt-BR');$('cred').value=q0.c.toLocaleString('pt-BR');$('tab').value=q0.s;$('mod').value=q0.m}
 function listaPrazos(pref){const t=$('tipo').value,l=prazos(CAT[t]||'res',$('mod').value),v=l.includes(pref)?pref:padrao(l);$('n').innerHTML=l.map(m=>`<option value="${m}">${m} meses</option>`).join('');$('n').value=v}
 listaPrazos(q0&&q0.n);
