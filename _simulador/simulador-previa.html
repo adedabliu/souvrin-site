@@ -107,9 +107,9 @@ let e='';if(i<1e6)e='Atendemos imóveis a partir de R$ 1 milhão.';else if(i*.3>
 $('err').textContent=e;$('res').hidden=!!e;if(e)return;if(document.activeElement!==$('rg'))$('rg').value=c;
 const q={t,i,c,n:+$('n').value,s:$('tab').value,m:$('mod').value},x=sim(q);atual=q;
 $('p1').textContent=R(x.L[0].t);
-$('chips').innerHTML=[x.n+' meses','juros a partir de '+P(x.r*100)+' ao mês'+(x.pre?'':' + IPCA'),'custo total (CET) '+P(x.cet*100)+' ao mês'].map(s=>`<span>${s}</span>`).join('');
+$('chips').innerHTML=[x.n+' meses','juros a partir de '+P(x.r*100)+' ao mês'+(x.pre?'':' + IPCA'),'custo total estimado (CET) '+P(x.cet*100)+' ao mês'].map(s=>`<span>${s}</span>`).join('');
 $('alerta').textContent=x.pre?'Taxa fixa do começo ao fim. Você continua usando o imóvel.':'A parcela acompanha a inflação (IPCA). Você continua usando o imóvel.';
-$('amz').innerHTML=destaque(q,x);
+$('amz').innerHTML=destaque(q,x)+'<p class="nt">Valores aproximados. Valem as regras do contrato.</p>';
 const b=[{nm:'Com garantia de imóvel',m:x.n,p:x.L[0].t,me:1},...x.linhas],M=Math.max(...b.map(l=>l.p));
 $('bars').innerHTML=b.map(l=>`<div class="bar${l.me?' me':''}"><div><span>${l.nm} (${l.m?l.m+'x':'só os juros'})</span><b>${R(l.p)}</b></div><i style="width:${Math.max(3,l.p/M*100)}%"></i></div>`).join('');
 $('nbar').textContent='Prazos diferentes. Prazo maior reduz a parcela e aumenta o custo total.';
@@ -124,7 +124,7 @@ const pts=a=>a.map((v,k)=>(k/(n-1)*W).toFixed(1)+','+(H-v/M*H).toFixed(1)).join(
 return `<svg viewBox="0 -4 ${W} ${H+22}" role="img" aria-label="Ilustração: renda corrigida pela inflação e parcela ao longo do contrato"><polygon fill="#F3EBDA" points="0,${H} ${pts(parc)} ${W},${H}"/><polyline fill="none" stroke="#0B1B33" stroke-width="2.5" points="${pts(renda)}"/><polyline fill="none" stroke="#8A6A2C" stroke-width="2.5" points="${pts(parc)}"/><line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#E8E4DC"/><text x="0" y="${H+14}" font-size="10" fill="#5F6B7C">hoje</text><text x="${W}" y="${H+14}" font-size="10" fill="#5F6B7C" text-anchor="end">mês ${n}</text></svg><p class="nt"><b style="color:#0B1B33">━ Sua renda</b>, se acompanhar a inflação<br><b style="color:#8A6A2C">━ Parcela</b>${x.pre?', com taxa fixa':', atualizada pelo IPCA'}<br>Ilustração, não é previsão de renda.</p>`}
 function artigo(){const lido=le(),q=lido||{t:'casa',i:2e6,c:6e5,s:'Price',m:'pos'},x=sim(q);
 $('intro').textContent=(lido?'Pensada a partir da sua simulação: ':'Um exemplo: ')+`${R(q.c)} com garantia de um imóvel de ${R(q.i)}.`;
-$('resumo').innerHTML=kv([['Você recebe cerca de',R(x.liq)],['Começa pagando',R(x.L[0].t)+' por mês'],['Em até',x.n+' meses'],['Juros a partir de',P(x.r*100)+' ao mês'+(x.pre?'':' + IPCA')],['Custo total (CET)',P(x.cet*100)+' ao mês']]);
+$('resumo').innerHTML=kv([['Você recebe cerca de',R(x.liq)],['Começa pagando',R(x.L[0].t)+' por mês'],['Em até',x.n+' meses'],['Juros a partir de',P(x.r*100)+' ao mês'+(x.pre?'':' + IPCA')],['Custo total estimado (CET)',P(x.cet*100)+' ao mês']]);
 const k=cortes(q,x);$('amz2').innerHTML=destaque(q,x);
 $('tam').innerHTML='<tr><th>Se você antecipar</th><th>Termina antes</th><th>Economia</th></tr>'+k.uma.map(y=>`<tr><td>1 parcela no mês ${y.m}</td><td>${y.menos} ${y.menos>1?'meses':'mês'}</td><td>${R(y.eco)}</td></tr>`).join('')+`<tr><td>1 parcela por ano</td><td>${k.ano.menos} meses</td><td>${R(k.ano.eco)}</td></tr>`;
 const op=[{nm:'Com garantia de imóvel',m:x.n,p:x.L[0].t,me:1},...x.linhas],topo=Math.max(...op.map(l=>l.p));
