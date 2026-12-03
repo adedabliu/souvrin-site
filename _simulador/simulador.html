@@ -17,14 +17,20 @@ td input{width:78px!important;min-height:36px;padding:0 6px}
 summary{font-size:16px}.adv{display:grid;gap:12px;padding:0 20px 20px}
 [hidden]{display:none!important}
 </style><style>
+#vsim:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px;align-items:start}
+.band:has(#vsim){padding-top:24px}
+.capa{position:sticky;top:104px;height:calc(100vh - 132px);min-height:520px;max-height:760px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.5vw,48px);background:linear-gradient(180deg,rgba(11,27,51,.05) 0%,rgba(11,27,51,.62) 50%,rgba(11,27,51,.95) 100%),url(/assets/fotos/casa-pedra.webp) 72% center/cover #0B1B33}
+.capa h1,.capa p,.capa li,.capa .mi{color:#fff}.capa .mi{color:#E3C98F}.capa h1{font-size:clamp(30px,3.6vw,48px);margin:12px 0 14px}.capa ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:15px}.capa li{border-top:1px solid rgba(201,169,106,.45);padding-top:10px}
+@media(max-width:940px){#vsim:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.capa{position:static;height:auto;min-height:420px;max-height:none}}
+#vsim .col{margin:0;max-width:640px;width:100%;justify-self:center}
 .col{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.pn[hidden]{display:none!important}
 .bar{display:grid;gap:5px;font-size:13px;color:var(--body)}.bar div{display:flex;justify-content:space-between;gap:10px}.bar b{color:var(--navy);white-space:nowrap}.bar i{display:block;height:12px;border-radius:6px;background:#C4C9D2}.bar.me i{background:var(--cob)}.bar.me span{font-weight:700;color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--navy)}
 svg{width:100%;height:auto}.amz{border:1px solid var(--ouro);background:#FBF6EA;border-radius:14px;padding:14px 16px;display:grid;gap:6px}.amz p{color:var(--navy);font-size:15px}.foto{width:100%;height:240px;object-fit:cover;border-radius:20px;background:var(--line)}.leia{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--navy);font-size:15px;text-decoration:none}.leia span{color:var(--cob)}.art h2{font-size:24px;margin:26px 0 10px}.art p,.art li{color:var(--body);margin-bottom:10px}.art ul,.art ol{padding-left:20px}
 </style></head><body>
 <header><div class="hd"><a class="logo" href="/" aria-label="Souvrin"><img src="https://www.souvrin.com.br/assets/logo-300.webp" width="130" height="15" alt="SOUVRIN"></a><a class="btn" href="/#atendimento">Agendar conversa</a></div></header>
-<main class="band hero-bg"><div class="wrap"><div id="vsim"><div class="head"><span class="mi">Simulador</span><h1 style="font-size:clamp(30px,5vw,48px);margin-top:12px">Liquidez sem vender o seu patrimônio</h1><p class="lead">Use o valor do seu imóvel a favor dos seus planos. Veja em segundos como a parcela pode ficar.</p></div>
-<div class="col" style="margin-top:28px"><form class="pn" id="f" onsubmit="return false">
+<main class="band hero-bg"><div class="wrap"><div id="vsim"><div class="capa"><span class="mi">Simulador</span><h1>Liquidez sem vender o seu patrimônio</h1><p>Use o valor do seu imóvel a favor dos seus planos. Veja em segundos como a parcela pode ficar.</p><ul><li>Você segue morando ou usando o imóvel</li><li>Atendimento reservado e individual</li></ul></div>
+<div class="col"><form class="pn" id="f" onsubmit="return false">
 <label>Tipo de imóvel<select id="tipo"><optgroup label="Residencial"><option value="casa">Casa</option><option value="sobrado">Sobrado</option><option value="casacond">Casa em condomínio</option><option value="apto">Apartamento</option><option value="cob">Cobertura</option></optgroup><optgroup label="Comercial"><option value="sala">Sala ou conjunto comercial</option><option value="consult">Consultório ou clínica</option><option value="loja">Loja</option></optgroup><optgroup label="Terreno"><option value="terreno">Terreno de rua (até 3 mil m²)</option><option value="terrcond">Terreno em condomínio</option></optgroup><optgroup label="Outros"><option value="pj">Imóvel residencial em nome de empresa</option><option value="consulta">Galpão, prédio ou rural (sob consulta)</option></optgroup></select></label>
 <label>Valor do imóvel (a partir de R$ 1 milhão)<input id="imo" inputmode="numeric" value="2.000.000"></label>
 <label>Crédito desejado<input id="cred" inputmode="numeric" value="600.000"></label>
