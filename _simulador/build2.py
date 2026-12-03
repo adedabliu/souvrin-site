@@ -4,6 +4,12 @@ ns={}; exec(old.split("page=head+body+js")[0],ns)
 head,js1=ns['head'],ns['js']
 base=re.search(r'^base="(.*)"$',old,re.M).group(1)
 css='''<style>
+#vsim:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px;align-items:start}
+.band:has(#vsim){padding-top:24px}
+.capa{position:sticky;top:104px;height:calc(100vh - 132px);min-height:520px;max-height:760px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.5vw,48px);background:linear-gradient(180deg,rgba(11,27,51,.05) 0%,rgba(11,27,51,.62) 50%,rgba(11,27,51,.95) 100%),url(/assets/fotos/casa-pedra.webp) 72% center/cover #0B1B33}
+.capa h1,.capa p,.capa li,.capa .mi{color:#fff}.capa .mi{color:#E3C98F}.capa h1{font-size:clamp(30px,3.6vw,48px);margin:12px 0 14px}.capa ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:15px}.capa li{border-top:1px solid rgba(201,169,106,.45);padding-top:10px}
+@media(max-width:940px){#vsim:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.capa{position:static;height:auto;min-height:420px;max-height:none}}
+#vsim .col{margin:0;max-width:640px;width:100%;justify-self:center}
 .col{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.pn[hidden]{display:none!important}
 .bar{display:grid;gap:5px;font-size:13px;color:var(--body)}.bar div{display:flex;justify-content:space-between;gap:10px}.bar b{color:var(--navy);white-space:nowrap}.bar i{display:block;height:12px;border-radius:6px;background:#C4C9D2}.bar.me i{background:var(--cob)}.bar.me span{font-weight:700;color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--navy)}
@@ -47,8 +53,8 @@ for a,b in [('>Sistema<','>Como pagar<'),('<option>Price</option>','<option valu
     assert a in form,a; form=form.replace(a,b)
 hdr=ns['body'][:ns['body'].index('<main')]
 aviso='<p class="nt">A Souvrin não é instituição financeira: atua na originação e intermediação. Simulação prévia, sem valor de proposta. Taxas “a partir de” dependem de perfil, imóvel e instituição. O imóvel fica alienado fiduciariamente até a quitação e pode ser perdido em caso de inadimplência.</p>'
-sim_view='''<div id="vsim"><div class="head"><span class="mi">Simulador</span><h1 style="font-size:clamp(30px,5vw,48px);margin-top:12px">Liquidez sem vender o seu patrimônio</h1><p class="lead">Use o valor do seu imóvel a favor dos seus planos. Veja em segundos como a parcela pode ficar.</p></div>
-<div class="col" style="margin-top:28px">'''+form+'''
+sim_view='''<div id="vsim"><div class="capa"><span class="mi">Simulador</span><h1>Liquidez sem vender o seu patrimônio</h1><p>Use o valor do seu imóvel a favor dos seus planos. Veja em segundos como a parcela pode ficar.</p><ul><li>Você segue morando ou usando o imóvel</li><li>Atendimento reservado e individual</li></ul></div>
+<div class="col">'''+form+'''
 <section class="pn" id="res" aria-live="polite"><div><span class="mi">Sua parcela começa em cerca de</span><div class="big" id="p1"></div></div>
 <div class="chips" id="chips"></div><p class="nt" id="alerta"></p>
 <div class="amz" id="amz"></div>

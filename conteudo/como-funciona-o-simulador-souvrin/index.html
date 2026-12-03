@@ -29,6 +29,12 @@ td input{width:78px!important;min-height:36px;padding:0 6px}
 summary{font-size:16px}.adv{display:grid;gap:12px;padding:0 20px 20px}
 [hidden]{display:none!important}
 
+#vsim:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px;align-items:start}
+.band:has(#vsim){padding-top:24px}
+.capa{position:sticky;top:104px;height:calc(100vh - 132px);min-height:520px;max-height:760px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.5vw,48px);background:linear-gradient(180deg,rgba(11,27,51,.05) 0%,rgba(11,27,51,.62) 50%,rgba(11,27,51,.95) 100%),url(/assets/fotos/casa-pedra.webp) 72% center/cover #0B1B33}
+.capa h1,.capa p,.capa li,.capa .mi{color:#fff}.capa .mi{color:#E3C98F}.capa h1{font-size:clamp(30px,3.6vw,48px);margin:12px 0 14px}.capa ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:15px}.capa li{border-top:1px solid rgba(201,169,106,.45);padding-top:10px}
+@media(max-width:940px){#vsim:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.capa{position:static;height:auto;min-height:420px;max-height:none}}
+#vsim .col{margin:0;max-width:640px;width:100%;justify-self:center}
 .col{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.pn[hidden]{display:none!important}
 .bar{display:grid;gap:5px;font-size:13px;color:var(--body)}.bar div{display:flex;justify-content:space-between;gap:10px}.bar b{color:var(--navy);white-space:nowrap}.bar i{display:block;height:12px;border-radius:6px;background:#C4C9D2}.bar.me i{background:var(--cob)}.bar.me span{font-weight:700;color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--navy)}
