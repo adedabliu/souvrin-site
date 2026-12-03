@@ -52,7 +52,7 @@ const pmt=(s,r,n)=>r?s*r/(1-Math.pow(1+r,-n)):s/n;
 function crono(v,r,n,tab,im,o){let s=v,L=[];for(let k=1;k<=n;k++){s*=1+im;const j=s*r,rest=n-k+1;const a=tab==='SAC'?s/rest:pmt(s,r,rest)-j;const seg=s*o.mip+o.imo*o.dfi+o.adm;L.push({a,j,t:a+j+seg});s-=a}return L}
 function iof(v,L){return v*0.0038+L.reduce((x,p,i)=>x+p.a*0.000082*Math.min((i+1)*30,365),0)}
 function tir(liq,L){let a=0,b=1;for(let i=0;i<80;i++){const m=(a+b)/2;const vp=L.reduce((x,p,k)=>x+p.t/Math.pow(1+m,k+1),0);vp>liq?a=m:b=m}return a}
-const REF={pf:[['Crédito pessoal sem consignação',6.54,36],['Cheque especial',7.42,0],['Cartão rotativo',15.19,0]],pj:[['Capital de giro até 12 meses',1.97,12],['Capital de giro acima de 12 meses',1.64,36],['Cheque especial PJ',13.50,0]]};
+const REF={pf:[['Crédito pessoal sem consignação',6.54,36],['Cheque especial',7.42,0],['Cartão rotativo',15.19,0]],pj:[['Capital de giro até 365 dias',1.89,12],['Capital de giro acima de 365 dias',1.79,36],['Cheque especial PJ',13.68,0]]};
 function prazos(t,m){return m==='pre'?[12,24,36,48,60]:t==='res'?[60,120,180,240]:[60]}
 const CAT={casa:'res',sobrado:'res',casacond:'res',apto:'res',cob:'res',sala:'com',consult:'com',loja:'com',terreno:'ter',terrcond:'ter',pj:'pj60'};
 const LTV={res:.6,pj60:.6,com:.5,ter:.4};
@@ -94,7 +94,7 @@ $('alerta').textContent=x.pre?'Taxa fixa do começo ao fim. Você continua usand
 $('amz').innerHTML=destaque(q,x)+'<p class="nt">Valores aproximados. Valem as regras do contrato.</p>';
 const b=[{nm:'Com garantia de imóvel',m:x.n,p:x.L[0].t,me:1},...x.linhas],M=Math.max(...b.map(l=>l.p));
 $('bars').innerHTML=b.map(l=>`<div class="bar${l.me?' me':''}"><div><span>${l.nm} (${l.m?l.m+'x':'só os juros'})</span><b>${R(l.p)}</b></div><i style="width:${Math.max(3,l.p/M*100)}%"></i></div>`).join('');
-$('nbar').textContent='Prazos diferentes. Prazo maior reduz a parcela e aumenta o custo total.';
+$('nbar').textContent='Prazos diferentes. Prazo maior reduz a parcela e aumenta o custo total. Médias do Banco Central '+(['pj60','com'].includes(CAT[q.t])?'para empresas':'para pessoas físicas')+', outubro/2026.';
 $('wa').href=zap(q,x);$('ver').href=VER+'#'+hash(q)}
 $('f').addEventListener('change',e=>{if(e.target.id==='rg')return;if(['tipo','mod'].includes(e.target.id))listaPrazos(+$('n').value);if(['tipo','imo'].includes(e.target.id)){const i=num($('imo').value),mx=Math.min(i*(LTV[CAT[$('tipo').value]]||.5),25e6),v=num($('cred').value);if(i>=1e6&&i*.3<=mx)$('cred').value=Math.round(Math.min(mx,Math.max(i*.3,v))).toLocaleString('pt-BR')}if(['imo','cred'].includes(e.target.id))e.target.value=num(e.target.value).toLocaleString('pt-BR');calc()});
 $('rg').addEventListener('input',()=>{const v=+$('rg').value;$('cred').value=v.toLocaleString('pt-BR');calc();$('rg').value=v});

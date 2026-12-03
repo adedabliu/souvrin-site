@@ -57,7 +57,7 @@ const pmt=(s,r,n)=>r?s*r/(1-Math.pow(1+r,-n)):s/n;
 function crono(v,r,n,tab,im,o){let s=v,L=[];for(let k=1;k<=n;k++){s*=1+im;const j=s*r,rest=n-k+1;const a=tab==='SAC'?s/rest:pmt(s,r,rest)-j;const seg=s*o.mip+o.imo*o.dfi+o.adm;L.push({a,j,t:a+j+seg});s-=a}return L}
 function iof(v,L){return v*0.0038+L.reduce((x,p,i)=>x+p.a*0.000082*Math.min((i+1)*30,365),0)}
 function tir(liq,L){let a=0,b=1;for(let i=0;i<80;i++){const m=(a+b)/2;const vp=L.reduce((x,p,k)=>x+p.t/Math.pow(1+m,k+1),0);vp>liq?a=m:b=m}return a}
-const REF={pf:[['Crédito pessoal sem consignação',6.54,36],['Cheque especial',7.42,0],['Cartão rotativo',15.19,0]],pj:[['Capital de giro até 12 meses',1.97,12],['Capital de giro acima de 12 meses',1.64,36],['Cheque especial PJ',13.50,0]]};
+const REF={pf:[['Crédito pessoal sem consignação',6.54,36],['Cheque especial',7.42,0],['Cartão rotativo',15.19,0]],pj:[['Capital de giro até 365 dias',1.89,12],['Capital de giro acima de 365 dias',1.79,36],['Cheque especial PJ',13.68,0]]};
 function prazos(){const pre=$('mod').value==='pre',res=$('tipo').value==='res';return pre?[12,24,36,48,60]:res?[60,120,180,240]:[60]}
 function calc(){
 const imo=num($('imo').value),ltv={res:.6,pj60:.6,com:.5,ter:.4}[$('tipo').value],max=Math.min(imo*ltv,3e6);$('rg').max=max;let v=num($('cred').value);

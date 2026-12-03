@@ -93,7 +93,7 @@ const pmt=(s,r,n)=>r?s*r/(1-Math.pow(1+r,-n)):s/n;
 function crono(v,r,n,tab,im,o){let s=v,L=[];for(let k=1;k<=n;k++){s*=1+im;const j=s*r,rest=n-k+1;const a=tab==='SAC'?s/rest:pmt(s,r,rest)-j;const seg=s*o.mip+o.imo*o.dfi+o.adm;L.push({a,j,t:a+j+seg});s-=a}return L}
 function iof(v,L){return v*0.0038+L.reduce((x,p,i)=>x+p.a*0.000082*Math.min((i+1)*30,365),0)}
 function tir(liq,L){let a=0,b=1;for(let i=0;i<80;i++){const m=(a+b)/2;const vp=L.reduce((x,p,k)=>x+p.t/Math.pow(1+m,k+1),0);vp>liq?a=m:b=m}return a}
-const REF={pf:[['Crédito pessoal sem consignação',6.54,36],['Cheque especial',7.42,0],['Cartão rotativo',15.19,0]],pj:[['Capital de giro até 12 meses',1.97,12],['Capital de giro acima de 12 meses',1.64,36],['Cheque especial PJ',13.50,0]]};
+const REF={pf:[['Crédito pessoal sem consignação',6.54,36],['Cheque especial',7.42,0],['Cartão rotativo',15.19,0]],pj:[['Capital de giro até 365 dias',1.89,12],['Capital de giro acima de 365 dias',1.79,36],['Cheque especial PJ',13.68,0]]};
 function prazos(t,m){return m==='pre'?[12,24,36,48,60]:t==='res'?[60,120,180,240]:[60]}
 const CAT={casa:'res',sobrado:'res',casacond:'res',apto:'res',cob:'res',sala:'com',consult:'com',loja:'com',terreno:'ter',terrcond:'ter',pj:'pj60'};
 const LTV={res:.6,pj60:.6,com:.5,ter:.4};
@@ -133,7 +133,7 @@ const k=cortes(q,x);$('amz2').innerHTML=destaque(q,x);
 $('tam').innerHTML='<tr><th>Se você antecipar</th><th>Termina antes</th><th>Economia</th></tr>'+k.uma.map(y=>`<tr><td>1 parcela no mês ${y.m}</td><td>${y.menos} ${y.menos>1?'meses':'mês'}</td><td>${R(y.eco)}</td></tr>`).join('')+`<tr><td>1 parcela por ano</td><td>${k.ano.menos} meses</td><td>${R(k.ano.eco)}</td></tr>`;
 const op=[{nm:'Com garantia de imóvel',m:x.n,p:x.L[0].t,me:1},...x.linhas],topo=Math.max(...op.map(l=>l.p));
 $('tc2').innerHTML=op.map(l=>`<div class="bar${l.me?' me':''}"><div><span>${l.nm} (${l.m?l.m+'x':'só os juros'})</span><b>${R(l.p)}</b></div><i style="width:${Math.max(3,l.p/topo*100)}%"></i></div>`).join('');
-$('nc').textContent='Parcela mensal para o mesmo valor. Prazo maior reduz a parcela e aumenta o custo total. '+(['pj60','com'].includes(CAT[q.t])?'Referências de mercado para empresas, sem data oficial.':'Médias do Banco Central, outubro/2026.');
+$('nc').textContent='Parcela mensal para o mesmo valor. Prazo maior reduz a parcela e aumenta o custo total. '+(['pj60','com'].includes(CAT[q.t])?'Médias do Banco Central para empresas, outubro/2026.':'Médias do Banco Central para pessoas físicas, outubro/2026.');
 $('graf').innerHTML=graf(x);$('tempo').textContent=x.pre?'Com taxa fixa, a inflação não corrige a parcela. Se a sua renda crescer, ela passa a pesar menos no orçamento.':'A parcela é atualizada mês a mês pelo IPCA. Se a sua renda acompanhar a inflação, ela segue ocupando uma fatia parecida do orçamento. E você pode antecipar parcelas para encurtar o prazo.';
 $('det').innerHTML=kv([['Última parcela estimada',R(x.L[x.n-1].t)],['CET ao ano',aa(x.cet)]].concat(x.pre?[]:[['CET sem inflação',aa(x.cet0)+' ao ano']]));
 const j=x.L[0].a+x.L[0].j,dfi=q.i*PREM.dfi;
