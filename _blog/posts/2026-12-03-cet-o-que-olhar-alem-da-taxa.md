@@ -14,7 +14,7 @@ Duas propostas, a mesma quantia, e a de menor taxa pode custar mais. O CET, cust
 ## O que compõe o custo
 
 - **Juros:** a remuneração do dinheiro, o número que aparece primeiro.
-- **IOF:** imposto sobre o crédito, hoje em regra de [0,0082% ao dia mais 0,38% adicional](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12499.htm), com a parte diária limitada, em regra, a 365 dias.
+- **IOF:** imposto sobre o crédito, hoje em regra de [0,0082% ao dia mais 0,38% adicional](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306compilado.htm), com a parte diária limitada, em regra, a 365 dias.
 - **Seguros:** em operações imobiliárias, costumam aparecer os de morte e invalidez e de danos ao imóvel. O valor varia com idade, saldo e seguradora.
 - **Tarifas:** avaliação do bem e administração do contrato, quando previstas.
 - **Despesas de terceiros:** registro em cartório, certidões e serviços ligados à operação.
@@ -37,7 +37,7 @@ A taxa anunciada é a mesma. O custo real, não.
 
 1. Peça o **CET anual** e a planilha de cálculo de cada uma.
 2. Iguale **valor líquido, prazo e sistema** de amortização. [Price ou SAC](/conteudo/price-ou-sac/) mudam o desenho das parcelas.
-3. Veja o **indexador**. Em contrato corrigido pela inflação, o CET informado normalmente não prevê a inflação futura: entenda [IPCA ou prefixada](/conteudo/ipca-ou-taxa-prefixada/).
+3. Veja o **indexador**. Em contrato corrigido pela inflação, nas operações alcançadas pela norma o CET não considera a inflação futura: entenda [IPCA ou prefixada](/conteudo/ipca-ou-taxa-prefixada/).
 4. Confira **quanto cai na conta** depois dos descontos.
 5. Pergunte o que muda o custo depois: reajuste de seguro por idade, tarifa mensal, mora.
 6. Pergunte o que se paga **mesmo se a operação não sair**, como a avaliação.

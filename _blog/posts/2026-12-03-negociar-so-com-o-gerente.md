@@ -24,7 +24,7 @@ Políticas de crédito são diferentes e mudam. Uma recusa em um lugar não prov
 
 ## Onde começar a comparar
 
-O Banco Central publica as [taxas médias de juros por instituição](https://www.bcb.gov.br/estatisticas/txjuros) em várias modalidades. São médias passadas, não propostas, e nem toda linha aparece detalhada. Servem para calibrar a conversa.
+O Banco Central publica as [taxas médias de juros por instituição](https://www.bcb.gov.br/estatisticas/txjuros) em várias modalidades. São médias passadas, não propostas, e o crédito com garantia de imóvel de finalidade livre não tem lista própria. Servem para calibrar a conversa.
 
 Com propostas em mãos, compare pelo [custo efetivo total](/conteudo/cet-o-que-olhar-alem-da-taxa/), com o mesmo valor líquido, prazo e sistema.
 
@@ -69,7 +69,7 @@ Um intermediário organiza documentos, apresenta o caso e coloca condições lad
 
 Quando a garantia é um imóvel, lembre: a inadimplência pode levar ao leilão do bem, qualquer que seja a instituição.
 
-A Souvrin atua na consultoria e intermediação junto a instituições parceiras. Não cobre todo o mercado, e dizemos isso. [Agende uma conversa reservada](/#atendimento).
+A Souvrin atua na consultoria e intermediação junto às instituições disponíveis para o caso. Não cobre todo o mercado, e dizemos isso. [Agende uma conversa reservada](/#atendimento).
 
 ## Perguntas frequentes
 

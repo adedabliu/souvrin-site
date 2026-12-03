@@ -33,7 +33,7 @@ Em sociedades anônimas, as regras de alçada estão no estatuto e nas delibera�
 6. Demonstrações financeiras, faturamento e relação de dívidas.
 7. Certidões fiscais, trabalhistas e judiciais.
 
-Sobre certidões: a Lei 8.212/1991 prevê certidão de débitos na oneração de imóvel por empresa, mas o [CNJ já decidiu que o cartório não pode condicionar o registro a ela](https://conjur.com.br/2026-fev-16/cartorio-nao-pode-exigir-certidao-negativa-de-debito-para-registrar-imovel-decide-cnj-2/). A instituição, porém, pode exigir regularidade na própria análise de risco.
+Sobre certidões: a Lei 8.212/1991 prevê certidão de débitos na oneração de imóvel por empresa, mas o [CNJ já decidiu, em caso de transferência de imóvel, que o cartório não pode condicionar o registro a ela](https://conjur.com.br/2026-fev-16/cartorio-nao-pode-exigir-certidao-negativa-de-debito-para-registrar-imovel-decide-cnj-2/). A instituição, porém, pode exigir regularidade na própria análise de risco.
 
 ## Pontos de atenção
 

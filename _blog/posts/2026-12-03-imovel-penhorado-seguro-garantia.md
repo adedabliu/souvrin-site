@@ -52,7 +52,7 @@ Custos e prazos variam por caso e por seguradora, e não é responsável estimá
 
 > Este texto é informativo e não é orientação jurídica. A viabilidade depende da análise do processo e da matrícula por um advogado.
 
-Se o imóvel for liberado e a operação avançar, o bem passará à [alienação fiduciária](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm), com risco de leilão em caso de inadimplência. Veja também [a análise jurídica do imóvel](/conteudo/esteira-analise-juridica/).
+Se o imóvel for liberado e a operação avançar, o bem, em geral, será dado em [alienação fiduciária](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm), com risco de leilão em caso de inadimplência. Veja também [a análise jurídica do imóvel](/conteudo/esteira-analise-juridica/).
 
 Na Souvrin, lemos a matrícula e alinhamos com o seu advogado antes de qualquer passo. [Agende uma conversa reservada](/#atendimento).
 

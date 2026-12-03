@@ -51,7 +51,7 @@ Por isso o momento de agir é o primeiro aviso. Renegociar, vender o bem com a a
 
 ## E se o imóvel já tem uma das garantias?
 
-Um imóvel em alienação fiduciária para um financiamento não está livre. Uma nova operação costuma exigir a quitação do saldo, às vezes com parte do próprio crédito, e a substituição da garantia na matrícula. Veja [imóvel financiado como garantia](/conteudo/emprestimo-garantia-imovel-financiado/). Hipotecas permitem, em tese, graus sucessivos, mas a aceitação depende de cada instituição.
+Um imóvel em alienação fiduciária para um financiamento não está livre. Uma nova operação costuma exigir a quitação do saldo, às vezes com parte do próprio crédito, e a substituição da garantia na matrícula. Veja [imóvel financiado como garantia](/conteudo/emprestimo-garantia-imovel-financiado/). Hipotecas permitem, em tese, graus sucessivos, e a lei também admite alienação fiduciária da propriedade superveniente, eficaz só após o cancelamento da anterior. A aceitação depende de cada instituição.
 
 ## Antes de assinar
 
