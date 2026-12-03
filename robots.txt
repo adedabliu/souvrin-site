@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /_simulador/
 Sitemap: https://www.souvrin.com.br/sitemap.xml

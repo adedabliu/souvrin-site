@@ -15,6 +15,6 @@ Mesma cadência, fluxo de revisão (D-012) e regras de conteúdo do blog da Shie
 
 ## Diferenças técnicas
 
-- Domínio: https://www.souvrin.com.br. Não há páginas de produto: as categorias apontam para o simulador da home (`/#simulador`).
+- Domínio: https://www.souvrin.com.br. Não há páginas de produto: as categorias apontam para o simulador da home (`/#simulador`). O simulador de cálculo fica em `/simulador/` (código em `_simulador/`).
 - Links internos dos posts: `/#simulador`, `/#duvidas` e outros posts em `/conteudo/slug/`.
 - Assinatura: "Equipe Souvrin". Rodapé legal: Souvrin como consultoria e intermediação.

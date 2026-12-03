@@ -224,7 +224,7 @@ def paginas():
                 "acceptedAnswer": {"@type": "Answer", "text": txt(r)}} for q, r in qa]})
         page = render(h, ld, m.group(2), depth).replace(' class="on" aria-current="page"', '')
         if u == '/404.html':
-            page = page.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/').replace(', assets/', ', /assets/').replace(' 1x, assets/', ' 1x, /assets/').replace('href=""', 'href="/"').replace('href="#', 'href="/#').replace('href="conteudo/', 'href="/conteudo/').replace('href="privacidade/', 'href="/privacidade/')
+            page = page.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/').replace(', assets/', ', /assets/').replace(' 1x, assets/', ' 1x, /assets/').replace('href=""', 'href="/"').replace('href="#', 'href="/#').replace('href="conteudo/', 'href="/conteudo/').replace('href="simulador/', 'href="/simulador/').replace('href="privacidade/', 'href="/privacidade/')
             (ROOT / '404.html').write_text(page)
             continue
         dest = ROOT / u.strip('/') / 'index.html' if u != '/' else ROOT / 'index.html'
@@ -242,10 +242,51 @@ def card(p, r):
             f'<time datetime="{p["data"]}">{data_br(p["data"])}</time><span class="go">Ler →</span></a>')
 
 
+# Simulador e artigo: o HTML vem de _simulador/ (gerado por build2.py); aqui só entra o molde do site.
+ART_SIM = {
+    'slug': 'como-funciona-o-simulador-souvrin', 'titulo': 'Como funciona o simulador da Souvrin',
+    'descricao': 'Entenda parcela, Price e SAC, taxa prefixada e IPCA, CET estimado e por que a proposta final pode ser melhor ou pior que a simulação.',
+    'resumo': 'Parcela, Price e SAC, taxa fixa ou IPCA: como ler a sua simulação.',
+    'data': datetime.date(2026, 12, 3), 'atualizado': datetime.date(2026, 12, 3), 'categoria': 'home-equity',
+    'formato': 'artigo', 'imagem': 'sala-sol', 'manual': True}
+IPCA_FONTES = "connect-src 'self' https://api.bcb.gov.br https://brasilapi.com.br"
+
+
+def pagina_simulador(arquivo, url, title, desc, depth, typ, tipo_ld):
+    src = (ROOT / '_simulador' / arquivo).read_text()
+    css = ''.join(re.findall(r'<style>(.*?)</style>', src[:src.index('</head>')], re.S))
+    corpo = re.search(r'<main class="band hero-bg">(.*)</main>(<script>.*</script>)</body>', src, re.S)
+    main = f'<div class="band hero-bg">{corpo.group(1)}</div>\n{corpo.group(2)}'.replace(SITE + '/', '/')
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+          {"@type": tipo_ld, "url": SITE + url, "name": title, "description": desc, "inLanguage": "pt-BR", "publisher": {"@id": SITE + "/#org"}},
+          {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(
+                  [("Início", "/")] + ([("Conteúdo", "/conteudo/")] if url.startswith('/conteudo/') else []) + [(title.split(' | ')[0], url)])]}]}
+    h = head(title, desc, SITE + url, typ, f'\n<style>{css}</style>')
+    page = render(h, ld, main, depth).replace(' class="on" aria-current="page"', '')
+    assert "connect-src 'self'" in page
+    page = page.replace("connect-src 'self'", IPCA_FONTES)
+    if url == '/simulador/':
+        page = page.replace('<a href="../simulador/">Simulador</a>', '<a href="../simulador/" class="on" aria-current="page">Simulador</a>', 1)
+    d = ROOT / url.strip('/')
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(page)
+
+
+def simulador():
+    pagina_simulador('simulador.html', '/simulador/', 'Simulador de crédito com garantia de imóvel | SOUVRIN',
+                     'Simule Price ou SAC, taxa prefixada ou IPCA, veja a parcela estimada e compare com outras linhas. Imóveis a partir de R$ 1 milhão.',
+                     1, 'website', 'WebPage')
+    pagina_simulador('artigo.html', f'/conteudo/{ART_SIM["slug"]}/', f'{ART_SIM["titulo"]} | SOUVRIN',
+                     ART_SIM['descricao'], 2, 'article', 'WebPage')
+    return ['/simulador/']
+
+
 def build():
-    fixas = paginas()
+    fixas = paginas() + simulador()
     posts = [parse(f) for f in sorted((BLOG / 'posts').glob('*.md'))]
     posts = [p for p in posts if p.get('rascunho', 'nao').lower() not in ('sim', 'true')]
+    posts.append(dict(ART_SIM))
     slugs = [p['slug'] for p in posts]
     if len(slugs) != len(set(slugs)):
         fail('slug repetido')
@@ -261,6 +302,8 @@ def build():
             d.rmdir()
 
     for p in posts:
+        if p.get('manual'):
+            continue
         body, faq = md_to_html(p['md'])
         p['faq'] = faq
         words = len(re.sub(r'<[^>]+>', ' ', body).split())
