@@ -130,7 +130,7 @@ $('err').textContent=e;$('res').hidden=!!e;if(e)return;if(document.activeElement
 const q={t,i,c,n:+$('n').value,s:$('tab').value,m:$('mod').value},x=sim(q);atual=q;
 $('p1').textContent=R(x.L[0].t);
 $('chips').innerHTML=[x.n+' meses','juros a partir de '+P(x.r*100)+' ao mês'+(x.pre?'':' + IPCA'),'custo total estimado (CET) '+P(x.cet*100)+' ao mês'].map(s=>`<span>${s}</span>`).join('');
-$('alerta').textContent=x.pre?'Taxa fixa do começo ao fim. Você continua usando o imóvel.':'A parcela acompanha a inflação (IPCA). Você continua usando o imóvel.';
+$('alerta').textContent=x.pre?'Taxa fixa do começo ao fim. Você continua usando o imóvel.':'A parcela acompanha a inflação (IPCA de '+P(IPCA)+' ao ano, referência '+REFIPCA+'). Você continua usando o imóvel.';
 $('amz').innerHTML=destaque(q,x)+'<p class="nt">Valores aproximados. Valem as regras do contrato.</p>';
 const b=[{nm:'Com garantia de imóvel',m:x.n,p:x.L[0].t,me:1},...x.linhas],M=Math.max(...b.map(l=>l.p));
 $('bars').innerHTML=b.map(l=>`<div class="bar${l.me?' me':''}"><div><span>${l.nm} (${l.m?l.m+'x':'só os juros'})</span><b>${R(l.p)}</b></div><i style="width:${Math.max(3,l.p/M*100)}%"></i></div>`).join('');
