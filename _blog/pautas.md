@@ -5,9 +5,9 @@
 Lote Leo (briefing de 10/12/2026), já no repositório com `rascunho: sim`; publicar um por dia útil, trocando para `rascunho: nao`:
 
 - 11/12/2026 · artigo · home equity Brasil 2026 · /conteudo/home-equity-brasil-2026-crescimento/
-- 14/12/2026 · artigo · refinanciar dívidas com garantia de imóvel · /conteudo/refinanciar-dividas-com-garantia-de-imovel/
-- 15/12/2026 · artigo · usar imóvel como garantia para investir · /conteudo/usar-imovel-como-garantia-para-investir/
-- 16/12/2026 · artigo · home equity ou consórcio qual vale a pena · /conteudo/home-equity-ou-consorcio-qual-vale-a-pena/
+- 14/12/2026 · artigo · usar imóvel como garantia para investir · /conteudo/usar-imovel-como-garantia-para-investir/
+- 15/12/2026 · artigo · home equity ou consórcio qual vale a pena · /conteudo/home-equity-ou-consorcio-qual-vale-a-pena/ (sem comparar com financiamento, D-009)
+- Descartado: refinanciar-dividas-com-garantia-de-imovel (canibalizava reorganizar-dividas; dados da CNC foram para o post antigo em 10/12)
 
 Novas pautas seguem o espelho diário da Shield.
 

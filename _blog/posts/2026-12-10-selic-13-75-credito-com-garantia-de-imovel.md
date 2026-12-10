@@ -48,7 +48,7 @@ Matrícula atualizada, estado civil dos proprietários, ônus e averbações def
 
 Um imóvel quitado em São Paulo representa anos de construção patrimonial. Mantê-lo totalmente ilíquido enquanto se paga caro por crédito sem garantia é uma escolha, e às vezes é a escolha certa. O ponto é que ela deve ser consciente. Liquidez com estrutura é diferente de endividamento por impulso: é usar uma parte do patrimônio, com limite, prazo e propósito definidos, preservando o restante.
 
-Se o seu caso envolve reorganizar compromissos, veja também [como trocar dívida cara por crédito com garantia](/conteudo/refinanciar-dividas-com-garantia-de-imovel/). E, se a dúvida é entre modalidades, o comparativo entre [home equity, consórcio e financiamento](/conteudo/home-equity-ou-consorcio-qual-vale-a-pena/) ajuda a separar prazo, custo e previsibilidade.
+Se o seu caso envolve reorganizar compromissos, veja também [como trocar dívida cara por crédito com garantia](/conteudo/reorganizar-dividas-com-garantia-de-imovel/). E, se a dúvida é entre modalidades, o comparativo entre [home equity e consórcio](/conteudo/home-equity-ou-consorcio-qual-vale-a-pena/) ajuda a separar prazo, custo e previsibilidade.
 
 ## Perguntas frequentes
 

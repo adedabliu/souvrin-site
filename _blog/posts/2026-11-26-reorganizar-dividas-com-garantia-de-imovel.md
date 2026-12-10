@@ -2,6 +2,7 @@
 titulo: Reorganizar dívidas caras com garantia de imóvel
 descricao: Trocar cartão, cheque especial e empréstimos pessoais por crédito com garantia de imóvel pode aliviar o caixa. Veja a conta, os riscos e quando evitar.
 data: 2026-11-26
+atualizado: 2026-12-10
 categoria: home-equity
 formato: artigo
 palavra_chave: trocar dívida cara por barata
@@ -10,6 +11,8 @@ imagem: sala-sol
 imagem_alt: Sala de jantar iluminada com portas de vidro para as árvores
 ---
 Quem construiu patrimônio raramente fica com dívida cara por falta de bens. Ela costuma surgir por outros caminhos: um período de caixa apertado, um investimento que demorou a render, um parcelamento que virou rotina. O resultado é parecido em todos os casos, porque você paga taxas de rotativo e de crédito pessoal enquanto tem um imóvel parado, sem dívida nenhuma sobre ele. Dar a esse imóvel o papel de garantia permite **substituir passivos caros por uma única obrigação de custo menor e prazo mais longo**. A condição é que o comportamento financeiro que gerou a dívida mude junto com ela.
+
+O tema não é isolado. Em novembro de 2026, 81,8% das famílias brasileiras estavam endividadas e 29,2% tinham contas em atraso, segundo a Pesquisa de Endividamento e Inadimplência do Consumidor da CNC, divulgada em 9 de dezembro de 2026 ([Portal do Comércio/CNC](https://portaldocomercio.org.br/acoes-institucionais/cnc-endividamento-volta-a-subir-e-atinge-818-dos-brasileiros-em-novembro/)). São dados do país inteiro, não o retrato de um patrimônio específico, mas explicam por que tanta gente procura uma saída estruturada.
 
 Neste texto você vê o que cada modalidade cobra hoje, como a garantia reduz o juro, uma simulação com valores de maior porte e os cenários em que a nossa orientação é não fazer a operação.
 
