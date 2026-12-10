@@ -6,8 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: IPCA ou prefixada
 resumo: Uma começa menor e acompanha a inflação. A outra cobra mais pela previsibilidade. A escolha depende menos de adivinhar o futuro e mais do que a sua renda suporta.
-imagem: sala-poente
-imagem_alt: Sala iluminada pelo sol do fim de tarde
+imagem: sala-cidade
+imagem_alt: Sala de apartamento com sofá azul e janelas amplas para a cidade
 ---
 Ao comparar propostas, a taxa corrigida pelo IPCA costuma parecer mais leve, e a prefixada, mais cara. Entre IPCA ou prefixada, a melhor escolha é a que continua cabendo na sua renda no cenário ruim: a prefixada traz previsibilidade, e a atrelada ao IPCA transfere para você o risco da inflação. A comparação honesta não termina na primeira parcela.
 

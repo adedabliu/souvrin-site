@@ -7,7 +7,7 @@ formato: artigo
 palavra_chave: home equity ou consórcio qual vale a pena
 resumo: Consórcio em recorde e home equity em crescimento: o comparativo honesto para quem decide com patrimônio relevante.
 imagem: casa-pedra
-imagem_alt: Casa contemporânea com fachada de pedra e madeira, vista em perspectiva
+imagem_alt: Casa contemporânea com fachada de pedra, madeira e jardim
 rascunho: sim
 ---
 Home equity ou consórcio, qual vale a pena? Depende de três variáveis: quando você precisa do recurso, quanto custa cada caminho no total e quanta previsibilidade o seu plano exige. Não existe modalidade vencedora em abstrato. Existe a estrutura certa para um objetivo, um prazo e um patrimônio específicos, e é essa leitura que este comparativo propõe.

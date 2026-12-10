@@ -6,8 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: crédito com garantia de imóvel com juros altos
 resumo: A manutenção da Selic em 13,75% ao ano reforça uma pergunta simples para quem tem patrimônio imobiliário em São Paulo: qual é o custo de continuar sem estrutura?
-imagem: casa-noite
-imagem_alt: Fachada de casa de alto padrão em pedra e madeira, iluminada ao anoitecer
+imagem: fachada-noite
+imagem_alt: Fachada de casa contemporânea em pedra clara e madeira, iluminada ao anoitecer
 rascunho: nao
 ---
 Com a Selic mantida em 13,75% ao ano, o crédito com garantia de imóvel com juros altos não é uma decisão de impulso: é uma decisão de estrutura. Para quem tem um imóvel quitado em São Paulo, a pergunta certa não é apenas quanto custa tomar crédito, mas quanto custa continuar pagando caro por liquidez em outras linhas, sem usar o patrimônio que já existe.

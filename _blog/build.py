@@ -248,7 +248,7 @@ ART_SIM = {
     'descricao': 'Entenda parcela, Price e SAC, taxa prefixada e IPCA, CET estimado e por que a proposta final pode ser melhor ou pior que a simulação.',
     'resumo': 'Parcela, Price e SAC, taxa fixa ou IPCA: como ler a sua simulação.',
     'data': datetime.date(2026, 12, 3), 'atualizado': datetime.date(2026, 12, 3), 'categoria': 'home-equity',
-    'formato': 'artigo', 'imagem': 'sala-sol', 'manual': True}
+    'formato': 'artigo', 'imagem': 'mesa-escritorio', 'manual': True}
 IPCA_FONTES = "connect-src 'self' https://api.bcb.gov.br https://brasilapi.com.br"
 
 

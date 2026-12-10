@@ -7,7 +7,7 @@ formato: artigo
 palavra_chave: comparar condições de crédito
 resumo: O gerente apresenta o que a casa dele oferece. Comparar é o que revela se é uma boa proposta.
 imagem: apto-vista
-imagem_alt: Apartamento com vista para a cidade
+imagem_alt: Apartamento amplo com janela do piso ao teto e vista da cidade
 ---
 Uma relação de anos com o banco traz confiança, e muitas vezes a primeira proposta é aceita sem segunda leitura. Negociar só com o gerente pode custar caro porque ele apresenta as condições de uma instituição: sem comparação, você não sabe se são boas para o seu perfil. Isso não significa que a proposta dele seja ruim. Significa que ainda não foi testada.
 

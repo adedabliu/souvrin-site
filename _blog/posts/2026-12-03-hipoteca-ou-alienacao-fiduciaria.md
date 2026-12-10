@@ -6,8 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: hipoteca ou alienação fiduciária
 resumo: Nas duas o imóvel responde pela dívida. A diferença começa em quem é o proprietário enquanto você paga.
-imagem: casa-noite
-imagem_alt: Casa iluminada à noite
+imagem: fachada-noite
+imagem_alt: Fachada de casa contemporânea em pedra clara e madeira, iluminada ao anoitecer
 ---
 Muita gente chama de hipoteca qualquer crédito com imóvel em garantia. Entre hipoteca ou alienação fiduciária, a diferença central é a propriedade: na hipoteca, o imóvel continua seu, com um ônus; na alienação fiduciária, a propriedade é transferida ao credor de forma resolúvel até a quitação, e você segue com a posse direta. Nas duas, não pagar pode custar o imóvel.
 

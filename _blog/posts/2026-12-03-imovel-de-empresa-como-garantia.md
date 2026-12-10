@@ -7,7 +7,7 @@ formato: artigo
 palavra_chave: imóvel em nome de empresa como garantia
 resumo: Antes de falar em valor, é preciso saber quem tem poderes para assinar pela empresa.
 imagem: fachada-madeira
-imagem_alt: Fachada contemporânea com revestimento de madeira
+imagem_alt: Casa contemporânea com fachada ripada de madeira e jardim
 ---
 O imóvel está no nome da empresa, ou da holding da família, e a dúvida é se ele serve para levantar crédito. Um imóvel em nome de empresa pode ser dado em garantia, desde que quem assina tenha poderes para isso e a instituição aceite a estrutura. A [Lei 9.514/1997, art. 22](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm), admite a alienação fiduciária por pessoa física ou jurídica, para garantir obrigação própria ou de terceiro.
 

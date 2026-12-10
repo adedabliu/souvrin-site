@@ -7,7 +7,7 @@ formato: duvida
 palavra_chave: seguro garantia substituir penhora de imóvel
 resumo: A lei permite pedir a troca. Quem decide é o juiz, e o credor pode contestar.
 imagem: detalhe-pedra
-imagem_alt: Detalhe de revestimento de pedra
+imagem_alt: Detalhe de parede de pedra com arandela dourada
 ---
 A penhora aparece na matrícula e a operação de crédito para. No imóvel penhorado, o seguro garantia judicial **pode** substituir a penhora, desde que cubra pelo menos o débito da inicial acrescido de 30%, mas a troca **não é automática**: depende de pedido no processo e de decisão do juiz, e o credor pode contestar.
 
