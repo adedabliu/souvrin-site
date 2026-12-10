@@ -284,8 +284,10 @@ def simulador():
 
 def build():
     fixas = paginas() + simulador()
-    posts = [parse(f) for f in sorted((BLOG / 'posts').glob('*.md'))]
-    posts = [p for p in posts if p.get('rascunho', 'nao').lower() not in ('sim', 'true')]
+    todos = [parse(f) for f in sorted((BLOG / 'posts').glob('*.md'))]
+    posts = [p for p in todos if p.get('rascunho', 'nao').lower() not in ('sim', 'true')]
+    # links para posts ainda em rascunho viram texto simples até o post ser publicado
+    rascunhos = {p['slug'] for p in todos} - {p['slug'] for p in posts}
     posts.append(dict(ART_SIM))
     slugs = [p['slug'] for p in posts]
     if len(slugs) != len(set(slugs)):
@@ -305,6 +307,8 @@ def build():
         if p.get('manual'):
             continue
         body, faq = md_to_html(p['md'])
+        for r in rascunhos:
+            body = re.sub(rf'<a href="/conteudo/{r}/">(.*?)</a>', r'\1', body)
         p['faq'] = faq
         words = len(re.sub(r'<[^>]+>', ' ', body).split())
         p['min'] = max(1, round(words / 200))
