@@ -1,7 +1,7 @@
 ---
 titulo: Imóvel valorizado, caixa preservado: o próximo passo
 descricao: Usar imóvel como garantia para investir permite avançar sem descapitalizar: liquidez estruturada sobre o patrimônio, mantendo o bem e a reserva.
-data: 2026-12-15
+data: 2026-12-14
 categoria: home-equity
 formato: artigo
 palavra_chave: usar imóvel como garantia para investir
@@ -12,7 +12,7 @@ rascunho: sim
 ---
 Usar imóvel como garantia para investir é uma forma de avançar sem descapitalizar: em vez de vender um bem valorizado ou esvaziar a reserva, o proprietário estrutura liquidez sobre uma parte do patrimônio e mantém o imóvel. Para quem está em São Paulo e enxerga o próximo passo, seja outro imóvel, uma reforma relevante ou capital para o negócio, a pergunta é se o custo dessa liquidez cabe no plano.
 
-O pano de fundo é um mercado ativo. A cidade de São Paulo registrou 65.210 lançamentos residenciais no primeiro semestre de 2026, alta de 6,6% sobre o mesmo período de 2025, segundo levantamento do Secovi-SP. Mercado ativo significa mais oferta e mais negociação, mas também mais gente disputando bons ativos. Quem tem liquidez estruturada decide com calma, sem depender da venda de outro bem para se mover.
+O pano de fundo é um mercado ativo. A cidade de São Paulo registrou 65.210 lançamentos residenciais no primeiro semestre de 2026, alta de 6,6% sobre o mesmo período de 2025, segundo levantamento do Secovi-SP. O volume é puxado sobretudo por imóveis econômicos, mas o mercado ativo também movimenta o segmento de alto padrão, e quem tem liquidez estruturada negocia sem pressa. Quem tem liquidez estruturada decide com calma, sem depender da venda de outro bem para se mover.
 
 ## Preservar caixa é uma decisão, não um acaso
 
@@ -38,9 +38,9 @@ Em todos os casos, a régua é a mesma: custo efetivo total, parcela sustentáve
 
 ## O risco que precisa estar na mesa
 
-Garantia real exige respeito. Em caso de inadimplência, a dívida pode levar à execução da garantia, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/projetos/pl/2021/msg625-novembro2021.htm). Investimento nenhum, por mais promissor que pareça, justifica uma parcela que o orçamento não sustenta sem o retorno esperado. A estrutura correta sobrevive mesmo se o plano atrasar.
+Garantia real exige respeito. Em caso de inadimplência, a dívida pode levar à execução da garantia, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). Investimento nenhum, por mais promissor que pareça, justifica uma parcela que o orçamento não sustenta sem o retorno esperado. A estrutura correta sobrevive mesmo se o plano atrasar.
 
-Também vale comparar caminhos. Para alguns objetivos, o consórcio ou o financiamento tradicional podem fazer mais sentido, como mostramos no comparativo entre [home equity, consórcio e financiamento](/conteudo/home-equity-ou-consorcio-qual-vale-a-pena/). E o crescimento recente da modalidade, detalhado em [home equity no Brasil em 2026](/conteudo/home-equity-brasil-2026-crescimento/), mostra que essa conta passou a fazer parte do repertório de quem tem patrimônio.
+Também vale comparar caminhos. Para alguns objetivos, o consórcio pode fazer mais sentido, como mostramos no comparativo entre [home equity e consórcio](/conteudo/home-equity-ou-consorcio-qual-vale-a-pena/). E o crescimento recente da modalidade, detalhado em [home equity no Brasil em 2026](/conteudo/home-equity-brasil-2026-crescimento/), mostra que essa conta passou a fazer parte do repertório de quem tem patrimônio.
 
 ## Perguntas frequentes
 

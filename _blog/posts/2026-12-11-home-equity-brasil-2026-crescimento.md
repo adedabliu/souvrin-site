@@ -1,5 +1,5 @@
 ---
-titulo: Home equity no Brasil em 2026: liquidez sem vender o imóvel
+titulo: Home equity em 2026: liquidez sem vender o imóvel
 descricao: O home equity Brasil 2026 cresceu 30,9% no primeiro semestre. Entenda por que o patrimônio imobiliário virou fonte de liquidez sem a venda do bem.
 data: 2026-12-11
 categoria: home-equity
@@ -10,7 +10,7 @@ imagem: sala-poente
 imagem_alt: Sala de apartamento com varanda e vista da cidade ao entardecer
 rascunho: sim
 ---
-O home equity Brasil 2026 deixou de ser assunto de nicho: as concessões de crédito com garantia de imóvel somaram R$ 6,67 bilhões no primeiro semestre de 2026, alta de 30,9% sobre o mesmo período de 2025, segundo dados da Abecip divulgados em julho de 2026. Por trás do número, há uma mudança de mentalidade: proprietários passaram a enxergar o imóvel não só como moradia ou reserva, mas como fonte estruturada de liquidez, sem precisar vender.
+O home equity Brasil 2026 deixou de ser assunto de nicho: as concessões de crédito com garantia de imóvel somaram R$ 6,67 bilhões no primeiro semestre de 2026, alta de 30,9% sobre o mesmo período de 2025, segundo dados da Abecip. Por trás do número, há uma mudança de mentalidade: proprietários passaram a enxergar o imóvel não só como moradia ou reserva, mas como fonte estruturada de liquidez, sem precisar vender.
 
 Os mesmos dados apontam valor médio de operação de R$ 267 mil e prazo médio de 13 anos, com a carteira total da modalidade em R$ 34,1 bilhões. São médias de mercado, não condições de oferta. Elas servem para entender o comportamento do país, não para prometer o que qualquer pessoa receberá. Cada operação depende de avaliação do imóvel, documentação, renda e análise da instituição financeira.
 
@@ -24,7 +24,7 @@ Para o cliente de alto padrão, o apelo é outro. Não é apenas custo. É discr
 
 Aqui está a diferença que importa. Liquidez com propósito tem destino, limite e prazo. Endividamento por impulso tem pressa. O crescimento da modalidade não significa que ela sirva para todos, nem que o valor máximo possível seja o valor certo. Significa que mais proprietários estão fazendo a conta que antes não faziam: quanto custa manter o patrimônio totalmente parado enquanto o caixa pede fôlego?
 
-Se você ainda está na etapa de entender o mecanismo, nosso guia [o que é home equity](/conteudo/hipoteca-ou-alienacao-fiduciaria/) explica a alienação fiduciária em linguagem simples. E, com a Selic mantida em patamar elevado, vale ler também [o que a Selic em 13,75% muda para quem tem imóvel quitado](/conteudo/selic-13-75-credito-com-garantia-de-imovel/).
+Se você ainda está na etapa de entender o mecanismo, nosso guia [hipoteca ou alienação fiduciária](/conteudo/hipoteca-ou-alienacao-fiduciaria/) explica a alienação fiduciária em linguagem simples. E, com a Selic mantida em patamar elevado, vale ler também [o que a Selic em 13,75% muda para quem tem imóvel quitado](/conteudo/selic-13-75-credito-com-garantia-de-imovel/).
 
 ## O que olhar antes de considerar a modalidade
 
@@ -34,7 +34,7 @@ Proprietários, estado civil, ônus, averbações e inventários pendentes apare
 
 ### A parcela precisa caber na vida real
 
-Prazo longo dilui a parcela, mas também alonga o compromisso. A estrutura correta é aquela que o orçamento sustenta com folga, porque a garantia é real: em caso de inadimplência, pode haver execução da garantia nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/projetos/pl/2021/msg625-novembro2021.htm).
+Prazo longo dilui a parcela, mas também alonga o compromisso. A estrutura correta é aquela que o orçamento sustenta com folga, porque a garantia é real: em caso de inadimplência, pode haver execução da garantia nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm).
 
 ### O custo efetivo total é a régua
 
@@ -42,7 +42,7 @@ Comparar propostas exige olhar o custo efetivo total, o valor líquido recebido 
 
 ## Um mercado que amadurece pede critério
 
-Quando uma modalidade cresce 30,9% em um semestre, ela atrai também promessas exageradas. O antídoto é critério: fonte nos números, contrato lido com calma, objetivo definido e parcela sustentável. Patrimônio se constrói em décadas. A decisão de usar uma parte dele como garantia merece o mesmo respeito.
+Quando uma modalidade cresce 30,9% sobre o mesmo semestre do ano anterior, ela atrai também promessas exageradas. O antídoto é critério: fonte nos números, contrato lido com calma, objetivo definido e parcela sustentável. Patrimônio se constrói em décadas. A decisão de usar uma parte dele como garantia merece o mesmo respeito.
 
 Para quem pensa em usar o equity como passo seguinte, e não como socorro, o artigo [imóvel valorizado, caixa preservado](/conteudo/usar-imovel-como-garantia-para-investir/) aprofunda esse ângulo.
 
