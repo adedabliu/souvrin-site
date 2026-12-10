@@ -38,7 +38,7 @@ Taxa isolada não conta a história inteira. O custo efetivo total reúne juros 
 
 ### 3. Respeite a parcela que o orçamento sustenta
 
-O imóvel continua sendo seu e você continua usando o bem durante o contrato. Mas a garantia é real: em caso de inadimplência, a dívida pode levar à execução da garantia, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/projetos/pl/2021/msg625-novembro2021.htm). Por isso, parcela boa é parcela sustentável, não apenas parcela que cabe no primeiro mês.
+O imóvel continua sendo seu e você continua usando o bem durante o contrato. Mas a garantia é real: em caso de inadimplência, a dívida pode levar à execução da garantia, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). Por isso, parcela boa é parcela sustentável, não apenas parcela que cabe no primeiro mês.
 
 ### 4. Olhe a matrícula antes da proposta
 
