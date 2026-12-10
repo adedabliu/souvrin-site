@@ -6,8 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: home equity Brasil 2026
 resumo: As concessões de crédito com garantia de imóvel avançaram 30,9% no primeiro semestre de 2026. O movimento revela uma mudança de mentalidade sobre patrimônio e liquidez.
-imagem: sala-poente
-imagem_alt: Sala de apartamento com varanda e vista da cidade ao entardecer
+imagem: sala-cidade
+imagem_alt: Sala de apartamento com sofá azul e janelas amplas para a cidade
 rascunho: sim
 ---
 O home equity Brasil 2026 deixou de ser assunto de nicho: as concessões de crédito com garantia de imóvel somaram R$ 6,67 bilhões no primeiro semestre de 2026, alta de 30,9% sobre o mesmo período de 2025, segundo dados da Abecip. Por trás do número, há uma mudança de mentalidade: proprietários passaram a enxergar o imóvel não só como moradia ou reserva, mas como fonte estruturada de liquidez, sem precisar vender.

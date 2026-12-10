@@ -7,7 +7,7 @@ formato: artigo
 palavra_chave: Price ou SAC
 resumo: Um começa mais leve. O outro paga a dívida mais depressa. A diferença aparece no mês um e no fim.
 imagem: sala-varanda
-imagem_alt: Sala integrada à varanda
+imagem_alt: Sala de estar integrada à varanda e ao jardim
 ---
 A mesma quantia, a mesma taxa e o mesmo prazo podem gerar parcelas bem diferentes. Entre Price ou SAC, a Price começa com parcela menor e, sem correção por índice, fica constante; a SAC começa mais alta, cai mês a mês e soma menos juros. A escolha depende de quanto a sua renda aguenta no começo.
 

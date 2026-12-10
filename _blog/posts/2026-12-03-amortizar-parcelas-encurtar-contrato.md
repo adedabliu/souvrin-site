@@ -6,8 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: amortizar parcelas
 resumo: Um mesmo valor antecipado pode aliviar o mês ou encurtar anos de contrato. A conta mostra a diferença.
-imagem: sala-sol
-imagem_alt: Sala ampla com luz natural
+imagem: mesa-escritorio
+imagem_alt: Mesa de trabalho organizada em escritório com parede azul
 ---
 Entrou um recurso extra e o contrato ainda tem anos pela frente: vale antecipar? Amortizar parcelas significa abater o saldo devedor antes do vencimento e, com isso, deixar de pagar os juros que incidiriam sobre esse valor. Você pode, em regra, usar a antecipação para **reduzir o prazo** ou para **reduzir a parcela**.
 

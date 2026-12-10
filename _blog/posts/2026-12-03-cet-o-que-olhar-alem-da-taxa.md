@@ -6,8 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: CET custo efetivo total
 resumo: A menor taxa nem sempre é a proposta mais barata. O CET mostra o que ficou de fora do anúncio.
-imagem: varanda-gourmet
-imagem_alt: Varanda gourmet com mesa
+imagem: vista-urbana-sp
+imagem_alt: Varanda de apartamento com vista para São Paulo ao entardecer
 ---
 Duas propostas, a mesma quantia, e a de menor taxa pode custar mais. O CET, custo efetivo total, reúne em uma taxa os juros e as demais despesas da operação, e é por ele que a comparação deve começar. A [Resolução CMN 4.881/2020](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4881) trata do cálculo e da informação do CET nas operações de crédito que alcança, antes da contratação.
 

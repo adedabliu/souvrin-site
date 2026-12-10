@@ -6,8 +6,8 @@ categoria: home-equity
 formato: duvida
 palavra_chave: brasileiro no exterior imóvel como garantia
 resumo: É possível, mas nem toda instituição atende quem mora fora. Renda, procuração e câmbio definem o caminho.
-imagem: chegada
-imagem_alt: Entrada de uma residência
+imagem: chave-imovel
+imagem_alt: Chave dourada sobre mesa de madeira, ao lado de documentos
 ---
 Quem vive fora e mantém patrimônio no Brasil às vezes precisa de liquidez sem vender o que construiu. O brasileiro no exterior pode, em tese, usar um imóvel no Brasil como garantia, mas **nem toda instituição atende não residentes** ou aceita renda de fora. A viabilidade precisa ser confirmada antes de juntar documentos e pagar custos.
 

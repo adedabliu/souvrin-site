@@ -7,7 +7,7 @@ formato: artigo
 palavra_chave: capital de giro com garantia de imóvel
 resumo: Um é rápido e curto. O outro alonga a dívida e põe um imóvel na mesa. A decisão começa pelo ciclo do caixa.
 imagem: casa-pedra
-imagem_alt: Fachada de casa contemporânea revestida de pedra
+imagem_alt: Casa contemporânea com fachada de pedra, madeira e jardim
 ---
 O caixa aperta, o banco oferece capital de giro em poucos meses e a parcela sufoca o que deveria aliviar. Capital de giro curto atende necessidades que se pagam depressa; o capital de giro com garantia de imóvel atende necessidades longas, com parcela menor, mas coloca um patrimônio em risco. Escolher mal o prazo costuma custar mais do que escolher mal a taxa.
 

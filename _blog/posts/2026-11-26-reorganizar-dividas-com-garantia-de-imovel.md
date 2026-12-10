@@ -7,8 +7,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: trocar dívida cara por barata
 resumo: Cartão, cheque especial e empréstimo pessoal custam muito mais que o crédito com garantia de imóvel, mas a troca só funciona com a conta feita e a disciplina mantida.
-imagem: sala-sol
-imagem_alt: Sala de jantar iluminada com portas de vidro para as árvores
+imagem: mesa-escritorio
+imagem_alt: Mesa de trabalho organizada em escritório com parede azul
 ---
 Quem construiu patrimônio raramente fica com dívida cara por falta de bens. Ela costuma surgir por outros caminhos: um período de caixa apertado, um investimento que demorou a render, um parcelamento que virou rotina. O resultado é parecido em todos os casos, porque você paga taxas de rotativo e de crédito pessoal enquanto tem um imóvel parado, sem dívida nenhuma sobre ele. Dar a esse imóvel o papel de garantia permite **substituir passivos caros por uma única obrigação de custo menor e prazo mais longo**. A condição é que o comportamento financeiro que gerou a dívida mude junto com ela.
 
@@ -89,7 +89,7 @@ O valor liberado também depende da avaliação e costuma ficar abaixo do teto. 
 5. **Assinatura e registro:** o contrato é registrado no cartório de imóveis e o dinheiro só é liberado depois disso.
 6. **Quitação imediata:** pague as dívidas assim que o recurso for liberado, guarde os termos de quitação e reduza os limites do cartão.
 
-O processo costuma levar algumas semanas, principalmente por causa da avaliação e do registro. Na Souvrin, acompanhamos cada uma dessas etapas com você, do mapa das dívidas aos termos de quitação. O passo a passo completo, com o papel de cada parte, está em [crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/), e a lista do que separar, em [documentos para crédito com garantia de imóvel](/conteudo/documentos-credito-com-garantia-de-imovel/). Se quiser testar valores e prazos antes de qualquer conversa, use o [simulador](/#simulador).
+O processo costuma levar algumas semanas, principalmente por causa da avaliação e do registro. Na Souvrin, acompanhamos cada uma dessas etapas com você, do mapa das dívidas aos termos de quitação. O passo a passo completo, com o papel de cada parte, está em [crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/), e a lista do que separar, em [documentos para crédito com garantia de imóvel](/conteudo/documentos-credito-com-garantia-de-imovel/). Se quiser avaliar o seu caso com discrição, [agende uma conversa reservada](/#atendimento).
 
 ## Perguntas frequentes
 

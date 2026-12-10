@@ -7,7 +7,7 @@ formato: duvida
 palavra_chave: imóvel em inventário como garantia
 resumo: Herdar não é o mesmo que poder dar em garantia. A resposta está na matrícula.
 imagem: casa-jardim
-imagem_alt: Casa com jardim
+imagem_alt: Casa contemporânea com ripado de madeira, jardim tropical e piscina
 ---
 A família tem patrimônio, precisa de liquidez e o inventário ainda não terminou. Um imóvel em inventário, em regra, **ainda não está pronto para ser dado em garantia**: o caminho usual é concluir a partilha, registrá-la na matrícula e só então apresentar o bem à análise. Há exceções, que dependem de autorização judicial e de aceitação da instituição.
 

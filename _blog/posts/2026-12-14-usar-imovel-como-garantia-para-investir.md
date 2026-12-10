@@ -6,8 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: usar imóvel como garantia para investir
 resumo: Com o mercado paulistano aquecido em lançamentos, proprietários avaliam usar o equity do imóvel para o próximo passo sem vender nem esvaziar o caixa.
-imagem: apto-vista
-imagem_alt: Apartamento com janelas do piso ao teto e vista para os edifícios da cidade
+imagem: rua-arborizada
+imagem_alt: Rua arborizada com edifícios residenciais de alto padrão
 rascunho: sim
 ---
 Usar imóvel como garantia para investir é uma forma de avançar sem descapitalizar: em vez de vender um bem valorizado ou esvaziar a reserva, o proprietário estrutura liquidez sobre uma parte do patrimônio e mantém o imóvel. Para quem está em São Paulo e enxerga o próximo passo, seja outro imóvel, uma reforma relevante ou capital para o negócio, a pergunta é se o custo dessa liquidez cabe no plano.
