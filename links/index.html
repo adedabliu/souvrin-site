@@ -63,13 +63,14 @@ a{color:inherit;text-decoration:none}
 .pv-l + .pv{margin-top:8px}
 .st{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px;counter-reset:s}
 .st li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--body)}
-.st li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
-.st li.ok:before{content:"✓";background:var(--cob)}
+.st li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-size:13px;font-weight:700;display:grid;place-items:center;box-sizing:border-box}
+.st li.at:before{background:var(--navy);color:#fff}
+.st li.ok:before{content:"✓";background:var(--cob);border-color:var(--cob);color:#fff}
 .st b{color:var(--navy)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--navy);color:#fff;font:700 16px Manrope,sans-serif;letter-spacing:.01em;border:0;cursor:pointer;text-align:center}
 .btn svg{flex:none}
 .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:10px}
-.btn.alt[aria-disabled=true]{border-color:var(--borda);color:var(--aco);cursor:default}
+.btn.alt[aria-disabled=true]{background:#EEEBE5;border:1.5px dashed #B9B2A4;color:#5A6678;cursor:not-allowed}
 .err{color:var(--erro);font-size:14.5px;font-weight:600;margin-top:8px;display:flex;gap:8px;align-items:flex-start}
 .err:empty{display:none}
 .err:before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--erro);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:1px}
@@ -160,7 +161,7 @@ function show(html,i,foco){
 function step(i,foco=true){
  if(i>=Q.length)return final(foco);
  tela=i;const q=Q[i];
- show(head(i)+(i==0?'<h1>Agende uma conversa reservada</h1><p class="ex">Quatro toques e a mensagem sai pronta no WhatsApp.</p><p class="qt" id="qt">'+q.t+'</p>':'<h1>'+q.t+'</h1>'+(q.ex?'<p class="ex">'+q.ex+'</p>':''))
+ show(head(i)+(i==0?'<h1>Agende uma conversa reservada</h1><p class="ex">Quatro perguntas rápidas. No fim, você revisa a mensagem e decide se envia pelo WhatsApp.</p><p class="qt" id="qt">'+q.t+'</p>':'<h1>'+q.t+'</h1>'+(q.ex?'<p class="ex">'+q.ex+'</p>':''))
   +(q.why?'<p class="why">'+q.why+'</p>':'')
   +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+q.t+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
   +(i==0?'<p class="dir">Prefere ir direto?<a id="dir" target="_blank" rel="noopener" href="'+zap('Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.')+'">Falar no WhatsApp</a></p>':''),i,foco);
@@ -172,13 +173,13 @@ const msg=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma con
 function final(foco){
  tela=4;abriu=false;const i=4;
  show(head(i)+'<h1>Envie sua mensagem pelo WhatsApp</h1>'
-  +'<ol class="st" id="st"><li id="s1"><span>Toque em <b>Abrir WhatsApp</b>. A mensagem abaixo já vai escrita.</span></li><li id="s2"><span>No WhatsApp, toque em <b>enviar</b>.</span></li><li id="s3"><span>Volte aqui e toque em <b>Já enviei</b>.</span></li></ol>'
+  +'<ol class="st" id="st"><li id="s1" class="at"><span>Toque em <b>Abrir WhatsApp</b>. A mensagem abaixo já vai escrita.</span></li><li id="s2"><span>No WhatsApp, toque em <b>enviar</b>.</span></li><li id="s3"><span>Volte aqui e toque em <b>Já enviei</b>.</span></li></ol>'
   +'<p class="pv-l" id="pvl">Prévia da mensagem</p><div class="pv" id="pv" aria-labelledby="pvl"></div>'
   +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>'
   +'<button class="btn alt" type="button" id="ok" aria-disabled="true" aria-describedby="err">Já enviei</button><p class="err" id="err" role="alert"></p>'
   +'<a class="lk" href="/simulador/" id="sim">Quer ver uma parcela estimada antes? Abrir o simulador</a>',i,foco);
  $('pv').textContent=msg();
- $('go').onclick=()=>{abriu=true;ev('whatsapp');$('s1').className='ok';$('s2').className='ok';$('ok').setAttribute('aria-disabled','false');$('err').textContent=''};
+ $('go').onclick=()=>{abriu=true;ev('whatsapp');$('s1').className='ok';$('s2').className='at';$('ok').setAttribute('aria-disabled','false');$('err').textContent=''};
  $('ok').onclick=()=>{if(!abriu){$('err').textContent='Primeiro toque em Abrir WhatsApp e envie a mensagem. Depois é só voltar aqui.';$('go').focus();return}ev('concluido');pronto()};
  $('sim').onclick=()=>ev('simulador_final');
 }
