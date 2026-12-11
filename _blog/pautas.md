@@ -16,4 +16,4 @@ Novas pautas seguem o espelho diário da Shield.
 - 26/11/2026 · artigo · trocar dívida cara · /conteudo/reorganizar-dividas-com-garantia-de-imovel/ (espelho de trocar-divida-cara-por-barata)
 - 26/11/2026 · artigo · construção não averbada · /conteudo/imovel-com-construcao-nao-averbada-pode-ser-garantia/ (espelho de construcao-nao-averbada-emprestimo-com-garantia-de-imovel)
 - 10/12/2026 · artigo · crédito com garantia de imóvel com juros altos · /conteudo/selic-13-75-credito-com-garantia-de-imovel/ (lote Leo, gancho Copom 09/12)
-- 11/12/2026 · artigo · home equity Brasil 2026 · /conteudo/home-equity-brasil-2026-crescimento/ (lote Leo)
+- 11/12/2026 · artigo · home equity 2027 · /conteudo/home-equity-brasil-2026-crescimento/ (lote Leo)
