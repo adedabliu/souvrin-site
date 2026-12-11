@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.bcb.gov.br https://brasilapi.com.br; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SOUVRIN | Atendimento reservado</title>
 <meta name="description" content="Agende uma conversa reservada com a Souvrin, boutique de crédito patrimonial para empresas e famílias.">
@@ -19,54 +19,79 @@
 <style>
 @font-face{font-family:Jost;src:url(/assets/fonts/jost.woff2) format('woff2');font-weight:300 800;font-display:swap}
 @font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format('woff2');font-weight:300 800;font-display:swap}
-:root{--navy:#0B1B33;--navy2:#0F2342;--ouro:#C9A96A;--cob:#8A6A2C;--ala:#FAF9F6;--line:#E8E4DC;--borda:#D4C5A9;--aco:#5F6B7C;--body:#3F4F66}
+:root{--navy:#0B1B33;--navy2:#0F2342;--ouro:#C9A96A;--cob:#8A6A2C;--ala:#FAF9F6;--line:#E8E4DC;--borda:#D4C5A9;--aco:#5A6678;--body:#3F4F66;--erro:#9B2C2C}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
 body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--ala);color:var(--navy);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:12px}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:12px}
 .w{max-width:480px;margin:0 auto;padding:0 20px}
-.top{background:var(--navy);color:#fff;text-align:center;padding:40px 0 64px;border-radius:0 0 28px 28px}
-.av{width:92px;height:92px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 22px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
-.nm{margin-top:16px;font:400 15px Jost,sans-serif;letter-spacing:.42em;padding-left:.42em}
-.tg{margin-top:12px;font:400 22px/1.25 Jost,sans-serif;color:#fff}
+.top{background:var(--navy);color:#fff;text-align:center;padding:32px 0 60px;border-radius:0 0 28px 28px}
+.av{width:76px;height:76px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 19px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
+.nm{margin-top:14px;font:400 15px Jost,sans-serif;letter-spacing:.42em;padding-left:.42em}
+.tg{margin-top:10px;font:400 21px/1.25 Jost,sans-serif;color:#fff}
 .tg em{font-style:normal;color:var(--ouro)}
-.sb{margin-top:8px;font-size:13.5px;color:#B9C2CF}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 40px -30px rgba(11,27,51,.35)}
-.qz{margin-top:-40px;position:relative}
-.mi{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cob)}
-.qz h1{font:400 23px/1.2 Jost,sans-serif;margin-top:8px}
-.pg{display:flex;gap:6px;margin-top:14px}.pg i{flex:1;height:3px;border-radius:3px;background:var(--line)}.pg i.on{background:var(--ouro)}
+.sb{margin-top:6px;font-size:13.5px;color:#C3CBD6}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 20px 40px -30px rgba(11,27,51,.35)}
+.qz{margin-top:-40px;position:relative;scroll-margin-top:12px}
+/* cabeçalho da etapa */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.mi{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cob)}
+.bk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--navy)}
+.bk:before{content:"←";color:var(--cob)}
+.pg{display:flex;gap:6px;margin-top:8px}.pg i{flex:1;height:4px;border-radius:4px;background:var(--line)}.pg i.on{background:var(--cob)}
+.qz h1{font:400 23px/1.22 Jost,sans-serif;margin-top:16px;outline:none}
+.qt{margin-top:18px;font-weight:700;font-size:16px}
+.qz .ex{color:var(--body);font-size:15px;margin-top:6px}
+/* opções tocáveis */
 .op{display:grid;gap:10px;margin-top:18px}
-.op button{all:unset;box-sizing:border-box;display:block;width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:15.5px;cursor:pointer;background:var(--ala);transition:border-color .15s,background .15s}
-.op button:hover,.op button:focus-visible{border-color:var(--ouro);background:#fff}
-.bk{all:unset;cursor:pointer;margin-top:14px;font-size:13.5px;color:var(--aco);text-decoration:underline}
-.rs p{color:var(--body);margin-top:10px;font-size:15px}
-.rs ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:6px;font-size:14.5px;color:var(--body)}
-.rs li b{color:var(--navy)}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:16px;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em}
-.btn.alt{background:transparent;color:var(--navy);border:1px solid var(--borda);margin-top:10px}
+.op button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font-weight:600;font-size:16px;line-height:1.3;cursor:pointer;background:var(--ala);color:var(--navy)}
+.op button:after{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--borda)}
+.op button:hover{border-color:var(--cob);background:#fff}
+.op button[aria-pressed=true]{border-color:var(--navy);background:#fff}
+.op button[aria-pressed=true]:after{border:6px solid var(--navy)}
+.op button small{display:block;font-weight:500;font-size:13.5px;color:var(--aco);margin-top:2px}
+.op.two{grid-template-columns:1fr 1fr}
+/* bloco "por que perguntamos" */
+.why{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ala);border:1px solid var(--line);font-size:14px;color:var(--body)}
+.why b{color:var(--navy)}
+/* atalho direto */
+.dir{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--body)}
+.dir a{font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px;margin-left:6px;padding:12px 0}
+/* etapa final */
+.pv{margin-top:16px;border-radius:14px;background:#E7F0E4;padding:14px 16px;font-size:14.5px;line-height:1.5;color:#1F2A1C;white-space:pre-line;border:1px solid #D2E2CC}
+.pv-l{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--aco)}
+.pv-l + .pv{margin-top:8px}
+.st{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px;counter-reset:s}
+.st li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--body)}
+.st li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.st li.ok:before{content:"✓";background:var(--cob)}
+.st b{color:var(--navy)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--navy);color:#fff;font:700 16px Manrope,sans-serif;letter-spacing:.01em;border:0;cursor:pointer;text-align:center}
+.btn svg{flex:none}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:10px}
+.btn.alt[aria-disabled=true]{border-color:var(--borda);color:var(--aco);cursor:default}
+.err{color:var(--erro);font-size:14.5px;font-weight:600;margin-top:8px;display:flex;gap:8px;align-items:flex-start}
+.err:empty{display:none}
+.err:before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--erro);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.lk{display:inline-block;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+/* aviso junto do cartão */
+.nota{margin-top:12px;padding:0 4px;font-size:13px;line-height:1.5;color:var(--aco)}
+.nota a{padding:12px 0;color:var(--navy);text-decoration:underline;text-underline-offset:2px;font-weight:600}
 h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
 .ld{text-align:center;color:var(--aco);font-size:14.5px}
 .sit{display:grid;gap:12px;margin-top:18px}
-.sit .card{padding:18px 18px 16px;scroll-margin-top:16px}
+.sit .card{padding:18px 18px 8px}
 .sit h3{font:500 17px Jost,sans-serif}
 .sit p{color:var(--body);font-size:14.5px;margin-top:4px}
-.sit button{all:unset;cursor:pointer;margin-top:10px;font-weight:700;font-size:13.5px;color:var(--cob);letter-spacing:.02em}
-.sit .card:target{border-color:var(--ouro)}
+.sit button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14.5px;color:var(--cob)}
 .ln{display:grid;gap:10px;margin-top:18px}
-.ln a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:15px}
+.ln a{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:15px}
 .ln a:after{content:"→";color:var(--cob)}
 .tr{text-align:center;margin:34px 0 0;font-size:12.5px;letter-spacing:.08em;color:var(--aco)}
-.lg{font-size:11.5px;line-height:1.5;color:#8A93A1;text-align:center;margin:18px 0 40px}
-.fd{display:block;margin-top:18px;font-weight:600}
-.fd select,.fd input[type=text],.rs select{display:block;width:100%;margin-top:8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--ala);color:var(--navy);font:600 16px Manrope,sans-serif}
-input[type=range]{width:100%;margin-top:14px;accent-color:var(--cob)}
-.err{color:#9B2C2C;font-size:14px;margin-top:10px}
-button.btn{border:0;cursor:pointer;font-family:inherit}
-button.btn.alt{border:1px solid var(--borda)}
-.big{font:400 40px/1.1 Jost,sans-serif;margin-top:4px}
-.rs .nt{font-size:12px;color:var(--aco)}
+.lg{font-size:12px;line-height:1.5;color:var(--aco);text-align:center;margin:14px 0 40px}
+.lg a{text-decoration:underline;display:inline-block;padding:13px 4px}
+@media (min-width:720px){.top{padding:44px 0 68px}.qz{padding:28px}}
+@media (prefers-reduced-motion:no-preference){.op button,.btn{transition:border-color .15s,background-color .15s}}
 </style>
 </head>
 <body>
@@ -78,9 +103,10 @@ button.btn.alt{border:1px solid var(--borda)}
 </div></header>
 
 <main class="w">
- <section class="card qz" id="agendar" aria-live="polite">
+ <section class="card qz" id="agendar" aria-label="Agendar conversa reservada">
   <div id="q"></div>
  </section>
+ <p class="nota" id="nota">O site não guarda suas respostas: elas só seguem para a Souvrin se você enviar a mensagem no WhatsApp. A Souvrin não é instituição financeira; faz consultoria e intermediação de operações de instituições parceiras, sujeitas a análise de crédito e avaliação do imóvel. <a href="/privacidade/">Privacidade</a></p>
 
  <h2>Momentos em que ajudamos</h2>
  <p class="ld">Escolha o seu e comece por ele.</p>
@@ -95,80 +121,78 @@ button.btn.alt{border:1px solid var(--borda)}
  <nav class="ln" aria-label="Links">
   <a href="/#como-funciona" data-ev="como">Como trabalhamos</a>
   <a href="/conteudo/" data-ev="guias">Guias da Souvrin</a>
+  <a href="/simulador/" data-ev="simulador">Simular uma parcela</a>
   <a href="/#origem" data-ev="origem">Nossa origem</a>
   <a href="/" data-ev="site">Site completo</a>
  </nav>
 
  <p class="tr">ATENDIMENTO INDIVIDUAL · SEM CALL CENTER</p>
- <p class="lg">A Souvrin não é instituição financeira. Atua na consultoria e intermediação de operações concedidas por instituições parceiras, sujeitas a análise de crédito e avaliação do imóvel. <a href="/privacidade/" style="text-decoration:underline">Privacidade</a></p>
+ <p class="lg">© SOUVRIN · <a href="/privacidade/">Política de privacidade</a></p>
 </main>
 
 <script>
 {
-const num=v=>parseFloat(String(v).replace(/[^\d,]/g,'').replace(',','.'))||0;
-const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-const P=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
-const PREM={aval:3500,reg:.01,mip:.0003,dfi:.00005,adm:25};
-let IPCA=4.63,REFIPCA='outubro/2026';
-const pmt=(s,r,n)=>r?s*r/(1-Math.pow(1+r,-n)):s/n;
-function crono(v,r,n,tab,im,o){let s=v,L=[];for(let k=1;k<=n;k++){s*=1+im;const j=s*r,rest=n-k+1;const a=tab==='SAC'?s/rest:pmt(s,r,rest)-j;const seg=s*o.mip+o.imo*o.dfi+o.adm;L.push({a,j,t:a+j+seg});s-=a}return L}
-function iof(v,L){return v*0.0038+L.reduce((x,p,i)=>x+p.a*0.000082*Math.min((i+1)*30,365),0)}
-function tir(liq,L){let a=0,b=1;for(let i=0;i<80;i++){const m=(a+b)/2;const vp=L.reduce((x,p,k)=>x+p.t/Math.pow(1+m,k+1),0);vp>liq?a=m:b=m}return a}
-function prazos(t,m){return m==='pre'?[12,24,36,48,60]:t==='res'?[60,120,180,240]:[60]}
-const CAT={casa:'res',sobrado:'res',casacond:'res',apto:'res',cob:'res',sala:'com',consult:'com',loja:'com',terreno:'ter',terrcond:'ter',pj:'pj60'};
-const LTV={res:.6,pj60:.6,com:.5,ter:.4};
-const padrao=l=>l.includes(180)?180:60;
-function buscaIPCA(cb){const mes=(v,r)=>{IPCA=v;REFIPCA=r;cb()};
-fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json').then(r=>r.json()).then(d=>mes(num(d[0].valor.replace('.',',')),d[0].data.slice(3)+', Banco Central'))
-.catch(()=>fetch('https://brasilapi.com.br/api/taxas/v1').then(r=>r.json()).then(d=>{const x=d.find(t=>t.nome==='IPCA');if(x)mes(+x.valor,'BrasilAPI')}).catch(()=>{}));}
-const WA='5512991346990',TIPOS='<optgroup label="Residencial"><option value="casa">Casa</option><option value="sobrado">Sobrado</option><option value="casacond">Casa em condomínio</option><option value="apto">Apartamento</option><option value="cob">Cobertura</option></optgroup><optgroup label="Comercial"><option value="sala">Sala ou conjunto comercial</option><option value="consult">Consultório ou clínica</option><option value="loja">Loja</option></optgroup><optgroup label="Terreno"><option value="terreno">Terreno de rua (até 3 mil m²)</option><option value="terrcond">Terreno em condomínio</option></optgroup><optgroup label="Outros"><option value="pj">Imóvel residencial em nome de empresa</option><option value="consulta">Galpão, prédio ou rural (sob consulta)</option></optgroup>',
- Q=[{t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão, inventário ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
-    {t:'O atendimento é para',o:['Mim, pessoa física','Minha empresa']}],
- TOT=5,D={t:'casa',i:0,c:0,n:0},R_=[],box=document.getElementById('q'),$=id=>document.getElementById(id),
- ev=n=>{try{(window.dataLayer=window.dataLayer||[]).push({event:'links_'+n})}catch(e){}};
-let tela=0;
-const bar=i=>'<div class="pg">'+Array.from({length:TOT},(_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>';
-const cab=(i,t)=>'<p class="mi">Atendimento reservado · '+(i+1)+' de '+TOT+'</p>'+(i==0?'<h1>Agende uma conversa e saia dela sabendo quais caminhos fazem sentido para o seu patrimônio.</h1>':'')+'<p style="margin-top:'+(i==0?'16':'8')+'px;font-weight:600">'+t+'</p>'+bar(i);
-const nome=()=>{const s=document.createElement('select');s.innerHTML=TIPOS;s.value=D.t;return s.options[s.selectedIndex].text};
-const teto=()=>Math.min(D.i*LTV[CAT[D.t]],25e6);
-const fmt=v=>v?v.toLocaleString('pt-BR'):'';
-const voltar=i=>{if(i>0){box.insertAdjacentHTML('beforeend','<button class="bk" type="button" id="bk">Voltar</button>');$('bk').onclick=()=>step(i-1)}};
-const prox=i=>{ev('passo'+(i+1));step(i+1)};
-function step(i){
- tela=i;
- if(i<2){box.innerHTML=cab(i,Q[i].t)+'<div class="op">'+Q[i].o.map((o,k)=>'<button type="button" data-k="'+k+'">'+o+'</button>').join('')+'</div>';
-  box.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{R_[i]=Q[i].o[b.dataset.k];prox(i)})}
- else if(i==2){box.innerHTML=cab(i,'Tipo de imóvel')+'<label class="fd"><select id="tipo" aria-label="Tipo de imóvel">'+TIPOS+'</select></label><button class="btn" type="button" id="ok">Continuar</button>';
-  $('tipo').value=D.t;$('ok').onclick=()=>{D.t=$('tipo').value;if(!CAT[D.t]){ev('consulta');return fim()}prox(i)}}
- else if(i==3){box.innerHTML=cab(i,'Valor aproximado do imóvel')+'<label class="fd">Em reais<input type="text" id="imo" inputmode="numeric" placeholder="Ex.: 2.000.000" value="'+fmt(D.i)+'"></label><button class="btn" type="button" id="ok">Continuar</button>';
-  $('imo').onchange=e=>e.target.value=fmt(num(e.target.value));
-  $('ok').onclick=()=>{D.i=num($('imo').value);if(!D.i){$('imo').focus();return}
-   if(D.i<1e6||D.i*.3>teto()){ev('consulta');return fim()}
-   D.c=Math.round(Math.min(teto(),Math.max(D.i*.3,D.c)));prox(i)}}
- else if(i==4){const min=D.i*.3,max=teto();
-  box.innerHTML=cab(i,'De quanto você precisa?')+'<label class="fd">Crédito desejado<input type="text" id="cred" inputmode="numeric" value="'+fmt(D.c)+'"></label><input type="range" id="rg" min="'+min+'" max="'+max+'" step="10000" value="'+D.c+'" aria-label="Ajustar crédito"><p class="ld">De '+R(min)+' a '+R(max)+'</p><p class="err" id="err" role="alert"></p><button class="btn" type="button" id="ok">Ver minha simulação</button>';
-  $('rg').oninput=()=>$('cred').value=fmt(+$('rg').value);
-  $('cred').onchange=()=>{const v=num($('cred').value);$('cred').value=fmt(v);$('rg').value=v};
-  $('ok').onclick=()=>{const c=num($('cred').value);if(c<min-1||c>max){$('err').textContent='Para este imóvel, o crédito vai de '+R(min)+' a '+R(max)+'.';return}D.c=c;ev('passo5');resultado()}}
- else return resultado();
- voltar(i)}
-/* parcela: Price, pós (1,19% a.m. + IPCA), como no padrão do /simulador/ */
-function calcula(){const l=prazos(CAT[D.t],'pos'),n=l.includes(D.n)?D.n:padrao(l),r=.0119,im=Math.pow(1+IPCA/100,1/12)-1,
- o={imo:D.i,mip:PREM.mip,dfi:PREM.dfi,adm:PREM.adm},L=crono(D.c,r,n,'Price',im,o),S=crono(D.c,r,n,'Price',0,o);
- return{l,n,r,p1:L[0].t,cet:tir(D.c-iof(D.c,S)-PREM.aval-D.c*PREM.reg,L)}}
+/* Destino do WhatsApp: o mesmo já configurado nesta página antes da revisão.
+   Fica só no link (wa.me), nunca aparece na tela. Para trocar, altere WA. */
+const WA='5512991346990';
+const TOT=5;
+const Q=[
+ {k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão, inventário ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
+ {k:'para',t:'O atendimento é para',o:['Mim, pessoa física','Minha empresa'],two:1},
+ {k:'tipo',t:'Qual imóvel seria a garantia?',ex:'Escolha o mais próximo. Os detalhes ficam para a conversa.',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)']},
+ {k:'valor',t:'Valor aproximado do imóvel',why:'<b>Por que perguntamos:</b> só para dimensionar a estrutura antes da conversa. Não é compromisso nem avaliação, e você pode ajustar depois.',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
+];
+const A={},box=document.getElementById('q'),$=id=>document.getElementById(id);
+const ev=n=>{try{(window.dataLayer=window.dataLayer||[]).push({event:'links_'+n})}catch(e){}};
 const zap=msg=>'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-const base=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.\nObjetivo: '+(R_[0]||'-')+'\nAtendimento para: '+(R_[1]||'-')+'\nTipo de imóvel: '+nome();
-const botoes=msg=>'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg)+'">Enviar pelo WhatsApp</a><button class="btn alt" type="button" id="re">Alterar respostas</button>';
-const liga=()=>{$('go').onclick=()=>ev('whatsapp');$('re').onclick=()=>step(0)};
-function resultado(){tela=5;const x=calcula(),
- msg=base()+'\nValor do imóvel: '+R(D.i)+'\nCrédito desejado: '+R(D.c)+'\nSimulação: Price, pós (IPCA), '+x.n+' meses\nPrimeira parcela estimada: '+R(x.p1);
- box.innerHTML='<p class="mi">Sua parcela começa em cerca de</p><div class="big">'+R(x.p1)+'</div>'+bar(TOT-1)+'<div class="rs"><ul><li><b>Imóvel:</b> '+R(D.i)+'</li><li><b>Crédito:</b> '+R(D.c)+'</li><li><b>Juros:</b> a partir de '+P(x.r*100)+' ao mês + IPCA</li><li><b>CET estimado:</b> '+P(x.cet*100)+' ao mês</li></ul><label class="fd">Prazo<select id="n">'+x.l.map(m=>'<option value="'+m+'">'+m+' meses</option>').join('')+'</select></label><p>Envie a simulação e um especialista retorna para agendar a sua conversa.</p></div>'+botoes(msg)+'<div class="rs"><p class="nt">Simulação prévia, sem valor de proposta. A parcela acompanha a inflação (IPCA de '+P(IPCA)+' ao ano, referência '+REFIPCA+'). Taxas dependem de perfil, imóvel e instituição. O imóvel fica alienado fiduciariamente até a quitação e pode ser perdido em caso de inadimplência.</p></div>';
- $('n').value=x.n;$('n').onchange=()=>{D.n=+$('n').value;resultado()};liga();ev('simulacao')}
-function fim(){tela=6;const msg=base()+(CAT[D.t]&&D.i?'\nValor do imóvel: '+R(D.i):'');
- box.innerHTML='<p class="mi">Vamos conversar</p><h1>Este caso é avaliado por um especialista.</h1>'+bar(TOT-1)+'<div class="rs"><p>Envie suas respostas pelo WhatsApp e desenhamos o caminho com você.</p></div>'+botoes(msg);liga()}
-document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{R_[0]=Q[0].o[b.dataset.o];ev('situacao');step(1);$('agendar').scrollIntoView({behavior:'smooth'})});
+const ICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+let tela=0,abriu=false;
+
+const bar=i=>'<div class="pg" aria-hidden="true">'+Array.from({length:TOT},(_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>';
+const head=(i,lbl)=>'<div class="hd"><p class="mi">'+(lbl||'Etapa '+(i+1)+' de '+TOT)+'</p>'+(i>0?'<button class="bk" type="button" id="bk">Voltar</button>':'')+'</div>'+bar(i);
+
+function show(html,i,foco){
+ box.innerHTML=html;
+ if($('bk'))$('bk').onclick=()=>step(i-1);
+ if(foco){const h=box.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  const r=box.parentElement.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)box.parentElement.scrollIntoView({block:'start'})}
+}
+function step(i,foco=true){
+ if(i>=Q.length)return final(foco);
+ tela=i;const q=Q[i];
+ show(head(i)+(i==0?'<h1>Agende uma conversa reservada</h1><p class="ex">Quatro toques e a mensagem sai pronta no WhatsApp.</p><p class="qt" id="qt">'+q.t+'</p>':'<h1>'+q.t+'</h1>'+(q.ex?'<p class="ex">'+q.ex+'</p>':''))
+  +(q.why?'<p class="why">'+q.why+'</p>':'')
+  +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+q.t+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
+  +(i==0?'<p class="dir">Prefere ir direto?<a id="dir" target="_blank" rel="noopener" href="'+zap('Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.')+'">Falar no WhatsApp</a></p>':''),i,foco);
+ box.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{A[q.k]=q.o[b.dataset.k];ev('passo'+(i+1));step(i+1)});
+ if($('dir'))$('dir').onclick=()=>ev('direto');
+}
+const msg=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.\n'
+ +'Objetivo: '+(A.obj||'-')+'\nAtendimento para: '+(A.para||'-')+'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-');
+function final(foco){
+ tela=4;abriu=false;const i=4;
+ show(head(i)+'<h1>Envie sua mensagem pelo WhatsApp</h1>'
+  +'<ol class="st" id="st"><li id="s1"><span>Toque em <b>Abrir WhatsApp</b>. A mensagem abaixo já vai escrita.</span></li><li id="s2"><span>No WhatsApp, toque em <b>enviar</b>.</span></li><li id="s3"><span>Volte aqui e toque em <b>Já enviei</b>.</span></li></ol>'
+  +'<p class="pv-l" id="pvl">Prévia da mensagem</p><div class="pv" id="pv" aria-labelledby="pvl"></div>'
+  +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>'
+  +'<button class="btn alt" type="button" id="ok" aria-disabled="true" aria-describedby="err">Já enviei</button><p class="err" id="err" role="alert"></p>'
+  +'<a class="lk" href="/simulador/" id="sim">Quer ver uma parcela estimada antes? Abrir o simulador</a>',i,foco);
+ $('pv').textContent=msg();
+ $('go').onclick=()=>{abriu=true;ev('whatsapp');$('s1').className='ok';$('s2').className='ok';$('ok').setAttribute('aria-disabled','false');$('err').textContent=''};
+ $('ok').onclick=()=>{if(!abriu){$('err').textContent='Primeiro toque em Abrir WhatsApp e envie a mensagem. Depois é só voltar aqui.';$('go').focus();return}ev('concluido');pronto()};
+ $('sim').onclick=()=>ev('simulador_final');
+}
+function pronto(){
+ tela=5;
+ show(head(5,'Tudo certo')+'<h1>Obrigado. Agora é com a gente.</h1><p class="ex">Um especialista responde pelo WhatsApp para combinar o melhor horário da sua conversa reservada.</p>'
+  +'<a class="btn alt" target="_blank" rel="noopener" id="de" href="'+zap(msg())+'">'+ICO+'Não enviou? Abrir o WhatsApp de novo</a>'
+  +'<a class="btn" href="/conteudo/">Enquanto isso, ler os guias da Souvrin</a>',5,true);
+ $('bk').onclick=()=>final(true);
+}
+document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q[0].o[b.dataset.o];ev('situacao');step(1)});
 document.querySelectorAll('.ln a').forEach(a=>a.onclick=()=>ev('link_'+a.dataset.ev));
-step(0);buscaIPCA(()=>{if(tela==5)resultado()})}
+step(0,false);
+}
 </script>
 </body>
 </html>
