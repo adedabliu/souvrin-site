@@ -8,9 +8,9 @@ palavra_chave: home equity Brasil 2026
 resumo: As concessões de crédito com garantia de imóvel avançaram 30,9% no primeiro semestre de 2026. O movimento revela uma mudança de mentalidade sobre patrimônio e liquidez.
 imagem: sala-cidade
 imagem_alt: Sala de apartamento com sofá azul e janelas amplas para a cidade
-rascunho: sim
+rascunho: nao
 ---
-O home equity Brasil 2026 deixou de ser assunto de nicho: as concessões de crédito com garantia de imóvel somaram R$ 6,67 bilhões no primeiro semestre de 2026, alta de 30,9% sobre o mesmo período de 2025, segundo dados da Abecip. Por trás do número, há uma mudança de mentalidade: proprietários passaram a enxergar o imóvel não só como moradia ou reserva, mas como fonte estruturada de liquidez, sem precisar vender.
+O home equity Brasil 2026 deixou de ser assunto de nicho: as concessões de crédito com garantia de imóvel somaram R$ 6,67 bilhões no primeiro semestre de 2026, alta de 30,9% sobre o mesmo período de 2025, segundo dados da [Abecip](https://www.abecip.org.br/credito-imobiliario/indicadores/cgi). Por trás do número, há uma mudança de mentalidade: proprietários passaram a enxergar o imóvel não só como moradia ou reserva, mas como fonte estruturada de liquidez, sem precisar vender.
 
 Os mesmos dados apontam valor médio de operação de R$ 267 mil e prazo médio de 13 anos, com a carteira total da modalidade em R$ 34,1 bilhões. São médias de mercado, não condições de oferta. Elas servem para entender o comportamento do país, não para prometer o que qualquer pessoa receberá. Cada operação depende de avaliação do imóvel, documentação, renda e análise da instituição financeira.
 
@@ -44,7 +44,7 @@ Comparar propostas exige olhar o custo efetivo total, o valor líquido recebido 
 
 Quando uma modalidade cresce 30,9% sobre o mesmo semestre do ano anterior, ela atrai também promessas exageradas. O antídoto é critério: fonte nos números, contrato lido com calma, objetivo definido e parcela sustentável. Patrimônio se constrói em décadas. A decisão de usar uma parte dele como garantia merece o mesmo respeito.
 
-Para quem pensa em usar o equity como passo seguinte, e não como socorro, o artigo [imóvel valorizado, caixa preservado](/conteudo/usar-imovel-como-garantia-para-investir/) aprofunda esse ângulo.
+Para quem pensa em usar o equity como passo seguinte, e não como socorro, vale entender [quanto do imóvel vira crédito](/conteudo/ltv-quanto-do-imovel-vira-credito/) antes de qualquer decisão.
 
 ## Perguntas frequentes
 
