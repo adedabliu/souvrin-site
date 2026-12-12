@@ -2,6 +2,7 @@
 titulo: Negociar só com o gerente pode custar caro
 descricao: Aceitar a primeira proposta de crédito pode sair caro. Veja o que comparar entre instituições, o valor da portabilidade e quando ficar onde está.
 data: 2026-12-03
+atualizado: 2026-12-12
 categoria: geral
 formato: artigo
 palavra_chave: comparar condições de crédito
@@ -9,7 +10,9 @@ resumo: O gerente apresenta o que a casa dele oferece. Comparar é o que revela 
 imagem: apto-vista
 imagem_alt: Apartamento amplo com janela do piso ao teto e vista da cidade
 ---
-Uma relação de anos com o banco traz confiança, e muitas vezes a primeira proposta é aceita sem segunda leitura. Negociar só com o gerente pode custar caro porque ele apresenta as condições de uma instituição: sem comparação, você não sabe se são boas para o seu perfil. Isso não significa que a proposta dele seja ruim. Significa que ainda não foi testada.
+Negociar só com o gerente pode custar caro porque ele apresenta as condições de uma única instituição. Sem comparação, você não sabe se a proposta é boa para o seu perfil. Isso não significa que ela seja ruim: significa que ainda não foi testada contra outras ofertas pelo custo efetivo total.
+
+Uma relação de anos com o banco traz confiança, e muitas vezes a primeira proposta é aceita sem segunda leitura.
 
 ## O que muda de uma instituição para outra
 

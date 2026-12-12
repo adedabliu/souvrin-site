@@ -2,6 +2,7 @@
 titulo: Crédito com garantia de imóvel: o processo completo
 descricao: Do primeiro contato à liberação do dinheiro: veja cada etapa do crédito com garantia de imóvel, quem decide o quê, o que é pedido e quanto tempo leva.
 data: 2026-11-26
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: como funciona crédito com garantia de imóvel
@@ -9,7 +10,9 @@ resumo: Sete etapas, do diagnóstico ao registro em cartório, explicadas por qu
 imagem: casa-jardim
 imagem_alt: Casa contemporânea com ripado de madeira, jardim tropical e piscina
 ---
-Quem pensa em usar um imóvel como garantia quer saber, antes de qualquer número, como a operação acontece: quem analisa, o que precisa ser entregue, quando o dinheiro cai e em que ponto ainda dá para desistir. A resposta curta é que o processo tem sete etapas, leva em geral algumas semanas e depende de três decisões que não são suas nem nossas: a análise de crédito, o laudo de avaliação e o registro no cartório. Este guia mostra cada uma delas como a Souvrin conduz no dia a dia.
+O crédito com garantia de imóvel passa por sete etapas: conversa reservada, diagnóstico do imóvel e da renda, estrutura e comparação de propostas, documentação, análise de crédito e avaliação, contrato e registro, e liberação. Três decisões não são suas nem da Souvrin: a análise de crédito, o laudo de avaliação e o registro no cartório.
+
+Quem pensa em usar um imóvel como garantia quer saber, antes de qualquer número, como a operação acontece: quem analisa, o que precisa ser entregue, quando o dinheiro cai e em que ponto ainda dá para desistir. Este guia mostra cada etapa como a Souvrin conduz no dia a dia.
 
 ## Quem faz o quê na operação
 

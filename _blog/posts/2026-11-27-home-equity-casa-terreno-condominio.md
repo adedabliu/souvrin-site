@@ -2,6 +2,7 @@
 titulo: Home equity com casa ou terreno em condomínio
 descricao: Casas e terrenos em condomínio podem garantir crédito, mas com regras próprias: veja limites, documentos, averbação e o uso para construir ou ter capital.
 data: 2026-11-27
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: home equity terreno em condomínio
@@ -9,7 +10,9 @@ resumo: Casas em condomínio costumam ser bem aceitas; terrenos, nem sempre. Vej
 imagem: rua-arborizada
 imagem_alt: Rua arborizada com edifícios residenciais de alto padrão
 ---
-Quem tem uma casa ou um lote em condomínio fechado costuma ter ali uma parte importante do patrimônio e, muitas vezes, nenhuma forma simples de transformá-lo em liquidez sem vender. O crédito com garantia de imóvel resolve isso: casas em condomínio tendem a ser bem aceitas, enquanto terrenos entram em menos instituições e com limite menor. A diferença está na forma como o mercado enxerga a revenda de cada tipo de bem.
+Sim, casa ou terreno em condomínio podem servir de garantia no home equity. Casas em condomínio tendem a ser bem aceitas pelas instituições; terrenos entram em menos instituições e com limite menor de crédito. A diferença está na forma como o mercado enxerga a revenda de cada tipo de bem.
+
+Quem tem uma casa ou um lote em condomínio fechado costuma ter ali uma parte importante do patrimônio e, muitas vezes, nenhuma forma simples de transformá-lo em liquidez sem vender.
 
 ## Por que imóveis em condomínio são bem vistos
 

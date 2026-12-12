@@ -2,6 +2,7 @@
 titulo: Negativado pode ter crédito com garantia de imóvel?
 descricao: Restrição no CPF, processos ou risco no SCR não impedem a análise quando há um bom imóvel em garantia. Veja o que pesa, os riscos e como evitar golpes.
 data: 2026-11-27
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: empréstimo com garantia de imóvel para negativado
@@ -9,7 +10,9 @@ resumo: Uma restrição no nome, um processo judicial ou um apontamento no SCR n
 imagem: sala-cidade
 imagem_alt: Sala de apartamento com sofá azul e janelas amplas para a cidade
 ---
-Uma restrição no CPF, um processo judicial ou um apontamento de atraso no histórico de crédito costumam fechar portas no crédito comum, mesmo para quem tem patrimônio relevante em imóveis. Com um bom imóvel em garantia, essas situações não impedem automaticamente a análise, porque a garantia reduz o risco da instituição; ainda assim, não existe aprovação garantida, e a renda precisa sustentar a parcela. Este artigo explica o que pesa, quais são os riscos e quando é melhor organizar a casa antes.
+Sim, quem está negativado pode pedir crédito com garantia de imóvel. Uma restrição no CPF ou um processo judicial não impedem automaticamente a análise, porque a garantia reduz o risco da instituição. Ainda assim, não existe aprovação garantida: a renda precisa sustentar a parcela, e cada instituição pesa o histórico de um jeito.
+
+Este artigo explica o que pesa na análise, quais são os riscos e quando é melhor organizar a casa antes.
 
 ## Por que a garantia muda a análise
 

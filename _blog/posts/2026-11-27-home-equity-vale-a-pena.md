@@ -2,6 +2,7 @@
 titulo: Home equity vale a pena? Quando sim e quando não
 descricao: Home equity vale a pena? Compare com vender o imóvel, crédito sem garantia e financiamento, e veja critérios objetivos para decidir e quando não fazer.
 data: 2026-11-27
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: home equity vale a pena
@@ -9,7 +10,9 @@ resumo: Para quem tem patrimônio em imóveis, o home equity pode ser a forma ma
 imagem: interior-sofisticado
 imagem_alt: Sala de estar com sofá claro, poltrona de madeira e porta para o jardim
 ---
-Quem tem boa parte do patrimônio em imóveis e precisa de liquidez costuma oscilar entre vender, pegar um empréstimo comum ou usar o imóvel como garantia, sem um critério claro para escolher. O home equity vale a pena quando existe um destino definido para o dinheiro, a parcela cabe com folga e o custo total fica abaixo das alternativas; fora disso, tende a ser um risco desnecessário. A seguir, as comparações e os critérios que usamos na Souvrin para chegar a essa resposta.
+Home equity vale a pena quando existe um destino definido para o dinheiro, a parcela cabe com folga no caixa e o custo total fica abaixo das alternativas, como vender o imóvel às pressas ou tomar crédito sem garantia. Fora dessas condições, tende a ser um risco desnecessário sobre o patrimônio.
+
+Quem tem boa parte do patrimônio em imóveis e precisa de liquidez costuma oscilar entre vender, pegar um empréstimo comum ou usar o imóvel como garantia, sem um critério claro. A seguir, as comparações e os critérios que usamos na Souvrin para chegar a essa resposta.
 
 ## O que o home equity oferece, em uma frase
 

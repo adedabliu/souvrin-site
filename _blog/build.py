@@ -48,7 +48,8 @@ FORMATO = {'artigo': 'Artigo', 'duvida': 'Dúvida respondida'}
 
 CSS = """
 .post{max-width:760px;margin:0 auto}
-.post .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:14px;color:var(--aco)}
+.post .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:14px;color:var(--aco)}.post .meta a{color:var(--cob)}
+.post .body p.resposta{font-size:19px;line-height:1.65;color:var(--navy);padding:18px 22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--ouro);border-radius:0 14px 14px 0}
 .post .body{margin-top:32px}
 .post .body h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 14px}
 .post .body h3{font-size:20px;margin:28px 0 10px}
@@ -309,6 +310,10 @@ def build():
         if p.get('manual'):
             continue
         body, faq = md_to_html(p['md'])
+        body = body.replace('<p>', '<p class="resposta">', 1) if body.startswith('<p>') else body
+        resposta = re.sub(r'<[^>]+>', '', body.split('</p>', 1)[0]) if body.startswith('<p') else ''
+        if resposta and not 40 <= len(resposta.split()) <= 60:
+            avisos.append(f'{p["slug"]}: 1º parágrafo com {len(resposta.split())} palavras (resposta direta: 40–60)')
         for r in rascunhos:
             body = re.sub(rf'<a href="/conteudo/{r}/">(.*?)</a>', r'\1', body)
         p['faq'] = faq
@@ -333,9 +338,12 @@ def build():
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "BlogPosting", "@id": url + "#post", "headline": p['titulo'], "description": p['descricao'],
              "datePublished": str(p['data']), "dateModified": str(p['atualizado']), "inLanguage": "pt-BR",
-             "mainEntityOfPage": url, "url": url, "image": SITE + "/assets/og.png", "wordCount": words,
+             "mainEntityOfPage": url, "url": url, "wordCount": words,
+             "image": SITE + (f"/assets/fotos/{p['imagem']}.webp" if p.get('imagem') else "/assets/og.png"),
+             "abstract": html.unescape(resposta),
+             "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".post .resposta"]},
              "keywords": p.get('palavra_chave', ''), "articleSection": cat_nome,
-             "author": {"@type": "Organization", "name": "Equipe Souvrin", "url": SITE + "/"},
+             "author": {"@type": "Organization", "name": "Equipe Souvrin", "url": SITE + "/#origem", "parentOrganization": {"@id": SITE + "/#org"}},
              "publisher": {"@id": SITE + "/#org"}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
@@ -353,7 +361,7 @@ def build():
   <nav class="crumb" aria-label="Você está em"><a href="../../">Início</a> / <a href="../">Conteúdo</a> / {E(cat_nome)}</nav>
   <span class="selo">{E(FORMATO.get(p['formato'], 'Artigo'))}</span>
   <h1 style="margin-top:14px;font-size:clamp(32px,4.4vw,50px)">{E(p['titulo'])}</h1>
-  <div class="meta"><span>Por Equipe Souvrin</span><time datetime="{p['data']}">{data_br(p['data'])}</time><span>{p['min']} min de leitura</span></div>{capa}
+  <div class="meta"><span>Por <a href="../../#origem" rel="author">Equipe Souvrin</a></span><span>Publicado em <time datetime="{p['data']}">{data_br(p['data'])}</time></span><span>Atualizado em <time datetime="{p['atualizado']}">{data_br(p['atualizado'])}</time></span><span>{p['min']} min de leitura</span></div>{capa}
   <div class="body">
 {body}
   </div>
@@ -405,6 +413,20 @@ def build():
     sm += f'  <url><loc>{SITE}/conteudo/</loc><lastmod>{ult}</lastmod><priority>0.8</priority></url>\n'
     sm += ''.join(f'  <url><loc>{SITE}/conteudo/{p["slug"]}/</loc><lastmod>{p["atualizado"]}</lastmod><priority>0.7</priority></url>\n' for p in posts)
     (ROOT / 'sitemap.xml').write_text(sm + '</urlset>\n')
+
+    # llms.txt: mapa curto do site para assistentes de IA (https://llmstxt.org)
+    guias = ''.join(f'- [{p["titulo"]}]({SITE}/conteudo/{p["slug"]}/): {p.get("resumo") or p["descricao"]}\n' for p in posts)
+    (ROOT / 'llms.txt').write_text(
+        '# SOUVRIN Soluções Financeiras\n\n'
+        '> Boutique de crédito patrimonial em São Paulo: crédito com garantia de imóvel (home equity) e cartas de consórcio '
+        'contempladas para empresas e famílias. A Souvrin atua na originação; a análise, a concessão e a cobrança do crédito '
+        'são da instituição financeira.\n\n'
+        'Os guias abaixo são escritos pela Equipe Souvrin, com data de publicação e de atualização em cada página. '
+        'Taxas, prazos e limites citados são referências e dependem da análise de cada instituição.\n\n'
+        f'## Páginas\n\n- [Início]({SITE}/): o que a Souvrin faz e o método Soberania Patrimonial\n'
+        f'- [Simulador]({SITE}/simulador/): simulação prévia de parcela, sem valor de proposta\n'
+        f'- [Política de Privacidade]({SITE}/privacidade/)\n\n'
+        f'## Guias\n\n{guias}')
 
     print(f'ok: {len(posts)} posts em /conteudo/')
     for a in avisos:

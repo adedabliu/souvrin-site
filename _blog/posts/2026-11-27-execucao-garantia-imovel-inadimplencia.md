@@ -2,6 +2,7 @@
 titulo: Se não pagar o empréstimo com garantia de imóvel
 descricao: Atraso nas parcelas pode levar à consolidação da propriedade e ao leilão do imóvel. Veja o rito da Lei 9.514/1997 e como agir antes de chegar lá.
 data: 2026-11-27
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: o que acontece se não pagar empréstimo com garantia de imóvel
@@ -9,7 +10,9 @@ resumo: Do primeiro atraso ao leilão, a execução da alienação fiduciária s
 imagem: mesa-trabalho-documentos
 imagem_alt: Mesa de trabalho com documentos diante de janela com vista da cidade
 ---
-Quem oferece o imóvel em garantia costuma ter uma dúvida que nem sempre faz em voz alta: e se um dia as parcelas não couberem mais? Se a dívida não for paga, a instituição credora pode, depois de uma intimação com prazo de 15 dias para regularizar, consolidar a propriedade em seu nome e levar o imóvel a leilão, tudo pela via extrajudicial, no Registro de Imóveis. Conhecer esse rito é a melhor forma de evitar que ele alcance o seu patrimônio.
+Se o empréstimo com garantia de imóvel não for pago, a instituição credora pode, depois de intimar o devedor com prazo de 15 dias para regularizar, consolidar a propriedade em seu nome e levar o imóvel a leilão, pela via extrajudicial, no Registro de Imóveis. Conhecer esse rito é a melhor forma de evitá-lo.
+
+Quem oferece o imóvel em garantia costuma ter uma dúvida que nem sempre faz em voz alta: e se um dia as parcelas não couberem mais?
 
 ## Por que a execução é rápida
 

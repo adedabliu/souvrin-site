@@ -2,6 +2,7 @@
 titulo: LTV: quanto do seu imóvel pode virar crédito
 descricao: Entenda o LTV no crédito com garantia de imóvel: como se calcula, por que o limite muda conforme o tipo de bem e o que define o valor realmente liberado.
 data: 2026-11-26
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: LTV empréstimo com garantia de imóvel
@@ -9,7 +10,9 @@ resumo: O LTV mostra que fatia do valor do imóvel pode ser convertida em crédi
 imagem: rua-arborizada
 imagem_alt: Rua arborizada com edifícios residenciais de alto padrão
 ---
-Quem construiu patrimônio em imóveis e precisa de liquidez para um projeto, um investimento ou a reorganização das finanças esbarra rápido em uma sigla: **LTV**, de *loan to value*. Ela mede a proporção entre o valor do crédito e o valor de avaliação do bem oferecido em garantia. Em operações com apartamentos, o teto costuma ficar em até 60%. Um imóvel avaliado em R$ 2 milhões, por exemplo, comportaria um crédito de até cerca de R$ 1,2 milhão. Casas, imóveis comerciais e terrenos costumam ter um limite mais baixo.
+LTV, de *loan to value*, é a proporção entre o valor do crédito e o valor de avaliação do imóvel oferecido em garantia. É ele que define quanto do seu imóvel pode virar crédito. O limite muda conforme o tipo de bem: apartamentos costumam ter o teto mais alto; casas, imóveis comerciais e terrenos, tetos menores.
+
+Em operações com apartamentos, o teto costuma ficar em até 60%. Um imóvel avaliado em R$ 2 milhões, por exemplo, comportaria um crédito de até cerca de R$ 1,2 milhão.
 
 Esse percentual é um teto, não uma promessa. O valor que de fato sai depende de avaliação, renda comprovada e situação documental do imóvel, e cada instituição aplica as próprias regras.
 

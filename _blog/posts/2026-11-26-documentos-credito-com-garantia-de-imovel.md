@@ -2,6 +2,7 @@
 titulo: Documentos para crédito com garantia de imóvel
 descricao: Lista dos documentos pedidos no crédito com garantia de imóvel para pessoa física, empresa e o próprio imóvel, e os cuidados que evitam atraso na análise.
 data: 2026-11-26
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: documentos para empréstimo com garantia de imóvel
@@ -9,7 +10,9 @@ resumo: O que separar sobre você, sobre a empresa e sobre o imóvel, em que mom
 imagem: apto-vista
 imagem_alt: Apartamento amplo com janela do piso ao teto e vista da cidade
 ---
-A documentação é a etapa que mais atrasa uma operação com garantia de imóvel, e quase sempre por motivos simples: certidão vencida, arquivo ilegível ou um dado que não bate entre dois documentos. Em linhas gerais, a instituição pede três blocos de papéis: os do proponente, os da renda e os do imóvel. A lista exata muda de uma instituição para outra, mas o núcleo é sempre parecido, e organizá-lo antes encurta semanas do processo.
+Para crédito com garantia de imóvel, a instituição pede três blocos de documentos: os do proponente, os da renda e os do imóvel. A lista exata muda de uma instituição para outra, mas o núcleo é parecido. Organizá-lo antes, com certidões válidas e arquivos legíveis, evita a etapa que mais atrasa a operação.
+
+Os atrasos quase sempre têm motivos simples: certidão vencida, arquivo ilegível ou um dado que não bate entre dois documentos.
 
 ## Quando cada documento entra
 

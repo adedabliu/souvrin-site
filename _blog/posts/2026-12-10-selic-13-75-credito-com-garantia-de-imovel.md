@@ -2,6 +2,7 @@
 titulo: Selic a 13,75%: o que muda para quem tem imóvel quitado
 descricao: Com a Selic mantida em 13,75%, o crédito com garantia de imóvel com juros altos exige comparar custo total, prazo e impacto no patrimônio antes de assinar.
 data: 2026-12-10
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: crédito com garantia de imóvel com juros altos
@@ -10,7 +11,7 @@ imagem: fachada-noite
 imagem_alt: Fachada de casa contemporânea em pedra clara e madeira, iluminada ao anoitecer
 rascunho: nao
 ---
-Com a Selic mantida em 13,75% ao ano, o crédito com garantia de imóvel com juros altos não é uma decisão de impulso: é uma decisão de estrutura. Para quem tem um imóvel quitado em São Paulo, a pergunta certa não é apenas quanto custa tomar crédito, mas quanto custa continuar pagando caro por liquidez em outras linhas, sem usar o patrimônio que já existe.
+Com a Selic mantida em 13,75% ao ano, crédito com garantia de imóvel deixa de ser decisão de impulso e passa a ser decisão de estrutura. Para quem tem imóvel quitado, a pergunta não é só quanto custa tomar crédito, mas quanto custa seguir pagando caro por liquidez em outras linhas, sem usar o patrimônio.
 
 O Comitê de Política Monetária manteve a taxa básica em 13,75% ao ano na reunião de 9 de dezembro de 2026, a última do ano, em decisão unânime ([Reuters, 09/12/2026](https://www.reuters.com/pt/economia/V4LECZJ5XBJSFID5MFDR3BKFRM-2026-12-09/)). O comunicado falou em serenidade e cautela diante das incertezas. Para o dono de patrimônio, cautela não significa paralisia. Significa comparar com método.
 

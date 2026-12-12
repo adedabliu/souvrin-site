@@ -2,7 +2,7 @@
 titulo: Home equity em 2027: liquidez sem vender o imóvel
 descricao: Home equity em 2027: com a Selic em 13,75% e as concessões em alta em 2026, entenda quando usar o imóvel como garantia para liquidez sem vender o bem.
 data: 2026-12-11
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: home equity 2027
@@ -11,7 +11,9 @@ imagem: sala-cidade
 imagem_alt: Sala de apartamento com sofá azul e janelas amplas para a cidade
 rascunho: nao
 ---
-O home equity entra em 2027 maior do que entrou em 2026: as concessões de crédito com garantia de imóvel somaram R$ 6,67 bilhões no primeiro semestre de 2026, alta de 30,9% sobre o mesmo período de 2025, segundo dados da [Abecip](https://www.abecip.org.br/credito-imobiliario/indicadores/cgi). Para quem tem patrimônio imobiliário, a pergunta de 2027 não é se a modalidade existe. É quando ela faz sentido: acessar liquidez estruturada sobre o imóvel, sem vender o bem e sem transformar patrimônio em pressa.
+O home equity entra em 2027 maior do que entrou em 2026: as concessões de crédito com garantia de imóvel somaram R$ 6,67 bilhões no primeiro semestre de 2026, alta de 30,9% sobre o mesmo período de 2025, segundo dados da [Abecip](https://www.abecip.org.br/credito-imobiliario/indicadores/cgi). A modalidade cresce porque permite liquidez sem vender o imóvel.
+
+Para quem tem patrimônio imobiliário, a pergunta de 2027 não é se a modalidade existe. É quando ela faz sentido: acessar liquidez estruturada sobre o imóvel, sem vender o bem e sem transformar patrimônio em pressa.
 
 O ponto de partida do ano é conhecido. Na última reunião de 2026, em 9 de dezembro, o Copom manteve a Selic em 13,75% ao ano, sem indicar quando os cortes voltam. Isso é fato, não previsão. O que vier em 2027 — manutenção, queda ou nova alta — é cenário, e cenário não se assina em contrato. Quem estrutura uma operação no início do ano deve decidir pelo custo total e pela parcela de hoje, não pela esperança de um juro menor amanhã.
 

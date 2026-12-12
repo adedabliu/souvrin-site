@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 Disallow: /_simulador/
+Disallow: /_blog/
+
+# Buscadores e assistentes de IA: o conteúdo público pode ser lido e citado
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /_simulador/
+Disallow: /_blog/
+
 Sitemap: https://www.souvrin.com.br/sitemap.xml
