@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.bcb.gov.br https://brasilapi.com.br; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co https://api.bcb.gov.br https://brasilapi.com.br; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Simulador de crédito com garantia de imóvel | SOUVRIN</title>
 <meta name="description" content="Simule Price ou SAC, taxa prefixada ou IPCA, veja a parcela estimada e compare com outras linhas. Imóveis a partir de R$ 1 milhão.">
@@ -85,7 +85,13 @@ svg{width:100%;height:auto}.amz{border:1px solid var(--ouro);background:#FBF6EA;
 <div class="amz" id="amz"></div>
 
 <div><h3>O mesmo valor, por mês, em outras opções</h3></div><div id="bars" style="display:grid;gap:14px"></div><p class="nt" id="nbar"></p>
-<a class="btn cta" id="wa" target="_blank" rel="noopener">Agendar minha conversa reservada</a><a class="btn" id="ver">Conhecer minha proposta</a></section>
+<button class="btn cta" id="wa" type="button">Agendar minha conversa reservada</button><a class="btn" id="ver">Conhecer minha proposta</a></section>
+<form class="pn" id="lead" hidden novalidate><h3>Reserve sua conversa</h3><p class="nt">Enviamos junto a estimativa que você viu. Ela é uma simulação prévia, sem valor de proposta.</p>
+<label>Nome completo<input id="l-nome" autocomplete="name"></label><label>Telefone / WhatsApp<input id="l-tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+<input type="text" id="l-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="l-ok" style="width:auto;margin-top:4px"><span>Autorizo a Souvrin a me contatar pelo WhatsApp para agendar a conversa, conforme a <a href="../privacidade/">Política de Privacidade</a>.</span></label>
+<p class="err" id="l-err" role="alert"></p><button class="btn cta" id="l-env" type="submit">Enviar</button></form>
+<div class="pn" id="l-ok-msg" hidden tabindex="-1"><h3>Recebemos o seu pedido</h3><p>Reservamos a sua conversa. Um especialista da Souvrin entra em contato no horário combinado. A estimativa enviada é uma simulação prévia, sem valor de proposta ou aprovação de crédito.</p></div>
 <div class="pn" id="consulta" hidden><p>Este tipo de imóvel é avaliado caso a caso.</p><a class="btn cta" target="_blank" rel="noopener" href="https://wa.me/5512991346990?text=Quero%20avaliar%20um%20im%C3%B3vel%20sob%20consulta">Falar com um especialista</a></div><p class="nt">A Souvrin não é instituição financeira: atua na originação e intermediação. Simulação prévia, sem valor de proposta. Taxas “a partir de” dependem de perfil, imóvel e instituição. O imóvel fica alienado fiduciariamente até a quitação e pode ser perdido em caso de inadimplência.</p></div></div></div></div>
 <script>
 const $=i=>document.getElementById(i);
@@ -129,12 +135,12 @@ const VER='/conteudo/como-funciona-o-simulador-souvrin/';
 const q0=le();if(q0){$('tipo').value=q0.t;$('imo').value=q0.i.toLocaleString('pt-BR');$('cred').value=q0.c.toLocaleString('pt-BR');$('tab').value=q0.s;$('mod').value=q0.m}
 function listaPrazos(pref){const t=$('tipo').value,l=prazos(CAT[t]||'res',$('mod').value),v=l.includes(pref)?pref:padrao(l);$('n').innerHTML=l.map(m=>`<option value="${m}">${m} meses</option>`).join('');$('n').value=v}
 listaPrazos(q0&&q0.n);
-let atual;
+let atual,atualX;
 function calc(){const t=$('tipo').value,i=num($('imo').value),c=num($('cred').value),cat=CAT[t],max=Math.min(i*(LTV[cat]||.5),25e6);$('rg').min=i*.3;$('rg').max=max;
 $('consulta').hidden=!!cat;if(!cat){$('res').hidden=true;$('err').textContent='';return}
 let e='';if(i<1e6)e='Atendemos imóveis a partir de R$ 1 milhão.';else if(i*.3>max)e='Para este valor de imóvel, desenhamos a estrutura sob consulta.';else if(c<i*.3-1||c>max)e='Para este imóvel, o crédito vai de '+R(i*.3)+' a '+R(max)+'.';
 $('err').textContent=e;$('res').hidden=!!e;if(e)return;if(document.activeElement!==$('rg'))$('rg').value=c;
-const q={t,i,c,n:+$('n').value,s:$('tab').value,m:$('mod').value},x=sim(q);atual=q;
+const q={t,i,c,n:+$('n').value,s:$('tab').value,m:$('mod').value},x=sim(q);atual=q;atualX=x;
 $('p1').textContent=R(x.L[0].t);
 $('chips').innerHTML=[x.n+' meses','juros a partir de '+P(x.r*100)+' ao mês'+(x.pre?'':' + IPCA'),'custo total estimado (CET) '+P(x.cet*100)+' ao mês'].map(s=>`<span>${s}</span>`).join('');
 $('alerta').textContent=x.pre?'Taxa fixa do começo ao fim. Você continua usando o imóvel.':'A parcela acompanha a inflação (IPCA de '+P(IPCA)+' ao ano, referência '+REFIPCA+'). Você continua usando o imóvel.';
@@ -142,10 +148,35 @@ $('amz').innerHTML=destaque(q,x)+'<p class="nt">Valores aproximados. Valem as re
 const b=[{nm:'Com garantia de imóvel',m:x.n,p:x.L[0].t,me:1},...x.linhas],M=Math.max(...b.map(l=>l.p));
 $('bars').innerHTML=b.map(l=>`<div class="bar${l.me?' me':''}"><div><span>${l.nm} (${l.m?l.m+'x':'só os juros'})</span><b>${R(l.p)}</b></div><i style="width:${Math.max(3,l.p/M*100)}%"></i></div>`).join('');
 $('nbar').textContent='Prazos diferentes. Prazo maior reduz a parcela e aumenta o custo total. Médias do Banco Central '+(['pj60','com'].includes(CAT[q.t])?'para empresas':'para pessoas físicas')+', outubro/2026.';
-$('wa').href=zap(q,x);$('ver').href=VER+'#'+hash(q)}
+$('ver').href=VER+'#'+hash(q)}
 $('f').addEventListener('change',e=>{if(e.target.id==='rg')return;if(['tipo','mod'].includes(e.target.id))listaPrazos(+$('n').value);if(['tipo','imo'].includes(e.target.id)){const i=num($('imo').value),mx=Math.min(i*(LTV[CAT[$('tipo').value]]||.5),25e6),v=num($('cred').value);if(i>=1e6&&i*.3<=mx)$('cred').value=Math.round(Math.min(mx,Math.max(i*.3,v))).toLocaleString('pt-BR')}if(['imo','cred'].includes(e.target.id))e.target.value=num(e.target.value).toLocaleString('pt-BR');calc()});
 $('rg').addEventListener('input',()=>{const v=+$('rg').value;$('cred').value=v.toLocaleString('pt-BR');calc();$('rg').value=v});
-calc();buscaIPCA(calc);</script>
+calc();buscaIPCA(calc);
+/* envio ao CRM da Souvrin (intake-site). Sem segredo no navegador; a Edge Function valida, deduplica e limita. */
+const INTAKE='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/intake-site';
+const intake={
+ utm(){const p=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(p.get(k))o[k]=p.get(k)});return o},
+ chave(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))},
+ async enviar(dados){
+  const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados,pagina:location.origin+location.pathname,referrer:document.referrer||'',utm:intake.utm()})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');return true}
+};
+let chaveLead=intake.chave();
+$('wa').addEventListener('click',()=>{$('lead').hidden=false;$('wa').hidden=true;$('l-nome').focus()});
+$('lead').addEventListener('submit',async e=>{e.preventDefault();
+const dg=v=>v.replace(/\D/g,'');
+if(!$('l-nome').value.trim()||dg($('l-tel').value).length<10){$('l-err').textContent='Informe o nome e o WhatsApp com DDD.';return}
+if(!$('l-ok').checked){$('l-err').textContent='Marque a autorização para continuar.';return}
+if(!atual||!atualX){$('l-err').textContent='Refaça a simulação e tente de novo.';return}
+$('l-err').textContent='';const b=$('l-env'),rot=b.textContent;b.disabled=true;b.textContent='Enviando…';
+const q=atual,x=atualX;
+try{await intake.enviar({chave:chaveLead,website:$('l-hp').value,nome:$('l-nome').value,telefone:$('l-tel').value,
+ consentimento:{aceito:true,texto:$('l-ok').nextElementSibling.textContent.trim(),versao:'site-2026-12'},
+ simulacao:{tipo_imovel:q.t,valor_imovel:q.i,credito:q.c,prazo:x.n,tabela:q.s,modalidade:q.m,parcela_inicial:Math.round(x.L[0].t*100)/100,
+  premissas:{ipca_aa:IPCA,ipca_ref:REFIPCA,juros_mensal:x.r,cet_mensal:x.cet,premissas_custos:PREM,exibido:R(x.L[0].t)},versao_calculo:'sim-2026-12',exibido_em:new Date().toISOString()}});
+ $('lead').hidden=true;$('l-ok-msg').hidden=false;$('l-ok-msg').focus()
+}catch(err){$('l-err').textContent=err.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em instantes.';b.disabled=false;b.textContent=rot}});
+</script>
 </main>
 <footer>
  <div class="ft">
