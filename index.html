@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Crédito patrimonial com garantia de imóvel | SOUVRIN</title>
 <meta name="description" content="Crédito com garantia de imóvel (home equity) e cartas contempladas para empresas e famílias em São Paulo. Liquidez sem vender o seu patrimônio.">
@@ -121,12 +121,13 @@
   <label>Principal objetivo<select id="s-obj"><option>Capital para a empresa</option><option>Liquidez para a família</option><option>Sucessão, inventário ou partilha</option><option>Oportunidade de investimento</option><option>Outro</option></select></label>
   <label>Valor aproximado do imóvel (mínimo R$ 1 milhão)<select id="s-imo"><option>De R$ 1 a 2 milhões</option><option>De R$ 2 a 5 milhões</option><option>De R$ 5 a 10 milhões</option><option>Acima de R$ 10 milhões</option></select></label>
   <label class="full">Cidade e estado do imóvel<input id="s-cid" aria-describedby="s-err" placeholder="Ex.: São Paulo/SP"></label>
+  <input type="text" name="website" id="s-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <label class="ok full"><input type="checkbox" id="s-ok"><span>Autorizo a Souvrin a me contatar pelo WhatsApp para agendar o atendimento, conforme a <a href="privacidade/">Política de Privacidade</a>.</span></label>
   <p class="err full" id="s-err" role="alert"></p>
   <div class="full"><button class="btn cta" type="submit" style="width:100%">Quero saber o que meu imóvel permite</button></div>
  </form>
  <div class="res" id="s-res" aria-live="polite"></div>
- <p style="text-align:center;margin:18px auto 0;max-width:640px;font-size:.85rem;opacity:.75">Um especialista retorna pelo WhatsApp para combinar o horário. A análise e a concessão do crédito são da instituição financeira; a Souvrin atua na originação.</p>
+ <p style="text-align:center;margin:18px auto 0;max-width:640px;font-size:.85rem;opacity:.75">Um especialista entra em contato para combinar o horário. A análise e a concessão do crédito são da instituição financeira; a Souvrin atua na originação.</p>
 </div></div>
 
 <div class="band" id="duvidas"><div class="wrap">
@@ -159,16 +160,38 @@
 </div></div>
 
 <script>
-{const $=s=>document.querySelector(s),WA='5512991346990',dg=v=>v.replace(/\D/g,'');
-$('#f-sim').addEventListener('submit',e=>{e.preventDefault();
+/* envio ao CRM da Souvrin (intake-site). Sem segredo no navegador; a Edge Function valida, deduplica e limita. */
+const INTAKE='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/intake-site';
+const intake={
+ utm(){const p=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(p.get(k))o[k]=p.get(k)});return o},
+ chave(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))},
+ async enviar(dados){
+  const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados,pagina:location.origin+location.pathname,referrer:document.referrer||'',utm:intake.utm()})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');return true},
+ ref(c){return c.slice(0,8).toUpperCase()},
+ /* o cliente é quem inicia a conversa no WhatsApp, só depois de o pedido entrar no CRM; a mensagem leva só uma referência curta (sem valores nem dados pessoais) */
+ botao(chave,origem){const a=document.createElement('a');a.className='btn cta';a.id='wa-depois';a.target='_blank';a.rel='noopener';a.style.marginTop='14px';a.style.display='inline-block';
+  a.href='https://wa.me/5512991346990?text='+encodeURIComponent('Olá! Enviei meu pedido pelo site da Souvrin (ref. '+intake.ref(chave)+') e quero continuar a conversa reservada.');a.textContent='Continuar no WhatsApp';
+  a.addEventListener('click',()=>{try{fetch(INTAKE,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:'whatsapp_clique',chave,origem})}).catch(()=>{})}catch(_){}});return a}
+};
+{const $=s=>document.querySelector(s),dg=v=>v.replace(/\D/g,'');
+let chave=intake.chave();
+$('#f-sim').addEventListener('submit',async e=>{e.preventDefault();
 const ids=['#s-nome','#s-tel','#s-cid'];for(const i of ids){if(!$(i).value.trim()){$('#s-err').textContent='Preencha os campos para continuar.';$(i).setAttribute('aria-invalid','true');$(i).focus();return}$(i).removeAttribute('aria-invalid')}
 if(dg($('#s-tel').value).length<10){$('#s-err').textContent='Confira o WhatsApp com DDD.';$('#s-tel').setAttribute('aria-invalid','true');$('#s-tel').focus();return}
 if(!$('#s-ok').checked){$('#s-err').textContent='Marque a autorização para continuar.';$('#s-ok').focus();return}
 $('#s-err').textContent='';
-const msg='Olá, vim pelo site da Souvrin e gostaria de agendar uma conversa.\nNome: '+$('#s-nome').value+'\nAtendimento para: '+$('#s-perfil').value+'\nObjetivo: '+$('#s-obj').value+'\nValor aproximado do imóvel: '+$('#s-imo').value+'\nCidade: '+$('#s-cid').value;
-const r=$('#s-res');$('#f-sim').style.display='none';r.style.display='block';
-r.innerHTML='<h3>Quase lá</h3><p style="margin-top:10px">Toque no botão para enviar pelo WhatsApp. Um especialista retorna por lá para agendar a conversa.</p><div class="row" style="margin-top:18px"><a class="btn cta" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Enviar pelo WhatsApp</a><button class="btn" type="button" id="s-back">Corrigir os dados</button></div>';
-$('#s-back').onclick=()=>{r.style.display='none';$('#f-sim').style.display='grid'};r.querySelector('a').focus()})}
+const b=$('#f-sim button[type=submit]'),rot=b.textContent;b.disabled=true;b.textContent='Enviando…';
+try{
+ await intake.enviar({chave,website:$('#s-hp').value,nome:$('#s-nome').value,telefone:$('#s-tel').value,
+  consentimento:{aceito:true,texto:$('#s-ok').nextElementSibling.textContent.trim(),versao:'site-2026-12'},
+  extras:{perfil:$('#s-perfil').value,objetivo:$('#s-obj').value,faixa_imovel:$('#s-imo').value,cidade:$('#s-cid').value}});
+ const r=$('#s-res');$('#f-sim').style.display='none';r.style.display='block';
+ r.innerHTML='<h3>Recebemos o seu pedido</h3><p style="margin-top:10px">Reservamos a sua conversa. Para agilizar, continue a conversa pelo botão abaixo; se preferir, um especialista da Souvrin entra em contato no horário combinado para entender o seu caso. Este envio não é uma proposta nem uma aprovação de crédito.</p>';r.appendChild(intake.botao(chave,'form'));r.focus&&r.setAttribute('tabindex','-1');r.focus()
+}catch(err){
+ $('#s-err').textContent=err.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em instantes.';
+ b.disabled=false;b.textContent=rot}
+})}
 </script>
 
 </main>
