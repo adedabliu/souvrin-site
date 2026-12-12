@@ -127,7 +127,6 @@ const hash=q=>new URLSearchParams(q).toString();
 function le(){const p=new URLSearchParams(location.hash.slice(1)),i=+p.get('i'),c=+p.get('c'),t=p.get('t');
 if(!(t in CAT)||!(i>=1e6&&i<1e9)||!(c>=i*.3&&c<=Math.min(i*LTV[CAT[t]],25e6)))return null;
 return{t,i,c,n:+p.get('n'),s:p.get('s')==='SAC'?'SAC':'Price',m:p.get('m')==='pre'?'pre':'pos'}}
-const zap=(q,x)=>'https://wa.me/5512991346990?text='+encodeURIComponent(`Olá, fiz uma simulação no site da Souvrin.\nImóvel: ${R(q.i)}\nCrédito: ${R(q.c)}\n${x.pre?'Prefixada':'Pós (IPCA)'}, ${q.s}, ${x.n} meses\nPrimeira parcela estimada: ${R(x.L[0].t)}`);
 function buscaIPCA(cb){const mes=(v,r)=>{IPCA=v;REFIPCA=r;cb()};
 fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json').then(r=>r.json()).then(d=>mes(num(d[0].valor.replace('.',',')),d[0].data.slice(3)+', Banco Central'))
 .catch(()=>fetch('https://brasilapi.com.br/api/taxas/v1').then(r=>r.json()).then(d=>{const x=d.find(t=>t.nome==='IPCA');if(x)mes(+x.valor,'BrasilAPI')}).catch(()=>{}));}
@@ -159,7 +158,12 @@ const intake={
  chave(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))},
  async enviar(dados){
   const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados,pagina:location.origin+location.pathname,referrer:document.referrer||'',utm:intake.utm()})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');return true}
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');return true},
+ ref(c){return c.slice(0,8).toUpperCase()},
+ /* o cliente é quem inicia a conversa no WhatsApp, só depois de o pedido entrar no CRM; a mensagem leva só uma referência curta (sem valores nem dados pessoais) */
+ botao(chave,origem){const a=document.createElement('a');a.className='btn cta';a.id='wa-depois';a.target='_blank';a.rel='noopener';a.style.marginTop='14px';a.style.display='inline-block';
+  a.href='https://wa.me/5512991346990?text='+encodeURIComponent('Olá! Enviei meu pedido pelo site da Souvrin (ref. '+intake.ref(chave)+') e quero continuar a conversa reservada.');a.textContent='Continuar no WhatsApp';
+  a.addEventListener('click',()=>{try{fetch(INTAKE,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:'whatsapp_clique',chave,origem})}).catch(()=>{})}catch(_){}});return a}
 };
 let chaveLead=intake.chave();
 $('wa').addEventListener('click',()=>{$('lead').hidden=false;$('wa').hidden=true;$('l-nome').focus()});
@@ -174,7 +178,7 @@ try{await intake.enviar({chave:chaveLead,website:$('l-hp').value,nome:$('l-nome'
  consentimento:{aceito:true,texto:$('l-ok').nextElementSibling.textContent.trim(),versao:'site-2026-12'},
  simulacao:{tipo_imovel:q.t,valor_imovel:q.i,credito:q.c,prazo:x.n,tabela:q.s,modalidade:q.m,parcela_inicial:Math.round(x.L[0].t*100)/100,
   premissas:{ipca_aa:IPCA,ipca_ref:REFIPCA,juros_mensal:x.r,cet_mensal:x.cet,premissas_custos:PREM,exibido:R(x.L[0].t)},versao_calculo:'sim-2026-12',exibido_em:new Date().toISOString()}});
- $('lead').hidden=true;$('l-ok-msg').hidden=false;$('l-ok-msg').focus()
+ $('lead').hidden=true;$('l-ok-msg').appendChild(intake.botao(chaveLead,'simulador'));$('l-ok-msg').hidden=false;$('l-ok-msg').focus()
 }catch(err){$('l-err').textContent=err.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em instantes.';b.disabled=false;b.textContent=rot}});
 </script>
 </main>

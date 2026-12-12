@@ -167,7 +167,12 @@ const intake={
  chave(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))},
  async enviar(dados){
   const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados,pagina:location.origin+location.pathname,referrer:document.referrer||'',utm:intake.utm()})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');return true}
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');return true},
+ ref(c){return c.slice(0,8).toUpperCase()},
+ /* o cliente é quem inicia a conversa no WhatsApp, só depois de o pedido entrar no CRM; a mensagem leva só uma referência curta (sem valores nem dados pessoais) */
+ botao(chave,origem){const a=document.createElement('a');a.className='btn cta';a.id='wa-depois';a.target='_blank';a.rel='noopener';a.style.marginTop='14px';a.style.display='inline-block';
+  a.href='https://wa.me/5512991346990?text='+encodeURIComponent('Olá! Enviei meu pedido pelo site da Souvrin (ref. '+intake.ref(chave)+') e quero continuar a conversa reservada.');a.textContent='Continuar no WhatsApp';
+  a.addEventListener('click',()=>{try{fetch(INTAKE,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:'whatsapp_clique',chave,origem})}).catch(()=>{})}catch(_){}});return a}
 };
 {const $=s=>document.querySelector(s),dg=v=>v.replace(/\D/g,'');
 let chave=intake.chave();
@@ -182,7 +187,7 @@ try{
   consentimento:{aceito:true,texto:$('#s-ok').nextElementSibling.textContent.trim(),versao:'site-2026-12'},
   extras:{perfil:$('#s-perfil').value,objetivo:$('#s-obj').value,faixa_imovel:$('#s-imo').value,cidade:$('#s-cid').value}});
  const r=$('#s-res');$('#f-sim').style.display='none';r.style.display='block';
- r.innerHTML='<h3>Recebemos o seu pedido</h3><p style="margin-top:10px">Reservamos a sua conversa. Um especialista da Souvrin entra em contato no horário combinado para entender o seu caso. Este envio não é uma proposta nem uma aprovação de crédito.</p>';r.focus&&r.setAttribute('tabindex','-1');r.focus()
+ r.innerHTML='<h3>Recebemos o seu pedido</h3><p style="margin-top:10px">Reservamos a sua conversa. Para agilizar, continue a conversa pelo botão abaixo; se preferir, um especialista da Souvrin entra em contato no horário combinado para entender o seu caso. Este envio não é uma proposta nem uma aprovação de crédito.</p>';r.appendChild(intake.botao(chave,'form'));r.focus&&r.setAttribute('tabindex','-1');r.focus()
 }catch(err){
  $('#s-err').textContent=err.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em instantes.';
  b.disabled=false;b.textContent=rot}
