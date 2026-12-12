@@ -223,6 +223,8 @@ def paginas():
             ld['@graph'].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": txt(q),
                 "acceptedAnswer": {"@type": "Answer", "text": txt(r)}} for q, r in qa]})
         page = render(h, ld, m.group(2), depth).replace(' class="on" aria-current="page"', '')
+        if meta.get('connect'):  # ex.: a home envia o formulário ao intake do CRM
+            page = page.replace("connect-src 'self'", "connect-src 'self' " + meta['connect'], 1)
         if u == '/404.html':
             page = page.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/').replace(', assets/', ', /assets/').replace(' 1x, assets/', ' 1x, /assets/').replace('href=""', 'href="/"').replace('href="#', 'href="/#').replace('href="conteudo/', 'href="/conteudo/').replace('href="simulador/', 'href="/simulador/').replace('href="privacidade/', 'href="/privacidade/')
             (ROOT / '404.html').write_text(page)
@@ -249,7 +251,7 @@ ART_SIM = {
     'resumo': 'Parcela, Price e SAC, taxa fixa ou IPCA: como ler a sua simulação.',
     'data': datetime.date(2026, 12, 3), 'atualizado': datetime.date(2026, 12, 3), 'categoria': 'home-equity',
     'formato': 'artigo', 'imagem': 'mesa-escritorio', 'manual': True}
-IPCA_FONTES = "connect-src 'self' https://api.bcb.gov.br https://brasilapi.com.br"
+IPCA_FONTES = "connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co https://api.bcb.gov.br https://brasilapi.com.br"
 
 
 def pagina_simulador(arquivo, url, title, desc, depth, typ, tipo_ld):
