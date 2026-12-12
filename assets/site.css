@@ -70,7 +70,8 @@ select::-ms-expand{display:none}
 label.ok{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--body)}label.ok input{min-height:0;margin-top:3px}
 .err{color:#A3242B;font-weight:600;min-height:1em;font-size:14px}
 .res{display:none;margin:40px auto 0;max-width:640px;background:#fff;border-radius:20px;padding:36px}
-.res p{color:var(--body)}
+.res h3,.band .res h3,.band.dark .res h3{color:var(--navy)}
+.res p,.band .res p,.band.dark .res p{color:var(--body)}
 .faq{max-width:780px;margin:48px auto 0;display:grid;gap:12px}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0}
 details[open]{background:#FDFCF9;border-color:var(--borda)}
