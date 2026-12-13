@@ -29,6 +29,9 @@ SITE = 'https://www.souvrin.com.br'
 # Seção do método "Soberania Patrimonial" na home: copy AINDA NÃO APROVADA pelo Andrew.
 # Desligada por padrão; para pré-visualizar: SOUVRIN_SOBERANIA=1 python3 _blog/build.py (não commitar o resultado).
 SOBERANIA = os.environ.get('SOUVRIN_SOBERANIA') == '1'
+# Meta Pixel: preencher SOMENTE com o ID enviado pelo Andrew. Vazio = nenhum código de pixel nem banner no site.
+PIXEL_ID = ''
+assert PIXEL_ID == '' or PIXEL_ID.isdigit(), 'PIXEL_ID deve conter só dígitos'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOG = ROOT / '_blog'
 OUT = ROOT / 'conteudo'
@@ -181,13 +184,24 @@ def data_br(d):
     return f'{d.day} de {MESES[d.month - 1]} de {d.year}'
 
 
+def com_pixel(h, r):
+    """Inclui consentimento + pixel (ou remove os marcadores quando não há ID)."""
+    if not PIXEL_ID:
+        return h.replace('{{PIXEL}}', '')
+    h = h.replace('{{PIXEL}}', f'<script>window.SOUVRIN_PIXEL="{PIXEL_ID}"</script><script src="{r}assets/consent.js" defer></script>')
+    h = h.replace("script-src 'self'", "script-src 'self' https://connect.facebook.net", 1)
+    h = h.replace("img-src 'self'", "img-src 'self' https://www.facebook.com", 1)
+    return h.replace("connect-src 'self'", "connect-src 'self' https://www.facebook.com https://connect.facebook.net", 1)
+
+
 def render(head, ld, main, depth, aria=True):
     r = '../' * depth
     h = MOLDE.replace('{{HEAD}}', head).replace('{{LD}}', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     h = h.replace('{{V}}', hashlib.md5((ROOT / 'assets/site.css').read_bytes()).hexdigest()[:8]).replace('{{CSS}}', re.sub(r'\s*\n\s*', '', CSS)).replace('{{MAIN}}', main).replace('{{R}}', r)
     if not aria:
         h = h.replace(' aria-current="page"', '', 1)
-    return h
+    h = re.sub(r'<!--(cookies|semcookies):ini-->(.*?)<!--\1:fim-->', lambda m: m.group(2) if (m.group(1) == 'cookies') == bool(PIXEL_ID) else '', h, flags=re.S)
+    return com_pixel(h, r)
 
 
 def head(title, desc, url, typ='website', extra=''):
@@ -418,6 +432,14 @@ def build():
     sm += f'  <url><loc>{SITE}/conteudo/</loc><lastmod>{ult}</lastmod><priority>0.8</priority></url>\n'
     sm += ''.join(f'  <url><loc>{SITE}/conteudo/{p["slug"]}/</loc><lastmod>{p["atualizado"]}</lastmod><priority>0.7</priority></url>\n' for p in posts)
     (ROOT / 'sitemap.xml').write_text(sm + '</urlset>\n')
+
+    links = ROOT / 'links/index.html'
+    lt = links.read_text()
+    lt = re.sub(r"<!--pixel:ini-->.*?<!--pixel:fim-->", lambda m: '<!--pixel:ini-->' + com_pixel('{{PIXEL}}', '/') + '<!--pixel:fim-->', lt, flags=re.S)
+    csp = re.search(r'content="(default-src[^"]*)"', lt).group(1)
+    base = re.sub(r" https://(connect\.facebook\.net|www\.facebook\.com)", '', csp)
+    lt = lt.replace(csp, com_pixel(base, '/') if PIXEL_ID else base)
+    links.write_text(lt)
 
     # llms.txt: mapa curto do site para assistentes de IA (https://llmstxt.org)
     guias = ''.join(f'- [{p["titulo"]}]({SITE}/conteudo/{p["slug"]}/): {p.get("resumo") or p["descricao"]}\n' for p in posts)

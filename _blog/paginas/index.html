@@ -170,7 +170,7 @@ try{
  await intake.enviar({chave,website:$('#s-hp').value,nome:$('#s-nome').value,telefone:$('#s-tel').value,
   consentimento:{aceito:true,texto:$('#s-ok').nextElementSibling.textContent.trim(),versao:'site-2026-12'},
   extras:{perfil:$('#s-perfil').value,objetivo:$('#s-obj').value,faixa_imovel:$('#s-imo').value,cidade:$('#s-cid').value}});
- const r=$('#s-res');$('#f-sim').style.display='none';r.style.display='block';
+ const r=$('#s-res');$('#f-sim').style.display='none';r.style.display='block';document.dispatchEvent(new Event('souvrin:lead'));
  r.innerHTML='<h3>Recebemos o seu pedido</h3><p style="margin-top:10px">Reservamos a sua conversa. Para agilizar, continue a conversa pelo botão abaixo; se preferir, um especialista da Souvrin entra em contato no horário combinado para entender o seu caso. Este envio não é uma proposta nem uma aprovação de crédito.</p>';r.appendChild(intake.botao(chave,'form'));r.focus&&r.setAttribute('tabindex','-1');r.focus()
 }catch(err){
  $('#s-err').textContent=err.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em instantes.';
