@@ -154,7 +154,7 @@ const intake={
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');return true},
  ref(c){return c.slice(0,8).toUpperCase()},
  /* o cliente é quem inicia a conversa no WhatsApp, só depois de o pedido entrar no CRM; a mensagem leva só uma referência curta (sem valores nem dados pessoais) */
- botao(chave,origem){const a=document.createElement('a');a.className='btn cta';a.id='wa-depois';a.target='_blank';a.rel='noopener';a.style.marginTop='14px';a.style.display='inline-block';
+ botao(chave,origem){const a=document.createElement('a');a.className='btn cta';a.id='wa-depois';a.target='_blank';a.rel='noopener';a.style.marginTop='14px';a.style.display='inline-flex';
   a.href='https://wa.me/5512991346990?text='+encodeURIComponent('Olá! Enviei meu pedido pelo site da Souvrin (ref. '+intake.ref(chave)+') e quero continuar a conversa reservada.');a.textContent='Continuar no WhatsApp';
   a.addEventListener('click',()=>{try{fetch(INTAKE,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:'whatsapp_clique',chave,origem})}).catch(()=>{})}catch(_){}});return a}
 };

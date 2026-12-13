@@ -56,6 +56,7 @@ CSS = """
 .post{max-width:760px;margin:0 auto}
 .post .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:14px;color:var(--aco)}.post .meta a{color:var(--cob)}
 .post .body p.resposta{font-size:19px;line-height:1.65;color:var(--navy);padding:18px 22px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--ouro);border-radius:0 14px 14px 0}
+@media(max-width:600px){.post .body p.resposta{font-size:17.5px;padding:14px 16px}}
 .post .body{margin-top:32px}
 .post .body h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 14px}
 .post .body h3{font-size:20px;margin:28px 0 10px}
