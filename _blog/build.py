@@ -23,9 +23,12 @@ Corpo em Markdown: ## e ### para títulos, parágrafos, listas (- e 1.), > para 
 tabelas com |, **negrito**, *itálico* e [link](/caminho/). Uma seção "## Perguntas frequentes"
 com perguntas em ### vira schema FAQPage.
 """
-import datetime, hashlib, html, json, pathlib, re, sys
+import os, datetime, hashlib, html, json, pathlib, re, sys
 
 SITE = 'https://www.souvrin.com.br'
+# Seção do método "Soberania Patrimonial" na home: copy AINDA NÃO APROVADA pelo Andrew.
+# Desligada por padrão; para pré-visualizar: SOUVRIN_SOBERANIA=1 python3 _blog/build.py (não commitar o resultado).
+SOBERANIA = os.environ.get('SOUVRIN_SOBERANIA') == '1'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOG = ROOT / '_blog'
 OUT = ROOT / 'conteudo'
@@ -224,6 +227,8 @@ def paginas():
             ld['@graph'].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": txt(q),
                 "acceptedAnswer": {"@type": "Answer", "text": txt(r)}} for q, r in qa]})
         page = render(h, ld, m.group(2), depth).replace(' class="on" aria-current="page"', '')
+        page = re.sub(r'<!--(soberania|processo-atual):ini-->\n(.*?)<!--\1:fim-->\n',
+                      lambda x: x.group(2) if (x.group(1) == 'soberania') == SOBERANIA else '', page, flags=re.S)
         if meta.get('connect'):  # ex.: a home envia o formulário ao intake do CRM
             page = page.replace("connect-src 'self'", "connect-src 'self' " + meta['connect'], 1)
         if u == '/404.html':
