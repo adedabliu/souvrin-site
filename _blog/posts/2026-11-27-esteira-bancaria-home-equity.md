@@ -2,6 +2,7 @@
 titulo: Esteira bancária do home equity: as 6 etapas
 descricao: Veja o que acontece dentro da instituição financeira em cada etapa do crédito com garantia de imóvel, quem atua e quanto cada fase costuma demorar.
 data: 2026-11-27
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: esteira bancária home equity
@@ -9,7 +10,9 @@ resumo: Da análise de crédito à liberação, o caminho interno da operação:
 imagem: fachada-noite
 imagem_alt: Fachada de casa contemporânea em pedra clara e madeira, iluminada ao anoitecer
 ---
-Depois que a documentação é enviada, a operação entra na esteira da instituição financeira: uma sequência de seis etapas internas, da análise de crédito à liberação dos recursos, cada uma conduzida por uma área diferente. Este guia mostra o que acontece em cada fase, quem atua e quanto ela costuma levar, para que você saiba exatamente em que ponto o seu processo está.
+A esteira bancária do home equity é a sequência de seis etapas internas da instituição financeira depois do envio dos documentos: análise de crédito, vistoria e laudo, análise jurídica, contrato e assinatura, registro em cartório e liberação dos recursos. Cada etapa é conduzida por uma área diferente da instituição.
+
+Este guia mostra o que acontece em cada fase, quem atua e quanto ela costuma levar, para que você saiba exatamente em que ponto o seu processo está.
 
 Se você ainda está no início, o guia [crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/) mostra o caminho do seu ponto de vista, do primeiro contato à entrega de documentos. Aqui, o olhar é o de dentro da instituição.
 

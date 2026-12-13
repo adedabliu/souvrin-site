@@ -2,6 +2,7 @@
 titulo: Capital de giro curto ou garantia de imóvel?
 descricao: Capital de giro de curto prazo ou crédito com garantia de imóvel: compare prazo, parcela, custo total e risco antes de decidir pela sua empresa.
 data: 2026-12-03
+atualizado: 2026-12-12
 categoria: capital-de-giro
 formato: artigo
 palavra_chave: capital de giro com garantia de imóvel
@@ -9,7 +10,9 @@ resumo: Um é rápido e curto. O outro alonga a dívida e põe um imóvel na mes
 imagem: casa-pedra
 imagem_alt: Casa contemporânea com fachada de pedra, madeira e jardim
 ---
-O caixa aperta, o banco oferece capital de giro em poucos meses e a parcela sufoca o que deveria aliviar. Capital de giro curto atende necessidades que se pagam depressa; o capital de giro com garantia de imóvel atende necessidades longas, com parcela menor, mas coloca um patrimônio em risco. Escolher mal o prazo costuma custar mais do que escolher mal a taxa.
+Capital de giro curto atende necessidades que se pagam depressa. O capital de giro com garantia de imóvel atende necessidades longas, com parcela menor, mas coloca um patrimônio em risco. A escolha depende do tempo que o dinheiro leva para voltar ao caixa: escolher mal o prazo costuma custar mais do que escolher mal a taxa.
+
+O caixa aperta, o banco oferece capital de giro para poucos meses e a parcela sufoca o que deveria aliviar.
 
 ## Comece pela pergunta certa
 

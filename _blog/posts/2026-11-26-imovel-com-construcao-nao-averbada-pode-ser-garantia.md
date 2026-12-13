@@ -2,6 +2,7 @@
 titulo: Imóvel com obra não averbada serve de garantia?
 descricao: Reformou, ampliou ou construiu e não atualizou a matrícula? Veja como a obra não averbada afeta o crédito com garantia de imóvel e como regularizar.
 data: 2026-11-26
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: construção não averbada empréstimo com garantia de imóvel
@@ -9,7 +10,9 @@ resumo: A obra existe, mas a matrícula não a reconhece: entenda o efeito disso
 imagem: casa-pedra
 imagem_alt: Casa contemporânea com fachada de pedra, madeira e jardim
 ---
-Quem construiu um patrimônio ao longo dos anos raramente tem o imóvel exatamente como foi comprado. Uma ala nova na casa de condomínio, um segundo pavimento, um anexo no galpão ou na sala comercial: tudo isso valoriza o bem, mas só vale para o crédito o que o Registro de Imóveis reconhece. Quando a matrícula ficou parada no tempo, a obra não averbada costuma reduzir o valor liberado e, em certos casos, faz a instituição exigir a regularização antes de qualquer avanço.
+Sim, um imóvel com obra não averbada pode servir de garantia, mas o crédito considera apenas o que o Registro de Imóveis reconhece. Na prática, a área construída e não averbada costuma reduzir o valor considerado e, em certos casos, a instituição exige a regularização da matrícula antes de seguir com a análise.
+
+Quem construiu um patrimônio ao longo dos anos raramente tem o imóvel exatamente como foi comprado. Uma ala nova na casa de condomínio, um segundo pavimento, um anexo no galpão ou na sala comercial: tudo isso valoriza o bem, mas a matrícula precisa acompanhar.
 
 ## Averbação: o que a matrícula precisa dizer
 

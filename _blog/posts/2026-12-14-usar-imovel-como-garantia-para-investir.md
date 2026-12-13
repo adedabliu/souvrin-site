@@ -10,7 +10,7 @@ imagem: rua-arborizada
 imagem_alt: Rua arborizada com edifícios residenciais de alto padrão
 rascunho: sim
 ---
-Usar imóvel como garantia para investir é uma forma de avançar sem descapitalizar: em vez de vender um bem valorizado ou esvaziar a reserva, o proprietário estrutura liquidez sobre uma parte do patrimônio e mantém o imóvel. Para quem está em São Paulo e enxerga o próximo passo, seja outro imóvel, uma reforma relevante ou capital para o negócio, a pergunta é se o custo dessa liquidez cabe no plano.
+Usar imóvel como garantia para investir é estruturar liquidez sobre parte do patrimônio, sem vender um bem valorizado nem esvaziar a reserva. Faz sentido quando o investimento tem destino claro, como outro imóvel, uma reforma relevante ou capital para o negócio, e quando o custo dessa liquidez cabe no plano.
 
 O pano de fundo é um mercado ativo. A cidade de São Paulo registrou 65.210 lançamentos residenciais no primeiro semestre de 2026, alta de 6,6% sobre o mesmo período de 2025, segundo levantamento do Secovi-SP. O volume é puxado sobretudo pelo Minha Casa, Minha Vida, que respondeu por 71,8% dos lançamentos.
 

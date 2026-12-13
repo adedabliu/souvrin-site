@@ -2,6 +2,7 @@
 titulo: Empréstimo com garantia de imóvel financiado
 descricao: Imóvel ainda financiado pode servir de garantia: veja como o novo crédito quita o saldo, como o LTV considera a dívida e o que mudou com a Lei 14.711/2023.
 data: 2026-11-27
+atualizado: 2026-12-12
 categoria: home-equity
 formato: artigo
 palavra_chave: empréstimo com garantia de imóvel financiado
@@ -9,7 +10,9 @@ resumo: O saldo do financiamento não impede a operação, mas muda a conta: par
 imagem: sala-varanda
 imagem_alt: Sala de estar integrada à varanda e ao jardim
 ---
-Muitos proprietários deixam de considerar o crédito com garantia de imóvel porque ainda estão pagando o financiamento e imaginam que o bem precisa estar quitado. Não precisa: algumas instituições aceitam o imóvel financiado, usam parte do novo crédito para quitar o saldo devedor e liberam a diferença. A operação, porém, tem regras próprias, e entender a conta antes de começar evita frustração.
+Sim, um imóvel ainda financiado pode servir de garantia. Algumas instituições aceitam o bem nessa situação, usam parte do novo crédito para quitar o saldo devedor do financiamento e liberam a diferença ao proprietário. A operação tem regras próprias, e entender essa conta antes de começar evita frustração.
+
+Muitos proprietários deixam de considerar o crédito com garantia de imóvel porque ainda estão pagando o financiamento e imaginam que o bem precisa estar quitado.
 
 ## Por que um imóvel financiado ainda pode virar crédito
 
