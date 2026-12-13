@@ -451,7 +451,7 @@ def build():
         'são da instituição financeira.\n\n'
         'Os guias abaixo são escritos pela Equipe Souvrin, com data de publicação e de atualização em cada página. '
         'Taxas, prazos e limites citados são referências e dependem da análise de cada instituição.\n\n'
-        f'## Páginas\n\n- [Início]({SITE}/): o que a Souvrin faz e o método Soberania Patrimonial\n'
+        f'## Páginas\n\n- [Início]({SITE}/): o que a Souvrin faz e como conduz cada operação\n'
         f'- [Simulador]({SITE}/simulador/): simulação prévia de parcela, sem valor de proposta\n'
         f'- [Política de Privacidade]({SITE}/privacidade/)\n\n'
         f'## Guias\n\n{guias}')

@@ -6,7 +6,7 @@ Os guias abaixo são escritos pela Equipe Souvrin, com data de publicação e de
 
 ## Páginas
 
-- [Início](https://www.souvrin.com.br/): o que a Souvrin faz e o método Soberania Patrimonial
+- [Início](https://www.souvrin.com.br/): o que a Souvrin faz e como conduz cada operação
 - [Simulador](https://www.souvrin.com.br/simulador/): simulação prévia de parcela, sem valor de proposta
 - [Política de Privacidade](https://www.souvrin.com.br/privacidade/)
 
