@@ -16,10 +16,11 @@ td input{width:78px!important;min-height:36px;padding:0 6px}
 .nt{font-size:12.5px;color:var(--aco)}.err{min-height:0}
 summary{font-size:16px}.adv{display:grid;gap:12px;padding:0 20px 20px}
 [hidden]{display:none!important}
+.big,.bar,.chips,#tp,#tipca,#tc,#imo,#cred,.amz{font-variant-numeric:tabular-nums}
 </style><style>
 #vsim:not([hidden]),#vart:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px;align-items:start}
 .band:has(#vsim),.band:has(#vart){padding-top:24px}
-.capa{position:sticky;top:104px;height:calc(100vh - 132px);min-height:520px;max-height:760px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.5vw,48px);background:linear-gradient(180deg,rgba(11,27,51,.05) 0%,rgba(11,27,51,.62) 50%,rgba(11,27,51,.95) 100%),url(/assets/fotos/casa-pedra.webp) 72% center/cover #0B1B33}
+.capa{position:sticky;top:104px;height:calc(100vh - 132px);height:calc(100dvh - 132px);min-height:520px;max-height:760px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.5vw,48px);background:linear-gradient(180deg,rgba(11,27,51,.05) 0%,rgba(11,27,51,.62) 50%,rgba(11,27,51,.95) 100%),url(/assets/fotos/casa-pedra.webp) 72% center/cover #0B1B33}
 .capa h1,.capa p,.capa li,.capa .mi{color:#fff}.capa .mi{color:#E3C98F}.capa h1{font-size:clamp(30px,3.6vw,48px);margin:12px 0 14px}.capa ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:15px}.capa li{border-top:1px solid rgba(201,169,106,.45);padding-top:10px}
 .capa.casal{background:linear-gradient(180deg,rgba(11,27,51,0) 38%,rgba(11,27,51,.72) 66%,rgba(11,27,51,.95) 100%),url(/assets/fotos/hero-casal.webp) 50% 20%/cover #0B1B33}.capa.casal h1{font-size:clamp(28px,3vw,40px)}
 @media(max-width:940px){.capa.casal{min-height:560px;background-position:50% 0}#vsim:not([hidden]),#vart:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.capa{position:static;height:auto;min-height:420px;max-height:none}}
@@ -138,6 +139,6 @@ try{await intake.enviar({chave:chaveLead,website:$('l-hp').value,nome:$('l-nome'
  consentimento:{aceito:true,texto:$('l-ok').nextElementSibling.textContent.trim(),versao:'site-2026-12'},
  simulacao:{tipo_imovel:q.t,valor_imovel:q.i,credito:q.c,prazo:x.n,tabela:q.s,modalidade:q.m,parcela_inicial:Math.round(x.L[0].t*100)/100,
   premissas:{ipca_aa:IPCA,ipca_ref:REFIPCA,juros_mensal:x.r,cet_mensal:x.cet,premissas_custos:PREM,exibido:R(x.L[0].t)},versao_calculo:'sim-2026-12',exibido_em:new Date().toISOString()}});
- $('lead').hidden=true;$('l-ok-msg').appendChild(intake.botao(chaveLead,'simulador'));$('l-ok-msg').hidden=false;$('l-ok-msg').focus()
+ $('lead').hidden=true;$('l-ok-msg').appendChild(intake.botao(chaveLead,'simulador'));$('l-ok-msg').hidden=false;$('l-ok-msg').focus();document.dispatchEvent(new Event('souvrin:lead'))
 }catch(err){$('l-err').textContent=err.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em instantes.';b.disabled=false;b.textContent=rot}});
 </script></body></html>
