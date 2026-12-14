@@ -8,11 +8,11 @@ palavra_chave: usar imóvel como garantia para investir
 resumo: Com o mercado paulistano aquecido em lançamentos, proprietários avaliam usar o equity do imóvel para o próximo passo sem vender nem esvaziar o caixa.
 imagem: rua-arborizada
 imagem_alt: Rua arborizada com edifícios residenciais de alto padrão
-rascunho: sim
+rascunho: nao
 ---
 Usar imóvel como garantia para investir é estruturar liquidez sobre parte do patrimônio, sem vender um bem valorizado nem esvaziar a reserva. Faz sentido quando o investimento tem destino claro, como outro imóvel, uma reforma relevante ou capital para o negócio, e quando o custo dessa liquidez cabe no plano.
 
-O pano de fundo é um mercado ativo. A cidade de São Paulo registrou 65.210 lançamentos residenciais no primeiro semestre de 2026, alta de 6,6% sobre o mesmo período de 2025, segundo levantamento do Secovi-SP. O volume é puxado sobretudo pelo Minha Casa, Minha Vida, que respondeu por 71,8% dos lançamentos.
+O pano de fundo é um mercado ativo. A cidade de São Paulo registrou 65.210 lançamentos residenciais no primeiro semestre de 2026, alta de 6,6% sobre o mesmo período de 2025, segundo [levantamento do Secovi-SP](https://portalgmi.com.br/noticias/minha-casa-minha-vida-concentra-706-das-vendas-de-imoveis-novos-em-sao-paulo). O volume é puxado sobretudo pelo Minha Casa, Minha Vida, que respondeu por 71,8% dos lançamentos.
 
 ## Preservar caixa é uma decisão, não um acaso
 
@@ -33,6 +33,10 @@ Reformas de alto padrão bem planejadas protegem e podem valorizar o ativo. Fina
 ### Capital para o negócio, com prazo de verdade
 
 Empresas saudáveis às vezes precisam de fôlego para crescer, não para sobreviver. Prazo longo e parcela previsível mudam a qualidade dessa decisão, desde que o retorno esperado seja tratado com conservadorismo, nunca como certeza.
+
+### A conta que separa investimento de aposta
+
+Antes de assinar, três perguntas protegem a decisão. O retorno esperado foi calculado com premissas conservadoras, sem depender do melhor cenário? O prazo do investimento é compatível com o prazo da operação, ou o caixa pode ser exigido antes de a garantia ser baixada? E a parcela cabe no orçamento mesmo se o retorno atrasar alguns anos? Se uma resposta for não, o desenho precisa ser revisto — não porque a estrutura seja ruim, mas porque ela foi pensada para um objetivo diferente do seu.
 
 Em todos os casos, a régua é a mesma: custo efetivo total, parcela sustentável e objetivo definido antes da assinatura. A Souvrin origina e estrutura essa análise com discrição. Não prometemos aprovação, taxa ou retorno, e a concessão é sempre da instituição financeira. Se a base da modalidade ainda não está clara, comece pelo guia [o que é home equity](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/).
 
