@@ -2,12 +2,13 @@
 
 ## Fila
 
-Lote Leo (briefing de 10/12/2026), já no repositório com `rascunho: sim`; publicar um por dia útil, trocando para `rascunho: nao`:
-
-- 16/12/2026 · artigo · vender o imóvel ou usar como garantia: a conta completa (primeiro da fila da agenda SEO; diferenciar de home-equity-vale-a-pena)
+- Sem data · artigo · vender o imóvel ou usar como garantia: a conta completa (primeiro da fila da agenda SEO; diferenciar de home-equity-vale-a-pena) — aguardando Andrew pedir produção ("à medida que precisar vamos produzindo mais", 15/12/2026)
+- Agendado 16/12/2026 · dúvida · procuração home equity morando no exterior · /conteudo/procuracao-home-equity-morando-exterior/ (aprovado por Andrew em 15/12; cron souvrin-blog-procuracao-2026-12-16)
+- Agendado 17/12/2026 · artigo · termos na matrícula que impedem home equity · /conteudo/termos-matricula-que-impedem-home-equity/ (aprovado por Andrew em 15/12; cron souvrin-blog-matricula-2026-12-17)
 - Descartado: refinanciar-dividas-com-garantia-de-imovel (canibalizava reorganizar-dividas; dados da CNC foram para o post antigo em 10/12)
+- Substituído/descartado em 15/12/2026: home-equity-ou-consorcio-qual-vale-a-pena (Andrew: na Souvrin home equity e consórcio não se comparam; combinam-se para alavancagem — substituído pelo artigo de alavancagem de 15/12; arquivo removido do repo no PR #34, não republicar)
 
-Novas pautas seguem o espelho diário da Shield.
+Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew pedir.
 
 ## Publicadas
 
@@ -18,3 +19,4 @@ Novas pautas seguem o espelho diário da Shield.
 - 11/12/2026 · artigo · home equity 2027 · /conteudo/home-equity-brasil-2026-crescimento/ (lote Leo)
 - 14/12/2026 · artigo · usar imóvel como garantia para investir · /conteudo/usar-imovel-como-garantia-para-investir/ (lote Leo)
 - 15/12/2026 · artigo · simulação de financiamento imobiliário · /conteudo/simular-financiamento-imobiliario-alem-da-parcela/ (pauta trocada pelo Andrew em 15/12: simular financiamento, em vez do comparativo home equity x consórcio)
+- 15/12/2026 · artigo · home equity e consórcio alavancagem patrimonial · /conteudo/home-equity-e-consorcio-alavancagem-patrimonial/ (tese de Andrew em 15/12: combinar, não comparar)
