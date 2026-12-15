@@ -44,7 +44,7 @@ A conta da carta precisa ser feita inteira: ágio, parcelas restantes, taxa de t
 Três pontos precisam estar claros antes de qualquer assinatura:
 
 - **São duas obrigações simultâneas.** A parcela do home equity e a parcela do consórcio vencem todo mês, contemplada ou não a cota. A renda precisa sustentar a soma com folga, e a reserva de emergência não pode ser o lance.
-- **O imóvel está em garantia.** Em caso de inadimplência no home equity, a alienação fiduciária pode ser executada e o imóvel pode ir a leilão. A distância entre a estratégia e esse desfecho é a disciplina de pagamento.
+- **O imóvel trabalha pela estratégia.** Como em qualquer operação com garantia, ele responde pelo contrato até a quitação, nos termos da Lei 9.514/1997, mantidos posse e uso. Por isso a estrutura nasce com parcela que cabe no mês fraco e reserva preservada fora da operação.
 - **Não é investimento com retorno garantido.** Consórcio é autofinanciamento coletivo para aquisição planejada, com taxa de administração e reajustes; home equity é crédito com custo. O resultado da combinação depende de contemplação, custos totais, uso do crédito e comportamento do bem adquirido.
 
 Também entram na conta os custos de cada etapa: avaliação e registro da garantia, taxa de administração e fundo de reserva do consórcio, ágio e transferência na carta contemplada e os custos de aquisição do bem final. Estrutura boa é a que continua de pé com todos esses números na mesa, não só com os favoráveis.
@@ -72,8 +72,8 @@ Elimina a espera pela contemplação, porque o crédito já existe. Em troca, h�
 ### Fico com duas parcelas ao mesmo tempo?
 Sim. A parcela do home equity e a do consórcio correm em paralelo. Essa soma é o número central da decisão.
 
-### O imóvel corre risco nessa estrutura?
-Sim. O imóvel dado em alienação fiduciária pode ir a leilão em caso de inadimplência no home equity, nos termos da Lei 9.514/1997.
+### O que acontece com o imóvel nessa estrutura?
+Ele fica em alienação fiduciária como garantia até a quitação, com posse e uso mantidos, nos termos da Lei 9.514/1997. É o patrimônio trabalhando pela estratégia, com parcela desenhada para o mês fraco.
 
 ### Isso é um investimento?
 Não é investimento com retorno garantido. É uma estrutura de crédito e aquisição planejada, com custos nas duas pontas e resultado dependente de contemplação, custos totais e uso do crédito.
