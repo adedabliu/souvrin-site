@@ -9,9 +9,9 @@ resumo: Liquidez do imóvel que você já tem, direcionada para contemplar ou ad
 imagem: sala-varanda
 imagem_alt: Sala ampla com varanda e luz natural em imóvel residencial
 ---
-Home equity e consórcio não são alternativas entre as quais você escolhe uma. Na leitura da Souvrin, eles se combinam: o home equity libera liquidez sobre um imóvel que você já tem, e esse recurso é direcionado para contemplar uma cota de consórcio, por lance, ou para adquirir cartas já contempladas. É alavancagem patrimonial com estrutura, e ela só faz sentido quando renda, reserva e objetivo sustentam as duas obrigações ao mesmo tempo.
+Home equity e consórcio não são alternativas entre as quais você escolhe uma: eles se combinam. O home equity libera liquidez sobre um imóvel que você já tem, e esse recurso contempla uma cota de consórcio, por lance, ou adquire cartas já contempladas. É alavancagem patrimonial com estrutura.
 
-Este texto explica a mecânica, os dois caminhos de contemplação e, com a mesma clareza, o que pode dar errado. Alavancagem amplia resultado nos dois sentidos: amplia o patrimônio quando a estrutura é bem montada e amplia o problema quando a parcela total não cabe no orçamento.
+Ela só faz sentido quando renda, reserva e objetivo sustentam as duas obrigações ao mesmo tempo. Este texto explica a mecânica, os dois caminhos de contemplação e, com a mesma clareza, o que pode dar errado. Alavancagem amplia resultado nos dois sentidos: amplia o patrimônio quando a estrutura é bem montada e amplia o problema quando a parcela total não cabe no orçamento.
 
 ## A mecânica, em três movimentos
 
