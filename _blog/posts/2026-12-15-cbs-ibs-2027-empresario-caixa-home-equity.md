@@ -52,7 +52,7 @@ Transição tributária bem conduzida pode pedir liquidez: capital de giro para 
 
 Mas a leitura precisa ser a de sempre, sem entusiasmo: liquidez sobre o imóvel só faz sentido com objetivo definido, parcela compatível com a renda e com o fluxo da empresa, reserva preservada e saída clara, ou seja, de onde vem o dinheiro que paga a operação ao longo do caminho. Crédito para cobrir imposto sem plano de ajuste de preço e de custo só troca um problema de caixa por um problema maior, com o imóvel no meio.
 
-Vale o alerta jurídico: no home equity, a garantia é constituída por alienação fiduciária registrada na matrícula, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm), e em caso de inadimplência a garantia pode ser executada e o imóvel pode ir a leilão. Estrutura boa é a que o empresário sustenta também no cenário ruim, não só no cenário da reforma dando certo.
+Como em qualquer operação com garantia, o imóvel responde pelo contrato até a quitação, em alienação fiduciária registrada na matrícula, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm), mantidos posse e uso. Por isso a estrutura nasce com parcela que o caixa sustenta também no mês fraco e reserva preservada fora da operação.
 
 ## O que fazer ainda em 2026
 
