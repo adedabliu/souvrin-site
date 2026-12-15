@@ -44,7 +44,7 @@ Em todos os casos, a régua é a mesma: custo efetivo total, parcela sustentáve
 
 Garantia real exige respeito. Em caso de inadimplência, a dívida pode levar à execução da garantia, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). Investimento nenhum, por mais promissor que pareça, justifica uma parcela que o orçamento não sustenta sem o retorno esperado. A estrutura correta sobrevive mesmo se o plano atrasar.
 
-Também vale comparar caminhos. Para alguns objetivos, o consórcio pode fazer mais sentido, como mostramos no comparativo entre [home equity e consórcio](/conteudo/home-equity-ou-consorcio-qual-vale-a-pena/). E o crescimento recente da modalidade, detalhado em [home equity no Brasil em 2026](/conteudo/home-equity-brasil-2026-crescimento/), mostra que essa conta passou a fazer parte do repertório de quem tem patrimônio.
+Também vale comparar caminhos. Se o objetivo é adquirir um imóvel, [simular o financiamento além da parcela](/conteudo/simular-financiamento-imobiliario-alem-da-parcela/) mostra as linhas da conta antes da decisão. E o crescimento recente da modalidade, detalhado em [home equity no Brasil em 2026](/conteudo/home-equity-brasil-2026-crescimento/), mostra que essa conta passou a fazer parte do repertório de quem tem patrimônio.
 
 ## Perguntas frequentes
 
