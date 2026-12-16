@@ -84,4 +84,4 @@ Não. Você mantém a posse e o uso do imóvel durante todo o contrato, morando 
 
 Não. Este artigo analisa um movimento público do mercado de crédito com garantia de imóvel. A Souvrin atua na originação e estruturação de operações para seus clientes, com conversa reservada e leitura de patrimônio e risco antes de qualquer proposta.
 
-*Publicado em 16 de dezembro de 2026. Conteúdo informativo, a partir do anúncio público do Galleria e de perfis públicos dos citados. A Souvrin não é instituição financeira: atua na consultoria e intermediação de operações de instituições parceiras, sem promessa de aprovação.*
+*Fonte: anúncio público do Galleria e perfis públicos dos citados. Sem promessa de aprovação.*
