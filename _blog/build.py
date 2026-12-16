@@ -230,7 +230,7 @@ def head(title, desc, url, typ='website', extra=''):
 
 ORG = {"@type": ["FinancialService", "Organization"], "@id": SITE + "/#org", "name": "SOUVRIN Soluções Financeiras",
        "url": SITE + "/", "email": "contato@souvrin.com.br",
-       "areaServed": {"@type": "Country", "name": "Brasil"}, "logo": SITE + "/assets/icon-512.png", "image": SITE + "/assets/og.png", "sameAs": ["https://www.instagram.com/souvrin.co/"],
+       "areaServed": {"@type": "Country", "name": "Brasil"}, "logo": SITE + "/assets/icon-512.png", "image": SITE + "/assets/og.png", "sameAs": ["https://www.instagram.com/souvrin.co/", "https://www.linkedin.com/company/souvrin/"],
        "description": "Boutique de crédito patrimonial: crédito com garantia de imóvel (home equity) e cartas de consórcio contempladas para empresas e famílias."}
 
 
