@@ -179,15 +179,15 @@ let chave=intake.chave();
 $('#f-sim').addEventListener('submit',async e=>{e.preventDefault();
 const ids=['#s-nome','#s-tel','#s-cid'];for(const i of ids){if(!$(i).value.trim()){$('#s-err').textContent='Preencha os campos para continuar.';$(i).setAttribute('aria-invalid','true');$(i).focus();return}$(i).removeAttribute('aria-invalid')}
 if(dg($('#s-tel').value).length<10){$('#s-err').textContent='Confira o WhatsApp com DDD.';$('#s-tel').setAttribute('aria-invalid','true');$('#s-tel').focus();return}
-if($('#s-imo').value==='Abaixo de R$ 1 milhão'){const r=$('#s-res');$('#f-sim').style.display='none';r.style.display='block';r.innerHTML='<h3>Obrigado pelo contato</h3><p style="margin-top:10px">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. Se o seu cenário mudar, será um prazer conversar.</p>';r.setAttribute('tabindex','-1');r.focus();return}
 if(!$('#s-ok').checked){$('#s-err').textContent='Marque a autorização para continuar.';$('#s-ok').focus();return}
 $('#s-err').textContent='';
 const b=$('#f-sim button[type=submit]'),rot=b.textContent;b.disabled=true;b.textContent='Enviando…';
 try{
  await intake.enviar({chave,website:$('#s-hp').value,nome:$('#s-nome').value,telefone:$('#s-tel').value,
   consentimento:{aceito:true,texto:$('#s-ok').nextElementSibling.textContent.trim(),versao:'site-2026-12'},
-  extras:{perfil:$('#s-perfil').value,objetivo:$('#s-obj').value,faixa_imovel:$('#s-imo').value,cidade:$('#s-cid').value}});
+  extras:{perfil:$('#s-perfil').value,objetivo:$('#s-obj').value,faixa_imovel:$('#s-imo').value,cidade:$('#s-cid').value,destino:$('#s-imo').value==='Abaixo de R$ 1 milhão'?'shield':'souvrin'}});
  const r=$('#s-res');$('#f-sim').style.display='none';r.style.display='block';document.dispatchEvent(new Event('souvrin:lead'));
+ if($('#s-imo').value==='Abaixo de R$ 1 milhão'){r.innerHTML='<h3>Obrigado pelo contato</h3><p style="margin-top:10px">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. Registramos o seu pedido e encaminhamos para a Shield Crédito, que atende casos como o seu e entrará em contato pelo WhatsApp informado.</p>';r.setAttribute('tabindex','-1');r.focus();return}
  r.innerHTML='<h3>Recebemos o seu pedido</h3><p style="margin-top:10px">Reservamos a sua conversa. Para agilizar, continue a conversa pelo botão abaixo; se preferir, um especialista da Souvrin entra em contato no horário combinado para entender o seu caso. Este envio não é uma proposta nem uma aprovação de crédito.</p>';r.appendChild(intake.botao(chave,'form'));r.focus&&r.setAttribute('tabindex','-1');r.focus()
 }catch(err){
  $('#s-err').textContent=err.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em instantes.';
