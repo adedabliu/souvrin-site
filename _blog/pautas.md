@@ -3,7 +3,6 @@
 ## Fila
 
 - Sem data · artigo · vender o imóvel ou usar como garantia: a conta completa (primeiro da fila da agenda SEO; diferenciar de home-equity-vale-a-pena) — aguardando Andrew pedir produção ("à medida que precisar vamos produzindo mais", 15/12/2026)
-- Agendado 16/12/2026 · dúvida · procuração home equity morando no exterior · /conteudo/procuracao-home-equity-morando-exterior/ (aprovado por Andrew em 15/12; cron souvrin-blog-procuracao-2026-12-16)
 - Agendado 17/12/2026 · artigo · termos na matrícula que impedem home equity · /conteudo/termos-matricula-que-impedem-home-equity/ (aprovado por Andrew em 15/12; cron souvrin-blog-matricula-2026-12-17)
 - Descartado: refinanciar-dividas-com-garantia-de-imovel (canibalizava reorganizar-dividas; dados da CNC foram para o post antigo em 10/12)
 - Substituído/descartado em 15/12/2026: home-equity-ou-consorcio-qual-vale-a-pena (Andrew: na Souvrin home equity e consórcio não se comparam; combinam-se para alavancagem — substituído pelo artigo de alavancagem de 15/12; arquivo removido do repo no PR #34, não republicar)
@@ -23,3 +22,4 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 - 15/12/2026 · artigo · escala 5x2 e capital de giro · /conteudo/escala-5x2-capital-de-giro-empresario/ (tese de Andrew em 15/12: escala 5x2 e capital de giro têm a ver; primeira etapa da EC 141/2026 em 16/12/2026)
 - 15/12/2026 · artigo · dívida da empresa cara, revisar estrutura · /conteudo/divida-empresa-cara-revisar-estrutura-imovel/ (tema aprovado por Andrew em 15/12 a partir de carrossel sobre endividamento empresarial; dado Fitch/Folha citado com fonte)
 - 15/12/2026 · artigo · CBS IBS 2027 empresário home equity · /conteudo/cbs-ibs-2027-empresario-caixa-home-equity/ (pedido de Andrew em 15/12: reforma tributária descomplicada e liquidez na transição)
+- 16/12/2026 · dúvida · procuração home equity morando no exterior · /conteudo/procuracao-home-equity-morando-exterior/ (aprovado por Andrew em 15/12; publicado em 16/12 com aval explícito para rodar o gerador)
