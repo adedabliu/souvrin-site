@@ -54,10 +54,10 @@ document.documentElement.classList.add('js-mov');
 document.querySelectorAll('.cards,.sol,.etapas,.apoio,.faq,.passos').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--i',Math.min(i,5));io.observe(c)}))}
 /* cabeçalho compacto ao rolar (um rAF por quadro, sem layout shift) */
 const hd=document.querySelector('body>header');if(hd){let t=0;const f=()=>{t=0;hd.classList.toggle('compacto',scrollY>24)};addEventListener('scroll',()=>{t||(t=requestAnimationFrame(f))},{passive:true});f()}
-/* pílula de conversa: aparece só depois da primeira dobra e ao subir a página (não cobre a leitura); nunca sobre botões principais nem rodapé */
-const wa=document.querySelector('.wa');if(wa&&'IntersectionObserver' in window){const vis=new Set();let desce=false,y0=scrollY;const at=()=>wa.classList.toggle('oculto',vis.size>0||desce||scrollY<innerHeight*.8);at();
-const o=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));at()});document.querySelectorAll('main .btn,form.sim,.res,#atendimento,footer,.pn').forEach(e=>o.observe(e));
-addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-y0)>8){desce=y>y0&&y>200;y0=y;at()}},{passive:true})}
+/* pílula de conversa: estável depois da primeira dobra, sem piscar ao rolar; some só sobre formulário, resultado, atendimento e rodapé */
+const wa=document.querySelector('.wa');if(wa&&'IntersectionObserver' in window){const vis=new Set();let passou=false;const at=()=>{if(scrollY>480)passou=true;else if(scrollY<360)passou=false;wa.classList.toggle('oculto',vis.size>0||!passou)};at();
+const o=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));at()});document.querySelectorAll('form.sim,.res,#atendimento,footer').forEach(e=>o.observe(e));
+addEventListener('scroll',at,{passive:true})}
 /* botão magnético bem contido: só desktop com mouse, máx. 3px, sem elástico */
 if(!calmo&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.btn.cta').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--mx',(x*6).toFixed(1)+'px');b.style.setProperty('--my',(y*4).toFixed(1)+'px')});b.addEventListener('pointerleave',()=>{b.style.removeProperty('--mx');b.style.removeProperty('--my')})})}</script>{{PIXEL}}
 </body>
