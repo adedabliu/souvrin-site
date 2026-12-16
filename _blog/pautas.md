@@ -21,4 +21,5 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 - 15/12/2026 · artigo · simulação de financiamento imobiliário · /conteudo/simular-financiamento-imobiliario-alem-da-parcela/ (pauta trocada pelo Andrew em 15/12: simular financiamento, em vez do comparativo home equity x consórcio)
 - 15/12/2026 · artigo · home equity e consórcio alavancagem patrimonial · /conteudo/home-equity-e-consorcio-alavancagem-patrimonial/ (tese de Andrew em 15/12: combinar, não comparar)
 - 15/12/2026 · artigo · escala 5x2 e capital de giro · /conteudo/escala-5x2-capital-de-giro-empresario/ (tese de Andrew em 15/12: escala 5x2 e capital de giro têm a ver; primeira etapa da EC 141/2026 em 16/12/2026)
+- 15/12/2026 · artigo · dívida da empresa cara, revisar estrutura · /conteudo/divida-empresa-cara-revisar-estrutura-imovel/ (tema aprovado por Andrew em 15/12 a partir de carrossel sobre endividamento empresarial; dado Fitch/Folha citado com fonte)
 - 15/12/2026 · artigo · CBS IBS 2027 empresário home equity · /conteudo/cbs-ibs-2027-empresario-caixa-home-equity/ (pedido de Andrew em 15/12: reforma tributária descomplicada e liquidez na transição)
