@@ -16,19 +16,21 @@ Alfredo Soares é o novo parceiro do Galleria, instituição de crédito especia
 
 No vídeo de anúncio, Alfredo Soares chama a participação dele no Galleria Summit, evento de parceiros realizado em novembro de 2026 em Campinas, de "ensaio" para o trabalho conjunto em 2027. A proposta declarada é educar o Brasil sobre o home equity como ferramenta de crédito inteligente, para que empresários tenham acesso a recurso para criar valor nas suas empresas e nos seus investimentos, ao lado de Lásaro, a quem ele chama de grande amigo.
 
-[[instagram-reel:DhArLo2BMDY|Alfredo Soares e Lásaro do Carmo Jr. no anúncio oficial do Galleria.]]
-
 O Galleria é a marca do grupo que detém a Galleria Sociedade de Crédito Direto (SCD), instituição autorizada e regulada pelo Banco Central do Brasil, especializada em crédito com garantia de imóvel para pessoas e empresas. O Summit já reunia a rede de parceiros originadores da casa, com imersão de gestão e vendas e mesa-redonda de Alfredo com parceiros selecionados. O anúncio de dezembro transforma o palestrante convidado em parceiro permanente.
 
 ## Quem é Alfredo Soares e o que ele faz
 
 Alfredo Soares é cofundador do G4, plataforma de educação e ferramentas para pequenas e médias empresas, e foi fundador da XTech Commerce, vendida à VTEX, onde atuou como sócio e vice-presidente institucional. Autor de livros de vendas e marca, ele é uma das referências brasileiras em crescimento liderado pelo fundador: vendas, cultura comercial e construção de audiência.
 
+[[instagram-post:Dg8qXusm-Nj|alfredosoares|Alfredo Soares]]
+
 A audiência dele é o empresário que opera a própria empresa e compra método para crescer. Quando esse nome passa a falar de home equity, o produto sai da prateleira do banco e entra na conversa de caixa, expansão e alavancagem, que é onde o dono de empresa realmente decide.
 
 ## Quem é Lásaro do Carmo Jr. e o que ele faz
 
 Lásaro do Carmo Jr. é executivo, conselheiro, mentor e palestrante, com trajetória de liderança em grandes companhias de consumo, incluindo a presidência da Jequiti e passagem como vice-presidente do Grupo Silvio Santos. Como embaixador do Galleria desde janeiro de 2026, o papel dele já era traduzir o crédito com garantia de imóvel para a língua do empresário: dívida estruturada, gestão de capital e crédito como ferramenta de quem constrói legado.
+
+[[instagram-post:DgxdG86FXRu|lasarodocarmojr|Lásaro do Carmo Jr.]]
 
 A frase que resume a posição dele é direta: dívida boa é dívida para sustentar crescimento, nunca para cobrir deficiência de gestão. É um critério, não um slogan, e ele combina com a leitura que qualquer operação séria de home equity precisa fazer antes de falar de valor.
 
