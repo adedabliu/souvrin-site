@@ -15,7 +15,6 @@ img{max-width:100%;height:auto}
 .band.soft{background:#fff}
 .band.dark{background:linear-gradient(135deg,#09172B 0%,#0F2342 50%,#0B1B33 100%)}.band.dark h2,.band.dark h3{color:var(--ala)}.band.dark p{color:#B9C3D1}
 .hero-bg{background:linear-gradient(#FAF9F6,#F6F3EE 50%,#FAF8F5);position:relative}
-.hero-bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,27,51,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(11,27,51,.035) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
 .hero-bg>*{position:relative}
 .mi{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--cob)}
 .band.dark .mi{color:var(--ouro)}
@@ -146,7 +145,6 @@ body>header+main,body>header+*{scroll-margin-top:0}
 .band.dark{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .band.dark form.sim,.band.dark .res{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -40px rgba(0,0,0,.5)}
 /* transição suave entre seções: a trama decorativa do topo some antes da próxima seção */
-.hero-bg:before{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 /* traço dos ícones acompanha o peso do texto */
 .sol-top svg *{stroke-width:1.5;vector-effect:non-scaling-stroke}
 /* medida de linha: até ~75 caracteres por linha no corpo de texto (33em em Manrope 17,5px) */
