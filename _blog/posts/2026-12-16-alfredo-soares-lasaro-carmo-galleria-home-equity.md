@@ -16,6 +16,8 @@ Alfredo Soares é o novo parceiro do Galleria, instituição de crédito especia
 
 No vídeo de anúncio, Alfredo Soares chama a participação dele no Galleria Summit, evento de parceiros realizado em novembro de 2026 em Campinas, de "ensaio" para o trabalho conjunto em 2027. A proposta declarada é educar o Brasil sobre o home equity como ferramenta de crédito inteligente, para que empresários tenham acesso a recurso para criar valor nas suas empresas e nos seus investimentos, ao lado de Lásaro, a quem ele chama de grande amigo.
 
+[[instagram-reel:DhArLo2BMDY|Alfredo Soares e Lásaro do Carmo Jr. no anúncio oficial do Galleria.]]
+
 O Galleria é a marca do grupo que detém a Galleria Sociedade de Crédito Direto (SCD), instituição autorizada e regulada pelo Banco Central do Brasil, especializada em crédito com garantia de imóvel para pessoas e empresas. O Summit já reunia a rede de parceiros originadores da casa, com imersão de gestão e vendas e mesa-redonda de Alfredo com parceiros selecionados. O anúncio de dezembro transforma o palestrante convidado em parceiro permanente.
 
 ## Quem é Alfredo Soares e o que ele faz
