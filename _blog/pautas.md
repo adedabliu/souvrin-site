@@ -2,6 +2,9 @@
 
 ## Fila
 
+- Sem data · artigo · dinheiro inteligente com estrutura: alavancagem sem euforia (desdobramento do artigo Alfredo/Lásaro/Galleria de 16/12)
+- Sem data · artigo · audiência de empresário e crédito patrimonial: o que muda na captura de demanda em 2027
+
 - Sem data · artigo · vender o imóvel ou usar como garantia: a conta completa (primeiro da fila da agenda SEO; diferenciar de home-equity-vale-a-pena) — aguardando Andrew pedir produção ("à medida que precisar vamos produzindo mais", 15/12/2026)
 - Agendado 17/12/2026 · artigo · termos na matrícula que impedem home equity · /conteudo/termos-matricula-que-impedem-home-equity/ (aprovado por Andrew em 15/12; cron souvrin-blog-matricula-2026-12-17)
 - Descartado: refinanciar-dividas-com-garantia-de-imovel (canibalizava reorganizar-dividas; dados da CNC foram para o post antigo em 10/12)
@@ -23,3 +26,4 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 - 15/12/2026 · artigo · dívida da empresa cara, revisar estrutura · /conteudo/divida-empresa-cara-revisar-estrutura-imovel/ (tema aprovado por Andrew em 15/12 a partir de carrossel sobre endividamento empresarial; dado Fitch/Folha citado com fonte)
 - 15/12/2026 · artigo · CBS IBS 2027 empresário home equity · /conteudo/cbs-ibs-2027-empresario-caixa-home-equity/ (pedido de Andrew em 15/12: reforma tributária descomplicada e liquidez na transição)
 - 16/12/2026 · dúvida · procuração home equity morando no exterior · /conteudo/procuracao-home-equity-morando-exterior/ (aprovado por Andrew em 15/12; publicado em 16/12 com aval explícito para rodar o gerador)
+- 16/12/2026 · artigo · Alfredo Soares Lásaro do Carmo Galleria home equity · /conteudo/alfredo-soares-lasaro-carmo-galleria-home-equity/ (anúncio de 16/12; Andrew autorizou citar Galleria e os nomes; publicado no mesmo dia a pedido dele)
