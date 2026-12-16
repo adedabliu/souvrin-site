@@ -81,6 +81,10 @@ CSS = """
 .post .capa{margin:28px 0 0}.post .capa img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 .card{overflow:hidden}.card .thumb{display:block;width:calc(100% + 56px);max-width:none;margin:-28px -28px 6px;aspect-ratio:16/9;object-fit:cover}
 .card time{font-size:13.5px;color:var(--aco)}
+.post .ig-embed{margin:28px auto;max-width:540px;text-align:center}
+.post .ig-embed iframe{display:block;width:100%;aspect-ratio:9/13;max-height:780px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.post .ig-embed figcaption{margin-top:10px;font-size:13.5px;color:var(--aco)}
+.post .ig-embed figcaption a{font-size:13.5px}
 """
 
 
@@ -159,7 +163,11 @@ def md_to_html(md):
             if rest:
                 out.append(f'<p>{inline(" ".join(rest.split()))}</p>')
             continue
-        if all(re.match(r'\s*[-*] ', l) for l in lines):
+        ig = re.fullmatch(r'\[\[instagram-post:([A-Za-z0-9_-]+)\|([A-Za-z0-9_.]+)\|(.+)\]\]', b.strip())
+        if ig:
+            code, handle, nome = ig.group(1), ig.group(2), ig.group(3).strip()
+            out.append(f'<figure class="ig-embed"><iframe src="https://www.instagram.com/p/{code}/embed/" title="Foto de {E(nome)} no Instagram" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>Foto: Instagram <a href="https://www.instagram.com/{handle}/" target="_blank" rel="noopener">@{handle}</a>. <a href="https://www.instagram.com/p/{code}/" target="_blank" rel="noopener">Ver a foto no Instagram</a></figcaption></figure>')
+        elif all(re.match(r'\s*[-*] ', l) for l in lines):
             out.append('<ul>' + ''.join('<li>%s</li>' % inline(re.sub(r'^\s*[-*] ', '', l)) for l in lines) + '</ul>')
         elif all(re.match(r'\s*\d+[.)] ', l) for l in lines):
             out.append('<ol>' + ''.join('<li>%s</li>' % inline(re.sub(r'^\s*\d+[.)] ', '', l)) for l in lines) + '</ol>')
@@ -202,6 +210,8 @@ def render(head, ld, main, depth, aria=True):
     if not aria:
         h = h.replace(' aria-current="page"', '', 1)
     h = re.sub(r'<!--(cookies|semcookies):ini-->(.*?)<!--\1:fim-->', lambda m: m.group(2) if (m.group(1) == 'cookies') == bool(PIXEL_ID) else '', h, flags=re.S)
+    if 'instagram.com/p/' in main and 'frame-src' not in h:
+        h = h.replace("connect-src 'self';", "connect-src 'self'; frame-src https://www.instagram.com;", 1)
     return com_pixel(h, r)
 
 
