@@ -15,6 +15,6 @@ Mesma cadência, fluxo de revisão (D-012) e regras de conteúdo do blog da Shie
 
 ## Diferenças técnicas
 
-- Domínio: https://www.souvrin.com.br. Não há páginas de produto: as categorias apontam para o simulador da home (`/#simulador`). O simulador de cálculo fica em `/simulador/` (código em `_simulador/`).
+- Domínio: https://www.souvrin.com.br. Páginas de intenção (pilares): `/emprestimo-com-garantia-de-imovel/` (pilar principal do tema, no ar desde 17/12/2026), `/emprestimo-com-garantia-de-imovel-sao-paulo/` (pilar local SP, a partir de 18/12/2026) e `/capital-de-giro-com-garantia-de-imovel/` (pilar PJ, na fila). Cada pilar tem palavra-chave própria, cluster de artigos que linka para ela e links entre pilares; nenhuma pilar nova entra sem cluster. As categorias do blog apontam para o simulador da home (`/#simulador`). O simulador de cálculo fica em `/simulador/` (código em `_simulador/`).
 - Links internos dos posts: `/#simulador`, `/#duvidas` e outros posts em `/conteudo/slug/`.
 - Assinatura: "Equipe Souvrin". Rodapé legal: Souvrin como consultoria e intermediação.

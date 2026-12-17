@@ -248,6 +248,10 @@ def paginas():
             h = h.replace('index, follow, max-image-preview:large', meta['robots'])
         ld = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebPage", "url": SITE + u, "name": meta['titulo'],
               "description": meta['descricao'], "inLanguage": "pt-BR", "publisher": {"@id": SITE + "/#org"}}]}
+        if u not in ('/', '/404.html'):
+            ld['@graph'].append({"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": meta['titulo'].split(' | ')[0], "item": SITE + u}]})
         qa = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', m.group(2), re.S)
         if qa:
             txt = lambda x: html.unescape(re.sub(r'<[^>]+>', '', x)).strip()
