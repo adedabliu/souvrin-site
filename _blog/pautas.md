@@ -14,6 +14,8 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 17/12/2026 · artigo · mercado imobiliário 2027 decisão com estrutura · /conteudo/mercado-imobiliario-2027-decisao-com-estrutura/ (pedido de Andrew em 17/12 a partir de carrossel sobre pressão no mercado; dados Íntegra/ABECIP, IBGE e FGV IBRE citados com fonte)
+
 - 26/11/2026 · artigo · LTV · /conteudo/ltv-quanto-do-imovel-vira-credito/ (espelho de o-que-e-ltv-no-emprestimo-com-garantia-de-imovel)
 - 26/11/2026 · artigo · trocar dívida cara · /conteudo/reorganizar-dividas-com-garantia-de-imovel/ (espelho de trocar-divida-cara-por-barata)
 - 26/11/2026 · artigo · construção não averbada · /conteudo/imovel-com-construcao-nao-averbada-pode-ser-garantia/ (espelho de construcao-nao-averbada-emprestimo-com-garantia-de-imovel)
