@@ -6,6 +6,8 @@ categoria: home-equity
 formato: artigo
 palavra_chave: mercado imobiliário 2027
 resumo: O mercado entra em 2027 sob pressão. Para quem já tem patrimônio, a resposta não é pressa: é leitura, estrutura e parcela que cabe no mês fraco.
+imagem: vista-urbana-sp
+imagem_alt: Varanda de apartamento de alto padrão com vista para os edifícios de São Paulo ao entardecer
 ---
 O mercado imobiliário entra em 2027 sob pressão, sem motivo para correr nem para paralisar. Para quem já tem patrimônio, o momento pede decisão com estrutura: comprar na planta, esperar ou usar o imóvel que já tem como garantia para liquidez sem vender, mantendo posse e uso, com parcela no mês fraco, reserva preservada, objetivo e saída.
 
