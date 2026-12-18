@@ -61,6 +61,8 @@ Daqui em diante, a relação é entre você e a instituição financeira: pagame
 
 **Etapa anterior:** [prazo do cartório para registro](/conteudo/esteira-registro-em-cartorio/). Voltar ao guia [esteira bancária do home equity](/conteudo/esteira-bancaria-home-equity/).
 
+Este ponto faz parte de um desenho maior: [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Prazo do cartório para registrar a garantia](/conteudo/esteira-registro-em-cartorio/).
+
 ## Perguntas frequentes
 
 ### Em quanto tempo o dinheiro cai depois do registro?

@@ -74,6 +74,8 @@ Quando a garantia é um imóvel, lembre: a inadimplência pode levar ao leilão 
 
 A Souvrin atua na consultoria e intermediação junto às instituições disponíveis para o caso. Não cobre todo o mercado, e dizemos isso. [Agende uma conversa reservada](/#atendimento).
 
+Para quem decide com imóvel na capital, o caminho está em [crédito com garantia de imóvel na capital](/emprestimo-com-garantia-de-imovel-sao-paulo/), e o desenho geral da operação em [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Vale ler também [O que faz uma consultoria de crédito com garantia](/conteudo/o-que-faz-consultoria-de-credito-com-garantia/).
+
 ## Perguntas frequentes
 
 ### Comparar prejudica meu relacionamento com o banco?

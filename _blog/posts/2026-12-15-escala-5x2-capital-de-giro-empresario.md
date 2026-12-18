@@ -66,6 +66,8 @@ Este conteúdo é informativo e não substitui advogado trabalhista nem contador
 
 Na Souvrin, a conversa começa por essa conta: patrimônio, caixa e estrutura, antes de qualquer proposta. [Agende uma conversa reservada](/#atendimento).
 
+Se o imóvel fica em São Paulo, veja [empréstimo com garantia de imóvel em São Paulo](/emprestimo-com-garantia-de-imovel-sao-paulo/); a estrutura completa está em [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). O tema se conecta com [Imóvel valorizado, caixa preservado: o próximo passo](/conteudo/usar-imovel-como-garantia-para-investir/).
+
 ## Perguntas frequentes
 
 ### Escala 5x2: o que muda para a empresa?

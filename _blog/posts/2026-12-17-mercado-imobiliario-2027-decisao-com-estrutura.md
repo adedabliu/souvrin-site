@@ -53,6 +53,8 @@ Antes de assinar qualquer coisa, coloque no papel, em uma página só:
 
 Com essa página pronta, a conversa sobre comprar, esperar ou usar o imóvel que você já tem deixa de ser opinião e vira decisão. Se quiser fazer essa leitura com acompanhamento reservado, [agende uma conversa reservada](/#atendimento) e traga os números: a gente começa pelo patrimônio, não pelo produto.
 
+Para quem decide com imóvel na capital, o caminho está em [empréstimo com garantia de imóvel em São Paulo](/emprestimo-com-garantia-de-imovel-sao-paulo/), e o desenho geral da operação em [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/). Vale ler também [IPVA e IPTU: liquidez de janeiro sem vender patrimônio](/conteudo/ipva-iptu-liquidez-janeiro-sem-vender-patrimonio/).
+
 ## Perguntas frequentes
 
 ### Com os distratos em alta, 2027 é um bom ano para comprar imóvel na planta?

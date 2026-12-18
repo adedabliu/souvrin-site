@@ -50,6 +50,8 @@ Se você já tem um imóvel e o objetivo é liquidez para a próxima aquisição
 
 A Souvrin estrutura essa leitura com discrição, comparando caminhos pelo custo total e pela sustentabilidade da parcela. Não prometemos aprovação nem condições: a análise e a concessão são sempre da instituição financeira. O próximo passo é uma [conversa reservada](/#atendimento), com os seus números na mesa.
 
+Se o imóvel fica em São Paulo, veja [a operação com imóvel na capital paulista](/emprestimo-com-garantia-de-imovel-sao-paulo/); a estrutura completa está em [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/). O tema se conecta com [Home equity vale a pena? Quando sim e quando não](/conteudo/home-equity-vale-a-pena/).
+
 ## Perguntas frequentes
 
 ### Simulação de financiamento é o mesmo que aprovação?

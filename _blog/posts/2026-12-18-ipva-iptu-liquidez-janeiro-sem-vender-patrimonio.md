@@ -55,6 +55,8 @@ Quem quer chegar a janeiro organizado trabalha em dezembro. É quando dá tempo 
 
 Na Souvrin, a conversa de janeiro começa pela conta inteira e pela estrutura, não pela simulação. Se a liquidez sobre o imóvel fizer sentido dentro do seu desenho patrimonial, ela é montada com objetivo, parcela compatível e saída definida. Se não fizer, você ouve isso também. [Agende uma conversa reservada](/#atendimento).
 
+Para imóvel na capital, a prática de cartório, IPTU e avaliação está em [crédito com garantia de imóvel na capital](/emprestimo-com-garantia-de-imovel-sao-paulo/). Leia também [Alfredo Soares e Lásaro do Carmo no Galleria: o que esperar](/conteudo/alfredo-soares-lasaro-carmo-galleria-home-equity/).
+
 ## Perguntas frequentes
 
 ### Vale a pena fazer home equity só para pagar IPVA e IPTU?
