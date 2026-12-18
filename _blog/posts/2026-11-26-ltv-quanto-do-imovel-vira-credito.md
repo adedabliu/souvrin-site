@@ -84,6 +84,8 @@ Em vez de perguntar "qual o máximo que consigo?", o caminho mais prudente é de
 
 É esse o raciocínio que seguimos na Souvrin ao desenhar cada operação: o valor nasce do objetivo e da parcela confortável, e o LTV entra como limite, não como meta. Para ver em que momento a avaliação e o cálculo do LTV acontecem, leia [crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/). Para ter uma estimativa inicial com base no seu caso, use o [simulador](/#simulador). A resposta final sempre depende da análise da instituição, da avaliação do imóvel e da documentação.
 
+Este ponto faz parte de um desenho maior: [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Avaliação do imóvel: estime o valor antes do laudo](/conteudo/avaliacao-do-imovel-estimar-valor/).
+
 ## Perguntas frequentes
 
 ### O que a sigla LTV representa?

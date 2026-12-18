@@ -62,6 +62,8 @@ Na Souvrin, a leitura é simples: quando o mercado inteiro passa a falar de liqu
 
 Se o tema entrou na sua mesa para 2027, o próximo passo não é simular por impulso. É ler o patrimônio com calma. [Agende uma conversa reservada](/#atendimento).
 
+Na prática paulistana, [home equity em São Paulo, na prática paulistana](/emprestimo-com-garantia-de-imovel-sao-paulo/) detalha cartório, IPTU e avaliação; o guia geral é [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Leia ainda [Reorganizar dívidas caras com garantia de imóvel](/conteudo/reorganizar-dividas-com-garantia-de-imovel/).
+
 ## Perguntas frequentes
 
 ### Alfredo Soares virou sócio do Galleria?

@@ -66,6 +66,8 @@ Documentos de renda revelam muito sobre a sua vida financeira. Envie apenas pelo
 
 Se você é casado, vive em união estável ou divide o imóvel com outras pessoas, a próxima etapa reúne os documentos delas. Veja em [etapa 4: cônjuge e coproprietários](/conteudo/etapa-4-conjuge-e-coproprietarios/). Se não for o seu caso, o consultor indica o passo seguinte da análise.
 
+O contexto inteiro da operação está em [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Etapa 4: cônjuge e coproprietários na garantia](/conteudo/etapa-4-conjuge-e-coproprietarios/).
+
 ## Perguntas frequentes
 
 ### Não declaro Imposto de Renda. Ainda assim posso seguir?

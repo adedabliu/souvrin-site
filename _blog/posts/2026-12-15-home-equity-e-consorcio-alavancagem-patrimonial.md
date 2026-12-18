@@ -61,6 +61,8 @@ A leitura começa pelo patrimônio e pelo risco: matrícula do imóvel, renda, p
 
 Se você tem imóvel e quer entender se essa estrutura cabe no seu patrimônio, [agende uma conversa reservada](/#atendimento).
 
+Para quem decide com imóvel na capital, o caminho está em [home equity em São Paulo, na prática paulistana](/emprestimo-com-garantia-de-imovel-sao-paulo/), e o desenho geral da operação em [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Vale ler também [Simular financiamento: além da parcela](/conteudo/simular-financiamento-imobiliario-alem-da-parcela/).
+
 ## Perguntas frequentes
 
 ### Posso usar o home equity para dar lance no consórcio?

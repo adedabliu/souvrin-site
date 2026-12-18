@@ -61,6 +61,8 @@ Os documentos de cada participante merecem o mesmo cuidado que os seus. Peça a 
 
 Com a documentação completa, o caso segue para a análise da instituição, a avaliação do imóvel e, se aprovado, o contrato e o registro. Entenda cada passo em [crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/).
 
+Este ponto faz parte de um desenho maior: [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Se não pagar o empréstimo com garantia de imóvel](/conteudo/execucao-garantia-imovel-inadimplencia/).
+
 ## Perguntas frequentes
 
 ### Meu cônjuge precisa assinar mesmo se o imóvel está só no meu nome?

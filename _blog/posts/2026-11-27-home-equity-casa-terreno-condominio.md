@@ -79,6 +79,8 @@ A garantia é constituída por alienação fiduciária, prevista na [Lei 9.514/1
 
 Se o imóvel ainda tem saldo de financiamento, a conta muda; veja [empréstimo com garantia de imóvel financiado](/conteudo/emprestimo-garantia-imovel-financiado/). Para uma estimativa inicial com o seu caso, use o [simulador](/#simulador).
 
+O contexto inteiro da operação está em [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Mora no exterior? Seu imóvel pode ser garantia](/conteudo/brasileiro-no-exterior-imovel-como-garantia/).
+
 ## Perguntas frequentes
 
 ### Casa em condomínio fechado pode ser garantia de crédito?

@@ -78,6 +78,8 @@ Em qualquer sistema, o imóvel em [alienação fiduciária](https://www.planalto
 
 Na Souvrin, mostramos a evolução das parcelas e do saldo antes da decisão. [Agende uma conversa reservada](/#atendimento).
 
+Quem quer a visão completa encontra em [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Amortizar parcelas: como encurtar o contrato](/conteudo/amortizar-parcelas-encurtar-contrato/).
+
 ## Perguntas frequentes
 
 ### SAC é sempre mais barata?

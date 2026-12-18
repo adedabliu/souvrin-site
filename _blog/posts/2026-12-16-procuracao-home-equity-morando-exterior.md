@@ -83,6 +83,8 @@ Como em qualquer operação com garantia, o imóvel responde pelo contrato até 
 
 Na Souvrin, a leitura da procuração entra antes da lavratura, junto com a matrícula e a estrutura da operação, para você não pagar duas vezes pelo mesmo ato. [Agende uma conversa reservada](/#atendimento).
 
+Este ponto faz parte de um desenho maior: [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/).
+
 ## Perguntas frequentes
 
 ### Procuração feita no consulado vale no Brasil?

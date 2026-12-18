@@ -99,6 +99,8 @@ Antes de contratar, leia [home equity vale a pena?](/conteudo/home-equity-vale-a
 
 A Souvrin atua na originação e não é parte do contrato: não responde pela inadimplência e não conduz cobrança nem execução, que cabem exclusivamente à instituição credora. O nosso filtro vem antes, na análise de que a parcela cabe com folga. Para uma estimativa inicial, use o [simulador](/#simulador).
 
+Quem quer a visão completa encontra em [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Termos na matrícula que travam o home equity](/conteudo/termos-matricula-que-impedem-home-equity/).
+
 ## Perguntas frequentes
 
 ### O que acontece se eu atrasar uma parcela?
