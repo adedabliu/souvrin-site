@@ -76,6 +76,11 @@ CSS = """
 .post .box .btn.cta{background:var(--ouro);border-color:var(--ouro);color:var(--navy)}.post .box .btn.cta:after{color:var(--navy)}
 .post .box h2{color:var(--ala);font-size:26px}.post .box p{color:#C9D1DB;margin-top:10px}
 .post .disc{font-size:13.5px;color:var(--aco);margin-top:28px}
+.util{margin-top:40px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.util p{margin:0;font-size:16px;color:var(--navy)}.util small{display:block;color:var(--aco);font-size:13px;margin-top:4px}
+.util button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--borda);background:var(--ala);color:var(--navy);font:600 14px Manrope,sans-serif;cursor:pointer}
+.util button[aria-pressed="true"]{background:#F3ECDD;border-color:var(--ouro);cursor:default}
+.ranking{margin-top:44px}.ranking ol{margin:16px 0 0;padding-left:22px}.ranking li{margin:8px 0;color:var(--body)}.ranking a{color:var(--navy);font-weight:600;text-decoration:none}.ranking a:hover{color:var(--cob)}
 .selo{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#F3ECDD;color:#7A5C22;letter-spacing:.06em}
 .card .selo{align-self:flex-start}
 .post .capa{margin:28px 0 0}.post .capa img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
@@ -276,7 +281,7 @@ def paginas():
 def card(p, r):
     foto = (f'<img class="thumb" src="{r}assets/fotos/{p["imagem"]}.webp" alt="" width="1200" height="675" loading="lazy">'
             if p.get('imagem') else '')
-    return (f'<a class="card" href="{r}conteudo/{p["slug"]}/">{foto}<span class="selo">{E(FORMATO.get(p["formato"], "Artigo"))}</span>'
+    return (f'<a class="card" data-card-slug="{p["slug"]}" href="{r}conteudo/{p["slug"]}/">{foto}<span class="selo">{E(FORMATO.get(p["formato"], "Artigo"))}</span>'
             f'<h2 style="font-size:21px;letter-spacing:-.01em">{E(p["titulo"])}</h2><p>{E(p.get("resumo") or p["descricao"])}</p>'
             f'<time datetime="{p["data"]}">{data_br(p["data"])}</time><span class="go">Ler →</span></a>')
 
@@ -288,6 +293,7 @@ ART_SIM = {
     'resumo': 'Parcela, Price e SAC, taxa fixa ou IPCA: como ler a sua simulação.',
     'data': datetime.date(2026, 12, 3), 'atualizado': datetime.date(2026, 12, 3), 'categoria': 'home-equity',
     'formato': 'artigo', 'imagem': 'mesa-escritorio', 'manual': True}
+METRICA_FONTES = "connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co"
 IPCA_FONTES = "connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co https://api.bcb.gov.br https://brasilapi.com.br"
 
 
@@ -305,6 +311,10 @@ def pagina_simulador(arquivo, url, title, desc, depth, typ, tipo_ld):
     page = render(h, ld, main, depth).replace(' class="on" aria-current="page"', '')
     assert "connect-src 'self'" in page
     page = page.replace("connect-src 'self'", IPCA_FONTES)
+    if url.startswith('/conteudo/'):
+        util = '<div class="util" data-conteudo-metrica="como-funciona-o-simulador-souvrin"><p>Este conteúdo foi útil?<small data-metrica-nota>Sem cadastro. Contamos só o total, para saber o que publicar mais.</small></p><button type="button" aria-pressed="false">Útil</button></div>'
+        page = page.replace('</main>', util + '</main>', 1)
+        page = page.replace('</body>', '<script src="../../assets/conteudo-metrica.js" defer></script></body>', 1)
     if url == '/simulador/':
         page = page.replace('<a href="../simulador/">Simulador</a>', '<a href="../simulador/" class="on" aria-current="page">Simulador</a>', 1)
     d = ROOT / url.strip('/')
@@ -401,6 +411,7 @@ def build():
   <div class="body">
 {body}
   </div>
+  <div class="util" data-conteudo-metrica="{p['slug']}"><p>Este conteúdo foi útil?<small data-metrica-nota>Sem cadastro. Contamos só o total, para saber o que publicar mais.</small></p><button type="button" aria-pressed="false">Útil</button></div>
   <div class="box"><h2>Quer ver a conta do seu caso?</h2><p>Um consultor da Souvrin responde pelo WhatsApp com as opções e o custo total, antes de qualquer assinatura.</p>
    <div class="row" style="margin-top:18px"><a class="btn cta" href="../../#atendimento">Agendar minha conversa reservada</a>{cta_prod}</div></div>
   <p class="disc">Publicado em {data_br(p['data'])}{upd}. Conteúdo informativo. Taxas, prazos e limites são referências e dependem da análise de crédito e das regras de cada instituição. A Souvrin não é instituição financeira: atua na consultoria e intermediação de operações de instituições parceiras.</p>
@@ -412,7 +423,10 @@ def build():
         extra = f'\n<meta property="article:published_time" content="{p["data"]}"><meta property="article:modified_time" content="{p["atualizado"]}">'
         d = OUT / p['slug']
         d.mkdir(parents=True, exist_ok=True)
-        (d / 'index.html').write_text(render(head(title, p['descricao'], url, 'article', extra), ld, main, 2, aria=False))
+        page = render(head(title, p['descricao'], url, 'article', extra), ld, main, 2, aria=False)
+        page = page.replace("connect-src 'self'", METRICA_FONTES, 1)
+        page = page.replace('</body>', '<script src="../../assets/conteudo-metrica.js" defer></script></body>', 1)
+        (d / 'index.html').write_text(page)
         (d / '.gerado').write_text('')
 
     # índice /conteudo/
@@ -429,9 +443,13 @@ def build():
   <span class="mi">Conteúdo</span>
   <h1 style="margin-top:14px;max-width:20ch">Crédito com garantia de imóvel, explicado.</h1>
   <p class="lead" style="margin-top:18px">Guias e respostas diretas sobre crédito com garantia de imóvel, escritos por quem estrutura essas operações todos os dias.</p>
+  <section class="ranking" data-conteudo-ranking hidden><span class="mi">Mais úteis agora</span><ol></ol></section>
   <div class="cards">{"".join(card(p, "../") for p in posts) or "<p>Os primeiros guias saem nos próximos dias.</p>"}</div>
  </div></div>'''
-    (OUT / 'index.html').write_text(render(head(title, desc, SITE + '/conteudo/'), ld, main, 1))
+    page = render(head(title, desc, SITE + '/conteudo/'), ld, main, 1)
+    page = page.replace("connect-src 'self'", METRICA_FONTES, 1)
+    page = page.replace('</body>', '<script src="../assets/conteudo-metrica.js" defer></script></body>', 1)
+    (OUT / 'index.html').write_text(page)
 
     # feed RSS
     rfc = lambda d: datetime.datetime(d.year, d.month, d.day, 8, 0).strftime('%a, %d %b %Y %H:%M:%S -0300')
