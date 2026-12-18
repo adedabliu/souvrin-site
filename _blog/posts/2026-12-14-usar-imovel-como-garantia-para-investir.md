@@ -46,6 +46,8 @@ Garantia real exige respeito. Em caso de inadimplência, a dívida pode levar à
 
 Também vale comparar caminhos. Se o objetivo é adquirir um imóvel, [simular o financiamento além da parcela](/conteudo/simular-financiamento-imobiliario-alem-da-parcela/) mostra as linhas da conta antes da decisão. E o crescimento recente da modalidade, detalhado em [home equity no Brasil em 2026](/conteudo/home-equity-brasil-2026-crescimento/), mostra que essa conta passou a fazer parte do repertório de quem tem patrimônio.
 
+Na prática paulistana, [crédito com garantia de imóvel na capital](/emprestimo-com-garantia-de-imovel-sao-paulo/) detalha cartório, IPTU e avaliação; o guia geral é [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Leia ainda [Home equity e consórcio: alavancagem com estrutura](/conteudo/home-equity-e-consorcio-alavancagem-patrimonial/).
+
 ## Perguntas frequentes
 
 ### Usar o imóvel como garantia significa que posso perdê-lo?

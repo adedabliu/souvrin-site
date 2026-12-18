@@ -64,6 +64,8 @@ Como em qualquer operação com garantia, o imóvel responde pelo contrato até 
 
 A reforma tributária premia quem se prepara no ano de teste e cobra de quem descobre a mudança na primeira guia de 2027. Na Souvrin, a conversa sobre liquidez para essa travessia começa pela leitura do patrimônio e do fluxo, com estrutura e risco na mesa. [Agende uma conversa reservada](/#atendimento).
 
+Na prática paulistana, [home equity em São Paulo, na prática paulistana](/emprestimo-com-garantia-de-imovel-sao-paulo/) detalha cartório, IPTU e avaliação; o guia geral é [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/). Leia ainda [Dívida da empresa cara: revisar a estrutura](/conteudo/divida-empresa-cara-revisar-estrutura-imovel/).
+
 ## Perguntas frequentes
 
 ### O que são CBS e IBS, em uma frase?

@@ -54,6 +54,8 @@ O seu consultor da Souvrin acompanha esta etapa junto com a instituição, mas a
 
 **Próxima etapa:** [vistoria e laudo do imóvel](/conteudo/esteira-vistoria-e-laudo/). Para uma estimativa inicial, use o [simulador](/#simulador).
 
+O contexto inteiro da operação está em [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Análise jurídica do imóvel na esteira de crédito](/conteudo/esteira-analise-juridica/).
+
 ## Perguntas frequentes
 
 ### Nome com restrição impede a operação?

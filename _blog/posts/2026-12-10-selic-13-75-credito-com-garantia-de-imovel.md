@@ -51,6 +51,8 @@ Um imóvel quitado em São Paulo representa anos de construção patrimonial. Ma
 
 Se o seu caso envolve reorganizar compromissos, veja também [como trocar dívida cara por crédito com garantia](/conteudo/reorganizar-dividas-com-garantia-de-imovel/). E, se o passo é comprar, [simular o financiamento além da parcela](/conteudo/simular-financiamento-imobiliario-alem-da-parcela/) ajuda a separar entrada, renda e custo total.
 
+Este ponto faz parte de um desenho maior: [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [LTV: quanto do seu imóvel pode virar crédito](/conteudo/ltv-quanto-do-imovel-vira-credito/).
+
 ## Perguntas frequentes
 
 ### A Selic em 13,75% torna o home equity inviável?

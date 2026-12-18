@@ -65,6 +65,8 @@ A Souvrin ajuda a mapear e organizar as exigências, mas a análise e a decisão
 
 **Etapa anterior:** [vistoria e laudo](/conteudo/esteira-vistoria-e-laudo/). **Próxima etapa:** [contrato e assinatura](/conteudo/esteira-contrato-e-assinatura/).
 
+Este ponto faz parte de um desenho maior: [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Esteira bancária do home equity: as 6 etapas](/conteudo/esteira-bancaria-home-equity/).
+
 ## Perguntas frequentes
 
 ### Imóvel com financiamento pode passar no jurídico?

@@ -62,6 +62,8 @@ Ele não diz se a parcela cabe no seu orçamento, nem mede o risco da garantia. 
 
 Na Souvrin, apresentamos as propostas pelo custo total e pelo valor líquido. [Agende uma conversa reservada](/#atendimento).
 
+O contexto inteiro da operação está em [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [IPCA ou prefixada: qual escolher no home equity?](/conteudo/ipca-ou-taxa-prefixada/).
+
 ## Perguntas frequentes
 
 ### CET e taxa efetiva são a mesma coisa?

@@ -52,6 +52,8 @@ Quem tem vencimento relevante em 2027 não precisa decidir hoje, mas ganha muito
 
 Empresa bem estruturada não é a que não tem dívida. É a que sabe exatamente quanto a dívida custa, quando vence e de onde sai cada parcela. Se a sua revisão mostrar que faz sentido avaliar liquidez sobre o imóvel, [agende uma conversa reservada](/#atendimento) e traga os números: a leitura começa pelo patrimônio e pelo fluxo, não pela venda de um produto.
 
+Para quem decide com imóvel na capital, o caminho está em [a operação com imóvel na capital paulista](/emprestimo-com-garantia-de-imovel-sao-paulo/), e o desenho geral da operação em [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/). Vale ler também [Escala 5x2 e capital de giro: a conta do empresário](/conteudo/escala-5x2-capital-de-giro-empresario/).
+
 ## Perguntas frequentes
 
 ### Vale a pena trocar dívida da empresa por crédito com garantia de imóvel?

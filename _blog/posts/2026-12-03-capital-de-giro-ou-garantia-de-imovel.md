@@ -70,6 +70,8 @@ Há um ponto delicado: muitas vezes o imóvel é do sócio ou da família, e a d
 
 Na Souvrin, começamos pelo fluxo de caixa, não pelo produto. Quando a garantia de imóvel não é o caminho, dizemos isso. [Agende uma conversa reservada](/#atendimento).
 
+Se o imóvel fica em São Paulo, veja [crédito com garantia de imóvel na capital](/emprestimo-com-garantia-de-imovel-sao-paulo/); a estrutura completa está em [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). O tema se conecta com [CBS e IBS em 2027: o caixa do empresário](/conteudo/cbs-ibs-2027-empresario-caixa-home-equity/).
+
 ## Perguntas frequentes
 
 ### Crédito com garantia de imóvel é sempre mais barato?

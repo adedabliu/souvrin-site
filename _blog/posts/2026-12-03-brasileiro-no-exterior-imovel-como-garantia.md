@@ -63,6 +63,8 @@ Vale o alerta de sempre: pela [Lei 9.514/1997](https://www.planalto.gov.br/ccivi
 
 Na Souvrin, verificamos primeiro se há instituição que atenda o seu perfil e só então organizamos documentos. [Agende uma conversa reservada](/#atendimento).
 
+Este ponto faz parte de um desenho maior: [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Negativado pode ter crédito com garantia de imóvel?](/conteudo/credito-garantia-imovel-nome-restrito/).
+
 ## Perguntas frequentes
 
 ### Preciso viajar ao Brasil?

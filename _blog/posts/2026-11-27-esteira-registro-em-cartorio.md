@@ -91,6 +91,8 @@ Guarde o número do protocolo informado no comprovante de prenotação. Com ele,
 
 **Etapa anterior:** [contrato e assinatura](/conteudo/esteira-contrato-e-assinatura/). **Próxima etapa:** [liberação dos recursos](/conteudo/esteira-liberacao-dos-recursos/).
 
+Quem quer a visão completa encontra em [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Vistoria e laudo do imóvel: o que esperar](/conteudo/esteira-vistoria-e-laudo/).
+
 ## Perguntas frequentes
 
 ### Quanto tempo o cartório leva para registrar?

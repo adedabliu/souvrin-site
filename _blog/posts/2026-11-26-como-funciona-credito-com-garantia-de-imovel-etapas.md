@@ -75,6 +75,8 @@ Oferecer o imóvel em garantia é uma decisão séria. Se as parcelas deixarem d
 
 Para uma primeira estimativa, use o [simulador](/#simulador) e agende uma conversa reservada.
 
+Este ponto faz parte de um desenho maior: [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Documentos para crédito com garantia de imóvel](/conteudo/documentos-credito-com-garantia-de-imovel/).
+
 ## Perguntas frequentes
 
 ### Posso desistir no meio do processo?

@@ -79,6 +79,8 @@ Merece cautela quando o saldo devedor é alto em relação ao valor do imóvel, 
 
 Toda comparação entre propostas deve ser feita pelo **CET**, o custo efetivo total, que soma juros, seguros, tarifas e impostos. Para uma estimativa inicial com o seu imóvel, use o [simulador](/#simulador).
 
+Este ponto faz parte de um desenho maior: [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Imóvel com obra não averbada serve de garantia?](/conteudo/imovel-com-construcao-nao-averbada-pode-ser-garantia/).
+
 ## Perguntas frequentes
 
 ### Preciso quitar o financiamento antes de pedir o novo crédito?

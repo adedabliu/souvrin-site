@@ -58,6 +58,8 @@ A Souvrin acompanha o agendamento e o retorno do laudo, mas a avaliação e o va
 
 **Etapa anterior:** [análise de crédito](/conteudo/esteira-analise-de-credito/). **Próxima etapa:** [análise jurídica](/conteudo/esteira-analise-juridica/).
 
+O contexto inteiro da operação está em [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Etapa 1: documentos do imóvel, passo a passo](/conteudo/etapa-1-documentos-do-imovel/).
+
 ## Perguntas frequentes
 
 ### Posso escolher o avaliador?

@@ -82,6 +82,8 @@ Alguns bloqueios se resolvem durante a operação, como a baixa de garantia quit
 
 Este conteúdo é informativo e não substitui a análise de um advogado nem a decisão jurídica da instituição. Na Souvrin, a leitura da matrícula entra no início, junto com a estrutura e o risco da operação, para a decisão ser tomada com o quadro completo. [Agende uma conversa reservada](/#atendimento).
 
+O contexto inteiro da operação está em [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Procuração para home equity morando no exterior](/conteudo/procuracao-home-equity-morando-exterior/).
+
 ## Perguntas frequentes
 
 ### Imóvel quitado pode ser recusado como garantia?
