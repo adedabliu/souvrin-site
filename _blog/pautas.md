@@ -13,6 +13,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 18/12/2026 · artigo · IPVA e IPTU liquidez de janeiro sem vender patrimônio · /conteudo/ipva-iptu-liquidez-janeiro-sem-vender-patrimonio/ (reparo de publicação agendada de 18/12/2026)
 - 17/12/2026 · artigo · termos na matrícula que impedem home equity · /conteudo/termos-matricula-que-impedem-home-equity/ (aprovado por Andrew em 15/12; cron souvrin-blog-matricula-2026-12-17)
 - 17/12/2026 · artigo · mercado imobiliário 2027 decisão com estrutura · /conteudo/mercado-imobiliario-2027-decisao-com-estrutura/ (pedido de Andrew em 17/12 a partir de carrossel sobre pressão no mercado; dados Íntegra/ABECIP, IBGE e FGV IBRE citados com fonte)
 
