@@ -194,12 +194,26 @@ function neutra(){
   +(salvo
     ?'<p class="ex">Este aparelho tem seu acesso salvo. Digite seu PIN de 6 dígitos para abrir suas indicações.</p>'
      +'<button class="btn" type="button" id="entrar-pin">Entrar com meu PIN</button>'
-    :'<p class="ex">Neste navegador não há acesso salvo, e o PIN sozinho não abre em aparelho novo. Peça um novo link de acesso pelo canal que você já usa com a Souvrin e abra no Safari ou no Chrome.</p>'
-     +'<a class="btn" href="/links/">Pedir novo link de acesso</a>')
+    :'<p class="ex">Neste navegador não há acesso salvo. Informe o e-mail cadastrado: enviamos um link de acesso para ele e, ao abrir, você cria o PIN deste navegador.</p>'
+     +'<div class="fld"><label>E-mail cadastrado<input id="rec-email" type="email" autocomplete="email" inputmode="email"></label></div>'
+     +'<p class="err" id="rec-err" role="alert"></p>'
+     +'<button class="btn" type="button" id="rec-enviar">Enviar link de acesso</button>')
   +'<h2 style="text-align:left;margin-top:30px">Quero ser indicador</h2>'
   +'<p class="ex">O programa de indicação da Souvrin é só por convite. Fale com a gente e peça o seu.</p>'
   +'<a class="btn alt" href="/links/">Falar com a Souvrin e pedir convite</a>',false);
  const b=$('entrar-pin');if(b)b.onclick=()=>telaPin();
+ const rec=$('rec-enviar');if(rec)rec.onclick=async()=>{
+  const email=$('rec-email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+$/.test(email)){$('rec-err').textContent='Confira o e-mail cadastrado.';return}
+  rec.disabled=true;$('rec-err').textContent='Enviando…';
+  try{await post({acao:'recuperar_acesso',email})}catch(e){}
+  /* Resposta sempre genérica: não confirma se o e-mail está cadastrado. */
+  show('<div class="hd"><p class="mi">Área do indicador</p></div>'
+   +'<h1>Confira seu e-mail.</h1>'
+   +'<p class="ex">Se esse e-mail estiver cadastrado, enviamos o link de acesso. Abra o link neste navegador para criar seu PIN e entrar. O link vale por 30 minutos.</p>'
+   +'<button class="btn alt" type="button" id="rec-voltar">Voltar</button>',false);
+  $('rec-voltar').onclick=neutra;
+ };
 }
 async function telaCadastro(token){
  let convite=null;
