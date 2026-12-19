@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SOUVRIN | Atendimento reservado</title>
+<meta name="description" content="Agende uma conversa reservada com a Souvrin, boutique de crédito patrimonial para empresas e famílias.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1B33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Souvrin">
+<link rel="manifest" href="/i/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(/assets/fonts/jost.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{--navy:#0B1B33;--navy2:#0F2342;--ouro:#C9A96A;--cob:#8A6A2C;--ala:#FAF9F6;--line:#E8E4DC;--borda:#D4C5A9;--aco:#5A6678;--body:#3F4F66;--erro:#9B2C2C}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--ala);color:var(--navy);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:12px}
+.w{max-width:480px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff;text-align:center;padding:24px 0 52px;border-radius:0 0 28px 28px}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 19px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
+.nm{margin-top:14px;font:400 15px Jost,sans-serif;letter-spacing:.42em;padding-left:.42em}
+.tg{margin-top:10px;font:400 21px/1.25 Jost,sans-serif;color:#fff}
+.tg em{font-style:normal;color:var(--ouro)}
+.sb{margin-top:6px;font-size:13.5px;color:#C3CBD6}
+.ind{margin-top:10px;font-size:12.5px;letter-spacing:.08em;color:#C3CBD6}
+.ind b{color:var(--ouro);font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 20px 40px -30px rgba(11,27,51,.35)}
+.qz{margin-top:-40px;position:relative;scroll-margin-top:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.mi{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cob)}
+.bk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--navy)}
+.bk:before{content:"←";color:var(--cob)}
+.pg{display:flex;gap:6px;margin-top:8px}.pg i{flex:1;height:4px;border-radius:4px;background:var(--line)}.pg i.on{background:var(--cob)}
+.qz h1{font:400 23px/1.22 Jost,sans-serif;margin-top:16px;outline:none}
+.qz .ex{color:var(--body);font-size:15px;margin-top:6px}
+.op{display:grid;gap:10px;margin-top:18px}
+.op button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font-weight:600;font-size:16px;line-height:1.3;cursor:pointer;background:var(--ala);color:var(--navy)}
+.op button:after{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--borda)}
+.op button:hover{border-color:var(--cob);background:#fff}
+.op button[aria-pressed=true]{border-color:var(--navy);background:#fff}
+.op button[aria-pressed=true]:after{border:6px solid var(--navy)}
+.op button:disabled{opacity:.55;cursor:wait}
+.op button small{display:block;font-weight:500;font-size:13.5px;color:var(--aco);margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--navy);color:#fff;font:700 16px Manrope,sans-serif;letter-spacing:.01em;border:0;cursor:pointer;text-align:center}
+.btn svg{flex:none}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:10px}
+.fld{display:grid;gap:12px;margin-top:18px}.fld label{font-weight:700;font-size:14px}.fld input[type=text],.fld input[type=tel]{width:100%;min-height:52px;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:400 16px Manrope,sans-serif;color:var(--navy);background:#fff}.okc{display:flex;gap:10px;align-items:flex-start;font-weight:500!important;line-height:1.45}.okc input{width:20px;height:20px;flex:none;margin-top:2px}.okc a{text-decoration:underline}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.err{color:var(--erro);font-size:14.5px;font-weight:600;margin-top:8px;display:flex;gap:8px;align-items:flex-start}
+.err:empty{display:none}
+.err:before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--erro);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.nota{margin-top:12px;padding:0 4px;font-size:13px;line-height:1.5;color:var(--aco)}
+.nota a{padding:12px 0;color:var(--navy);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.tr{text-align:center;margin:34px 0 0;font-size:12.5px;letter-spacing:.08em;color:var(--aco)}
+.lg{font-size:12px;line-height:1.5;color:var(--aco);text-align:center;margin:14px 0 40px}
+.lg a{text-decoration:underline;display:inline-block;padding:13px 4px}
+@media (min-width:720px){.top{padding:44px 0 68px}.qz{padding:28px}}
+@media (prefers-reduced-motion:no-preference){
+ .op button,.btn{transition:border-color .15s,background-color .15s,transform .12s cubic-bezier(.2,.7,.2,1)}
+ .op button:active,.btn:active{transform:scale(.98)}
+ #q>*{transition:opacity .22s cubic-bezier(.2,.7,.2,1),transform .22s cubic-bezier(.2,.7,.2,1)}
+ #q>*:nth-child(2){transition-delay:30ms}#q>*:nth-child(3){transition-delay:60ms}#q>*:nth-child(n+4){transition-delay:90ms}
+ @starting-style{#q>*{opacity:0;transform:translateY(6px)}}
+}
+.op button,.btn{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <div class="av" aria-hidden="true">SOU</div>
+ <p class="nm">SOUVRIN</p>
+ <p class="tg">Soberania sobre o <em>seu patrimônio</em></p>
+ <p class="sb">Crédito patrimonial para empresas e famílias · São Paulo</p>
+ <p class="ind" id="ind" hidden></p>
+</div></header>
+
+<main class="w">
+ <section class="card qz" id="agendar" aria-label="Conversa reservada">
+  <div id="q"><p class="ex" style="margin-top:16px">Um instante…</p></div>
+ </section>
+ <p class="nota">A Souvrin não é instituição financeira; faz consultoria e intermediação de operações de instituições parceiras, sujeitas a análise de crédito e avaliação do imóvel. <a href="/privacidade/">Privacidade</a></p>
+
+ <p class="tr">ATENDIMENTO INDIVIDUAL · SEM CALL CENTER</p>
+ <p class="lg">© SOUVRIN · <a href="https://www.instagram.com/souvrin.co/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/souvrin/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/privacidade/">Política de privacidade</a></p>
+</main>
+
+<script>
+{
+/* Trilha do indicador: mesmo padrão visual e de código da trilha /links
+   (nome primeiro, personalização, telefone leve, aceite curto, POST no
+   clique da faixa de valor, WhatsApp depois e opcional).
+   O código do link é opaco: nenhum nome, username ou ID na URL.
+   A atribuição é resolvida e gravada no servidor; o navegador só envia o código. */
+const WA='5512991346990';
+const INTAKE='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/intake-indicador';
+const TOT=6;
+
+/*LOGICA-PURA-INI*/
+const PRODUTOS={
+ home_equity:{sufixo:'he',rotulo:'Liquidez com meu imóvel',ref:'Crédito com garantia de imóvel',
+  q1:{k:'objetivo',apoio:'Para onde essa liquidez precisa trabalhar?',o:['Capital para a empresa','Liquidez para a família','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
+  q2:{k:'imovel',t:n=>n+', qual imóvel sustenta essa estrutura?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro']},
+  cidade:n=>n+', em que cidade fica o imóvel?',
+  faixa:n=>n+', qual o valor aproximado do imóvel?',
+  faixas:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa'],
+  fora:['Até R$ 1 milhão']},
+ sfi:{sufixo:'sfi',rotulo:'Comprar um imóvel',ref:'Aquisição de imóvel',
+  q1:{k:'momento',apoio:'Você já escolheu o imóvel?',o:['Já escolhi','Estou negociando','Ainda procurando']},
+  q2:{k:'tipo',t:n=>n+', que imóvel você quer comprar?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno']},
+  cidade:n=>n+', em que cidade?',
+  faixa:n=>n+', qual o valor aproximado do imóvel?',
+  faixas:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa'],
+  fora:['Até R$ 1 milhão']},
+ construcao:{sufixo:'obra',rotulo:'Construir ou reformar',ref:'Crédito para construção',
+  q1:{k:'terreno',apoio:'O terreno já é seu?',o:['Sim, é meu','Estou comprando','Ainda não tenho']},
+  q2:{k:'etapa',t:n=>n+', em que ponto está o projeto?',o:['Só a ideia','Projeto em desenho','Projeto aprovado','Obra em andamento']},
+  cidade:n=>n+', em que cidade vai ser a obra?',
+  faixa:n=>n+', qual o orçamento aproximado da obra?',
+  faixas:['Até R$ 500 mil','De R$ 500 mil a R$ 1 milhão','De R$ 1 a 3 milhões','Acima de R$ 3 milhões','Prefiro falar na conversa'],
+  fora:['Até R$ 500 mil','De R$ 500 mil a R$ 1 milhão']}
+};
+const SUFIXO={he:'home_equity',sfi:'sfi',obra:'construcao'};
+/* Código e produto vêm de ?c=/?p= (destino do redirect do 404) ou do
+   próprio path /i/<codigo>[/he|/sfi|/obra], se um dia o host servir direto. */
+function parseRota(pathname,search){
+ const p=new URLSearchParams(search||'');
+ let codigo=p.get('c')||'',produto=SUFIXO[p.get('p')]||null;
+ const m=String(pathname||'').match(/^\/i\/([A-Za-z0-9_-]{16,})(?:\/(he|sfi|obra))?\/?$/);
+ if(m){if(!codigo)codigo=m[1];if(!produto&&m[2])produto=SUFIXO[m[2]]}
+ if(!/^[A-Za-z0-9_-]{16,}$/.test(codigo))codigo='';
+ return {codigo,produto};
+}
+const foraDasPoliticas=(produto,faixa)=>!!(PRODUTOS[produto]&&PRODUTOS[produto].fora.includes(faixa));
+/*LOGICA-PURA-FIM*/
+
+const rota=parseRota(location.pathname,location.search);
+const A={respostas:{}},box=document.getElementById('q'),$=id=>document.getElementById(id);
+const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const primeiro=()=>esc((A.nome||'').trim().split(/\s+/)[0]||'');
+const zap=msg=>'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+const chave=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+const utm=()=>{const p=new URLSearchParams(location.search),o={utm_source:'indicador',utm_medium:'link',utm_campaign:'indicador'};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(p.get(k))o[k]=p.get(k)});return o};
+let produto=rota.produto,permitidos=Object.keys(PRODUTOS),gravado=false;
+
+/* Manifest dinâmico: instalado a partir deste link, o atalho preserva o
+   código (start_url com ?c=). No iPhone o Safari ignora o start_url do
+   manifest e salva a URL atual, que também carrega o código — os dois
+   caminhos preservam a atribuição. Sem código, vale o manifest estático. */
+if(rota.codigo){try{
+ const mf={name:'Souvrin',short_name:'Souvrin',lang:'pt-BR',display:'standalone',background_color:'#0B1B33',theme_color:'#0B1B33',scope:'/i/',
+  start_url:'/i/?c='+encodeURIComponent(rota.codigo)+(produto?'&p='+PRODUTOS[produto].sufixo:''),
+  icons:[{src:'/assets/favicon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+ document.querySelector('link[rel=manifest]').href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));
+}catch(e){}}
+
+async function registrar(){
+ const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+  codigo:rota.codigo,produto,nome:A.nome,telefone:A.tel,cidade:A.cidade,
+  respostas:A.respostas,faixa:A.faixa,
+  consentimento:{aceito:true,texto:A.consentimento,versao:'indicador-termos-2026-12-19'},
+  chave,website:A.website||'',utm:utm()})});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');
+}
+const ICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1  0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.op button');if(!b)return;const r=b.getBoundingClientRect();b.style.transformOrigin=(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px'},{passive:true});
+
+const bar=i=>'<div class="pg" aria-hidden="true">'+Array.from({length:TOT},(_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>';
+const head=(i,lbl,voltar)=>'<div class="hd"><p class="mi">'+(lbl||'Etapa '+(i+1)+' de '+TOT)+'</p>'+(voltar?'<button class="bk" type="button" id="bk">Voltar</button>':'')+'</div>'+bar(i);
+
+function show(html,foco){
+ box.innerHTML=html;
+ if(foco!==false){const h=box.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  const r=box.parentElement.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)box.parentElement.scrollIntoView({block:'start'})}
+}
+function neutra(){
+ /* Código inválido, suspenso ou rede fora: página neutra, sem motivo,
+    sem atribuição, com caminho para a conversa reservada comum. */
+ show('<div class="hd"><p class="mi">Conversa reservada</p></div>'
+  +'<h1>Soberania sobre o seu patrimônio.</h1>'
+  +'<p class="ex">Comece pela conversa reservada da Souvrin. Leva menos de um minuto.</p>'
+  +'<a class="btn" href="/links/">Começar</a>',false);
+}
+function telaZero(){
+ const n=primeiro();
+ show(head(0,'Começar',false)
+  +'<h1>'+(n?n+', o':'O')+' que você quer estruturar?</h1>'
+  +'<div class="op" role="group" aria-label="O que você quer estruturar">'
+  +permitidos.map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(produto===k)+'"><span>'+PRODUTOS[k].rotulo+'<small>'+PRODUTOS[k].ref+'</small></span></button>').join('')
+  +'</div>');
+ box.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{produto=b.dataset.p;step(0)});
+}
+function nome(){
+ show(head(0,null,permitidos.length>1&&!rota.produto)
+  +'<h1>Como podemos te chamar?</h1><p class="ex">Só o primeiro nome já basta.</p>'
+  +'<div class="fld"><label>Nome<input id="nome" type="text" autocomplete="given-name" placeholder="Seu nome" value=""></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>');
+ if($('bk'))$('bk').onclick=()=>telaZero();
+ if(A.nome)$('nome').value=A.nome;
+ const seguir=()=>{const v=$('nome').value.trim();
+  if(v.length<2){$('err').textContent='Informe seu nome para continuar.';$('nome').focus();return}
+  A.nome=v;step(1)};
+ $('cont').onclick=seguir;
+ $('nome').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
+}
+function opcoes(i,q,titulo,apoio){
+ const n=primeiro();
+ show(head(i,null,true)+'<h1>'+titulo+'</h1>'+(apoio?'<p class="ex">'+apoio+'</p>':'')
+  +'<div class="op" role="group" aria-label="'+esc(titulo)+'">'
+  +q.o.map(o=>'<button type="button" data-v="'+esc(o)+'" aria-pressed="'+(A.respostas[q.k]===o)+'">'+esc(o)+'</button>').join('')+'</div>'
+  +(i===5?'<p class="err" id="err" role="alert"></p>':''));
+ $('bk').onclick=()=>step(i-1);
+ box.querySelectorAll('.op button').forEach(b=>b.onclick=async()=>{
+  if(i<5){A.respostas[q.k]=b.dataset.v;step(i+1);return}
+  /* Clique na faixa de valor/orçamento: único POST da trilha, grava no
+     CRM já atribuído ao indicador antes de qualquer tela de WhatsApp.
+     Falha mantém nesta tela, respostas preservadas, nova tentativa com a
+     mesma chave de idempotência. */
+  A.faixa=b.dataset.v;
+  box.querySelectorAll('.op button').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',String(x===b))});
+  const err=$('err');err.textContent='Enviando…';
+  try{await registrar();gravado=true;final()}
+  catch(e){box.querySelectorAll('.op button').forEach(x=>x.disabled=false);
+   err.textContent=e.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e toque no valor novamente.':'Não conseguimos enviar agora. Toque no valor novamente.'}
+ });
+}
+function cidade(){
+ const n=primeiro(),P=PRODUTOS[produto];
+ show(head(3,null,true)+'<h1>'+P.cidade(n)+'</h1><p class="ex">Cidade e estado, do seu jeito. Ex.: São Paulo/SP.</p>'
+  +'<div class="fld"><label>Cidade<input id="cidade" type="text" autocomplete="address-level2" placeholder="Cidade/UF" value=""></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>');
+ $('bk').onclick=()=>step(2);
+ if(A.cidade)$('cidade').value=A.cidade;
+ const seguir=()=>{const v=$('cidade').value.trim();
+  if(v.length<2){$('err').textContent='Informe a cidade para continuar.';$('cidade').focus();return}
+  A.cidade=v;step(4)};
+ $('cont').onclick=seguir;
+ $('cidade').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
+}
+function telefone(){
+ const n=primeiro();
+ show(head(4,null,true)+'<h1>'+n+', qual seu WhatsApp?</h1><p class="ex">Para te enviar a leitura.</p>'
+  +'<div class="fld"><label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
+  +'<label class="hp" aria-hidden="true">Não preencha<input id="website" type="text" tabindex="-1" autocomplete="off"></label>'
+  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp.</span></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>');
+ $('bk').onclick=()=>step(3);
+ if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
+ const seguir=()=>{const tel=$('tel').value.trim(),digitos=tel.replace(/\D/g,'');
+  if(digitos.length<10||digitos.length>13){$('err').textContent='Confira o WhatsApp com DDD.';$('tel').focus();return}
+  if(!$('okc').checked){$('err').textContent='Marque a autorização para continuar.';$('okc').focus();return}
+  A.tel=tel;A.website=$('website').value;A.consentimento=$('okc-txt').textContent.trim();step(5)};
+ $('cont').onclick=seguir;
+ $('tel').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
+}
+const msg=()=>{const P=PRODUTOS[produto];
+ return 'Olá, vim por indicação e gostaria de agendar uma conversa reservada.\n'
+ +P.ref+'\n'+Object.values(A.respostas).join(' · ')+'\nCidade: '+(A.cidade||'-')+'\nValor aproximado: '+(A.faixa||'-')};
+function final(){
+ const n=primeiro();
+ if(foraDasPoliticas(produto,A.faixa)){
+  /* Registrado, mas fora das políticas da Souvrin: sem WhatsApp Souvrin. */
+  show(head(5,'Obrigado',true)+'<h1>Obrigado, '+n+'.</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o seu, entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>');
+  $('bk').onclick=()=>step(5);return}
+ show(head(5,null,true)+'<h1>'+n+', quer continuar pelo WhatsApp?</h1><p class="ex">Seu pedido já ficou registrado. A mensagem já vai pronta, é só enviar.</p>'
+  +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>'
+  +'<a class="btn alt" href="/conteudo/">Prefiro ler os guias antes</a>');
+ $('bk').onclick=()=>step(5);
+}
+function step(i){
+ if(gravado&&i===5){/* voltar da tela final não regrava: mostra a faixa já registrada */
+  const P=PRODUTOS[produto];
+  opcoes(5,{k:'_faixa',o:P.faixas},P.faixa(primeiro()));
+  box.querySelectorAll('.op button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(b.dataset.v===A.faixa))});
+  const e=$('err');if(e)e.textContent='Pedido já registrado. Obrigado.';
+  return}
+ if(i===0)return nome();
+ if(i===3)return cidade();
+ if(i===4)return telefone();
+ const P=PRODUTOS[produto],n=primeiro();
+ if(i===1)return opcoes(1,P.q1,'Prazer, '+n+'.',P.q1.apoio);
+ if(i===2)return opcoes(2,P.q2,P.q2.t(n));
+ if(i===5)return opcoes(5,{k:'_faixa',o:P.faixas},P.faixa(n));
+}
+(async()=>{
+ if(!rota.codigo)return neutra();
+ try{
+  const r=await fetch(INTAKE+'?codigo='+encodeURIComponent(rota.codigo),{headers:{'Accept':'application/json'}});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)return neutra();
+  if(Array.isArray(j.produtos)&&j.produtos.length){
+   const lista=j.produtos.filter(k=>PRODUTOS[k]);if(lista.length)permitidos=lista}
+  if(j.nome_exibicao){const el=$('ind');el.innerHTML='Indicação de <b>'+esc(j.nome_exibicao)+'</b>';el.hidden=false}
+  if(produto&&!permitidos.includes(produto))produto=null;
+  if(produto||permitidos.length===1){produto=produto||permitidos[0];step(0)}
+  else telaZero();
+ }catch(e){neutra()}
+})();
+}
+</script>
+</body>
+</html>

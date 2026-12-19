@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<title>SOUVRIN | Área do indicador</title>
+<meta name="description" content="Acompanhe suas indicações na Souvrin.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1B33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Souvrin">
+<link rel="manifest" href="/i/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(/assets/fonts/jost.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{--navy:#0B1B33;--navy2:#0F2342;--ouro:#C9A96A;--cob:#8A6A2C;--ala:#FAF9F6;--line:#E8E4DC;--borda:#D4C5A9;--aco:#5A6678;--body:#3F4F66;--erro:#9B2C2C}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--ala);color:var(--navy);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:12px}
+.w{max-width:480px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff;text-align:center;padding:24px 0 52px;border-radius:0 0 28px 28px}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 19px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
+.nm{margin-top:14px;font:400 15px Jost,sans-serif;letter-spacing:.42em;padding-left:.42em}
+.tg{margin-top:10px;font:400 21px/1.25 Jost,sans-serif;color:#fff}
+.tg em{font-style:normal;color:var(--ouro)}
+.sb{margin-top:6px;font-size:13.5px;color:#C3CBD6}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 20px 40px -30px rgba(11,27,51,.35)}
+.qz{margin-top:-40px;position:relative;scroll-margin-top:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.mi{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cob)}
+.bk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--navy)}
+.bk:before{content:"←";color:var(--cob)}
+.qz h1{font:400 23px/1.22 Jost,sans-serif;margin-top:16px;outline:none}
+.qz .ex{color:var(--body);font-size:15px;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--navy);color:#fff;font:700 16px Manrope,sans-serif;letter-spacing:.01em;border:0;cursor:pointer;text-align:center}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:10px}
+.err{color:var(--erro);font-size:14.5px;font-weight:600;margin-top:8px;display:flex;gap:8px;align-items:flex-start}
+.err:empty{display:none}
+.err:before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--erro);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.nota{margin-top:12px;padding:0 4px;font-size:13px;line-height:1.5;color:var(--aco)}
+.nota a{padding:12px 0;color:var(--navy);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.tr{text-align:center;margin:34px 0 0;font-size:12.5px;letter-spacing:.08em;color:var(--aco)}
+.lg{font-size:12px;line-height:1.5;color:var(--aco);text-align:center;margin:14px 0 40px}
+.lg a{text-decoration:underline;display:inline-block;padding:13px 4px}
+/* lista de operações: primeiro nome, data, produto, estado — nada além disso */
+.ops{display:grid;gap:10px;margin-top:18px}
+.ops button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:var(--ala);color:var(--navy)}
+.ops button:hover{border-color:var(--cob);background:#fff}
+.ops b{font-size:16px}
+.ops small{display:block;font-weight:500;font-size:13.5px;color:var(--aco);margin-top:2px}
+.selo{flex:none;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:#EEEBE5;color:var(--body)}
+.selo.andando{background:#E7F0E4;color:#2F5D2A}
+.selo.parado{background:#F7E8E8;color:var(--erro)}
+.selo.assinado{background:#F3ECDD;color:#7A5C22}
+.selo.apto{background:var(--navy);color:var(--ouro)}
+/* linha vertical de checkpoints */
+.ck{list-style:none;padding:0;margin-top:20px;position:relative}
+.ck:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ck li{position:relative;padding:0 0 20px 40px}
+.ck li:last-child{padding-bottom:4px}
+.ck i{position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--borda);box-sizing:border-box}
+.ck li.ok i{background:var(--cob);border-color:var(--cob)}
+.ck li.ok i:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+.ck li.at i{border-color:var(--navy);background:var(--navy)}
+.ck li.at i:after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ouro)}
+.ck b{font-size:15.5px}
+.ck li.pend b{color:var(--aco);font-weight:600}
+.ck small{display:block;font-size:13.5px;color:var(--aco);margin-top:2px}
+.ck p{font-size:14.5px;color:var(--body);margin-top:2px}
+/* comissões aptas */
+.com{display:grid;gap:10px;margin-top:18px}
+.com .item{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--ala)}
+.com b{font-size:18px;font-variant-numeric:tabular-nums}
+.com small{display:block;font-size:13.5px;color:var(--aco);margin-top:2px}
+/* PIN: pontos e teclado numérico, mesmo padrão de toque grande da trilha */
+.dots{display:flex;gap:14px;justify-content:center;margin:22px 0 6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--borda);background:#fff}
+.dots i.on{background:var(--navy);border-color:var(--navy)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:18px auto 4px}
+.pad button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:60px;border:1.5px solid var(--line);border-radius:14px;background:var(--ala);color:var(--navy);font:600 22px Manrope,sans-serif;cursor:pointer}
+.pad button:hover{border-color:var(--cob);background:#fff}
+.pad button:disabled{opacity:.45;cursor:not-allowed}
+/* termo de aceite: texto completo rolável dentro do cartão */
+.termo{margin-top:16px;max-height:46vh;overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--ala);padding:16px;font-size:14.5px;line-height:1.6;color:var(--body)}
+.termo p+p{margin-top:10px}
+.fld{display:grid;gap:12px;margin-top:18px}.fld label{font-weight:700;font-size:14px}
+.okc{display:flex;gap:10px;align-items:flex-start;font-weight:500!important;line-height:1.45}
+.okc input{width:20px;height:20px;flex:none;margin-top:2px}
+.btn:disabled{background:#EEEBE5;color:#5A6678;cursor:not-allowed}
+h2{font:400 21px/1.2 Jost,sans-serif;margin:34px 0 6px;text-align:center}
+@media (min-width:720px){.top{padding:44px 0 68px}.qz{padding:28px}}
+@media (prefers-reduced-motion:no-preference){
+ .ops button,.btn{transition:border-color .15s,background-color .15s,transform .12s cubic-bezier(.2,.7,.2,1)}
+ .ops button:active,.btn:active{transform:scale(.98)}
+ #q>*{transition:opacity .22s cubic-bezier(.2,.7,.2,1),transform .22s cubic-bezier(.2,.7,.2,1)}
+ #q>*:nth-child(2){transition-delay:30ms}#q>*:nth-child(3){transition-delay:60ms}#q>*:nth-child(n+4){transition-delay:90ms}
+ @starting-style{#q>*{opacity:0;transform:translateY(6px)}}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <div class="av" aria-hidden="true">SOU</div>
+ <p class="nm">SOUVRIN</p>
+ <p class="tg">Soberania sobre o <em>seu patrimônio</em></p>
+ <p class="sb">Área do indicador</p>
+</div></header>
+
+<main class="w">
+ <section class="card qz" aria-label="Área do indicador">
+  <div id="q"><p class="ex" style="margin-top:16px">Um instante…</p></div>
+ </section>
+ <p class="nota">Aqui você acompanha só o andamento das suas indicações. Documento, valor e dado do cliente não aparecem nesta área. <a href="/privacidade/">Privacidade</a></p>
+
+ <p class="tr">QUEM DIVIDE, MULTIPLICA</p>
+ <p class="lg">© SOUVRIN · <a href="/links/">Conversa reservada</a> · <a href="/privacidade/">Política de privacidade</a></p>
+</main>
+
+<script>
+{
+/* Painel do indicador.
+   Primeiro acesso: token mágico forte no fragmento (#t=...), nunca query,
+   nunca o código público do link. O token é trocado de imediato por uma
+   sessão curta + credencial de dispositivo opaca; o fragmento sai da URL
+   antes de qualquer chamada.
+   Acesso salvo: a sessão vive só em sessionStorage e abre direto na lista.
+   Sessão vencida com aparelho salvo: PIN de 6 dígitos desbloqueia, mas o
+   PIN sozinho não autentica — ele vai ao servidor junto do device token.
+   No navegador fica só o device token opaco em localStorage; o PIN nunca
+   é salvo. Erro de PIN é genérico e o bloqueio progressivo vem do servidor.
+   Termo de aceite: se o backend indicar aceite pendente ou versão nova, o
+   termo aparece antes de qualquer lista; sem aceite, nada é mostrado e o
+   link do indicador não ativa (regra aplicada no servidor). */
+const PAINEL='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/painel-indicador';
+const CHAVE_SESSAO='souvrin_painel_sessao';
+const CHAVE_DISPOSITIVO='souvrin_painel_dispositivo';
+const VERSAO_TERMO_LOCAL='indicador-termo-2026-12-19';
+const box=document.getElementById('q'),$=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRODUTO={home_equity:'Crédito com garantia de imóvel',sfi:'Aquisição de imóvel',construcao:'Crédito para construção'};
+const ESTADO={andando:'Andando',parado:'Parada',assinado:'Assinada',apto:'Apta ao comissionamento',
+ nao_avancou:'Não avançou',desistiu:'Cliente desistiu',fora_perfil:'Fora do perfil Souvrin',
+ ja_atendimento:'Já estava em atendimento',encerrada:'Encerrada'};
+let sessao=null,pinDefinido=null;
+
+function show(html,foco){
+ box.innerHTML=html;
+ if(foco!==false){const h=box.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  const r=box.parentElement.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)box.parentElement.scrollIntoView({block:'start'})}
+}
+function neutra(){
+ /* Sem acesso válido: tela neutra, sem dizer o motivo, sem enumeração. */
+ show('<div class="hd"><p class="mi">Área do indicador</p></div>'
+  +'<h1>Este acesso não está ativo.</h1>'
+  +'<p class="ex">Peça um novo acesso à Souvrin pelo canal que você já usa com a gente. O link novo chega pronto para abrir aqui.</p>'
+  +'<a class="btn" href="/links/">Falar com a Souvrin</a>',false);
+}
+const dataBR=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})};
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const lista=(j,...chaves)=>{if(Array.isArray(j))return j;for(const k of chaves)if(Array.isArray(j&&j[k]))return j[k];return []};
+const guardarDispositivo=t=>{if(t)try{localStorage.setItem(CHAVE_DISPOSITIVO,t)}catch(e){}};
+const dispositivo=()=>{try{return localStorage.getItem(CHAVE_DISPOSITIVO)}catch(e){return null}};
+function guardarSessao(j){
+ sessao=j.sessao||j.sessao_token;
+ try{sessionStorage.setItem(CHAVE_SESSAO,JSON.stringify({sessao,expira_em:j.expira_em||j.sessao_expira_em||null}))}catch(e){}
+ if(j.device_token)guardarDispositivo(j.device_token);
+ if(typeof j.pin_definido==='boolean')pinDefinido=j.pin_definido;
+}
+
+async function post(corpo,comSessao){
+ const r=await fetch(PAINEL,{method:'POST',
+  headers:Object.assign({'Content-Type':'application/json'},comSessao&&sessao?{'Authorization':'Bearer '+sessao}:{}),
+  body:JSON.stringify(corpo)});
+ let j=await r.json().catch(()=>({}));
+ if(j&&j.dados&&typeof j.dados==='object')j=Object.assign({},j,j.dados);
+ return {r,j};
+}
+async function api(recurso,caso){
+ const u=PAINEL+'?recurso='+encodeURIComponent(recurso)+(caso?'&operacao_id='+encodeURIComponent(caso):'');
+ const r=await fetch(u,{headers:{'Accept':'application/json','Authorization':'Bearer '+sessao}});
+ let j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.ok)throw new Error(String(r.status));
+ return (j.dados!==undefined?j.dados:j);
+}
+function sair(){try{sessionStorage.removeItem(CHAVE_SESSAO)}catch(e){}sessao=null;
+ if(dispositivo())telaPin();else neutra()}
+
+/* ---------- termo de aceite ---------- */
+const TERMO_LOCAL=[
+ 'Programa de indicação Souvrin — somente por convite. Você apresenta o cliente pelo seu link; quem lê o patrimônio, estrutura e conduz a operação é a Souvrin. Você não promete aprovação, taxa, prazo ou valor, não cobra nada do cliente e não recebe documento do cliente fora do canal definido.',
+ 'Comissão: 1% sobre o crédito liberado até R$ 1 milhão, mais 1,5% somente sobre o excedente acima de R$ 1 milhão. Exemplo: crédito liberado de R$ 1,5 milhão gera comissão de R$ 17.500.',
+ 'A comissão só é devida depois de todas estas condições: crédito liberado, garantia registrada, fornecedor ter pago a Souvrin e nota fiscal válida emitida por você. A origem precisa estar registrada pelo seu link antes de qualquer canal direto do cliente com o fornecedor.',
+ 'Se o fornecedor pagar zero à Souvrin, a comissão do indicador é zero. Em caso de estorno, distrato ou devolução da comissão do fornecedor, o valor correspondente é devolvido ou compensado em comissões futuras.',
+ 'Nenhum valor é prometido antes do contrato de indicador assinado e da operação concluída nas condições acima. Valor de comissão só aparece nesta área, depois de apto ao comissionamento.',
+ 'Sem o aceite deste termo, o seu link não é ativado e esta área não mostra operações.'];
+async function estadoTermo(){
+ /* Contrato: termo (GET estado). Aceita GET ?recurso=termo e, se o backend
+    só expuser a ação, POST {acao:'termo'} — documentado para alinhar. */
+ try{return await api('termo')}
+ catch(e){const {r,j}=await post({acao:'termo'},true);
+  if(!r.ok||!j.ok)throw new Error('termo');return j}
+}
+async function portao(){
+ /* Termo pendente barra tudo; depois, PIN ainda não definido é criado;
+    só então a lista abre. */
+ let t;
+ try{t=await estadoTermo()}
+ catch(e){/* backend sem termo exposto ainda: não inventa bloqueio nem libera aceite falso */
+  return pinDefinido===false?telaDefinirPin():inicio()}
+ const pendente=t.pendente===true||t.aceite_pendente===true||(t.termo&&t.termo.pendente===true);
+ if(pendente)return telaTermo(t);
+ return pinDefinido===false?telaDefinirPin():inicio();
+}
+function telaTermo(t){
+ const termo=t.termo||t,versao=termo.versao||t.versao||VERSAO_TERMO_LOCAL;
+ const paragrafos=termo.texto?String(termo.texto).split(/\n{2,}/):TERMO_LOCAL;
+ show('<div class="hd"><p class="mi">Termo do indicador</p></div>'
+  +'<h1>Antes de ativar seu link</h1>'
+  +'<p class="ex">Leia o termo completo. Sem o aceite, seu link não é ativado e as indicações não aparecem aqui.</p>'
+  +'<div class="termo" tabindex="0" aria-label="Texto completo do termo">'
+  +paragrafos.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'
+  +'<div class="fld"><label class="okc"><input id="okc" type="checkbox"><span>Li e aceito o termo do programa de indicação Souvrin, versão '+esc(versao)+'.</span></label></div>'
+  +'<p class="err" id="err" role="alert"></p>'
+  +'<button class="btn" type="button" id="aceitar" disabled> Aceitar e continuar</button>',false);
+ $('okc').onchange=()=>{$('aceitar').disabled=!$('okc').checked};
+ $('aceitar').onclick=async()=>{
+  if(!$('okc').checked)return;
+  $('aceitar').disabled=true;$('err').textContent='Registrando…';
+  try{const {r,j}=await post({acao:'aceitar_termo',versao},true);
+   if(!r.ok||!j.ok)throw new Error('falha');
+   return pinDefinido===false?telaDefinirPin():inicio()}
+  catch(e){$('aceitar').disabled=false;
+   $('err').textContent='Não conseguimos registrar o aceite agora. Tente novamente.'}};
+}
+
+/* ---------- PIN ---------- */
+function teclado(titulo,apoio,aoCompletar,rodape){
+ let pin='',bloqueadoAte=0;
+ const desenha=()=>{
+  show('<div class="hd"><p class="mi">Área do indicador</p></div>'
+   +'<h1 style="text-align:center">'+titulo+'</h1>'
+   +'<p class="ex" style="text-align:center">'+apoio+'</p>'
+   +'<div class="dots" aria-label="PIN com '+pin.length+' de 6 dígitos">'
+   +Array.from({length:6},(_,k)=>'<i class="'+(k<pin.length?'on':'')+'"></i>').join('')+'</div>'
+   +'<p class="err" id="err" role="alert" style="justify-content:center"></p>'
+   +'<div class="pad" role="group" aria-label="Teclado numérico">'
+   +['1','2','3','4','5','6','7','8','9','','0','⌫'].map(d=>d
+     ?'<button type="button" data-d="'+d+'" aria-label="'+(d==='⌫'?'Apagar':d)+'">'+d+'</button>'
+     :'<span></span>').join('')
+   +'</div>'+(rodape||''),false);
+  box.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>tecla(b.dataset.d));
+  const rem=$('remover');if(rem)rem.onclick=()=>{
+   try{localStorage.removeItem(CHAVE_DISPOSITIVO);sessionStorage.removeItem(CHAVE_SESSAO)}catch(e){}
+   sessao=null;neutra()};
+ };
+ const tecla=d=>{
+  if(Date.now()<bloqueadoAte)return;
+  if(d==='⌫')pin=pin.slice(0,-1);
+  else if(pin.length<6)pin+=d;
+  desenha();
+  if(pin.length===6){const p=pin;pin='';aoCompletar(p,controle)}
+ };
+ const controle={
+  erro(msg,segundos){
+   desenha();const e=$('err');if(e)e.textContent=msg;
+   if(segundos>0){bloqueadoAte=Date.now()+segundos*1000;
+    box.querySelectorAll('.pad button').forEach(b=>b.disabled=true);
+    setTimeout(()=>{if(document.body.contains(box))desenha()},segundos*1000+50)}
+  },
+  redesenha:desenha};
+ desenha();
+ return controle;
+}
+function telaPin(){
+ teclado('Digite seu PIN','Seis dígitos, só neste aparelho salvo.',
+  async(pin,controle)=>{
+   try{
+    const {r,j}=await post({acao:'login_pin',device_token:dispositivo(),pin});
+    if(r.ok&&j.ok&&(j.sessao||j.sessao_token)){guardarSessao(j);return portao()}
+    const seg=j.bloqueio_segundos||j.retry_after||j.tentar_em_segundos||0;
+    controle.erro(seg>0
+      ?'Muitas tentativas. Aguarde '+seg+' segundos e tente de novo.'
+      :'PIN não confere. Tente novamente.',seg);
+   }catch(e){controle.erro('Não conseguimos entrar agora. Tente novamente.')}
+  },
+  '<p class="nota" style="text-align:center"><a href="#" id="remover">Não é você? Remover o acesso deste aparelho</a></p>');
+}
+function telaDefinirPin(){
+ teclado('Crie seu PIN','Seis dígitos para abrir esta área neste aparelho. Não use data de nascimento.',
+  (pin1,controle)=>{
+   teclado('Repita o PIN','Só para confirmar.',
+    async(pin2,controle2)=>{
+     if(pin1!==pin2)return telaDefinirPinErro();
+     try{
+      const {r,j}=await post({acao:'definir_pin',pin:pin2},true);
+      if(!r.ok||!j.ok)throw new Error('falha');
+      pinDefinido=true;if(j.device_token)guardarDispositivo(j.device_token);
+      inicio();
+     }catch(e){controle2.erro('Não conseguimos salvar o PIN agora. Tente novamente.')}
+    });
+  });
+}
+function telaDefinirPinErro(){
+ show('<div class="hd"><p class="mi">Área do indicador</p></div>'
+  +'<h1>Os PINs não conferem.</h1><p class="ex">Vamos tentar de novo, com calma.</p>'
+  +'<button class="btn" type="button" id="denovo">Criar PIN</button>',false);
+ $('denovo').onclick=telaDefinirPin;
+}
+
+/* ---------- lista e checkpoints ---------- */
+async function inicio(){
+ let ops=[],coms=[];
+ try{[ops,coms]=await Promise.all([
+  api('operacoes').then(j=>lista(j,'operacoes','itens')),
+  api('comissoes').then(j=>lista(j,'comissoes','itens')).catch(()=>[])])}
+ catch(e){return sair()}
+ const selo=e=>'<span class="selo '+esc(e||'')+'">'+esc(ESTADO[e]||e||'Andando')+'</span>';
+ show('<div class="hd"><p class="mi">Suas indicações</p><button class="bk" type="button" id="sair" style="margin-left:0">Sair</button></div>'
+  +'<h1>Operações</h1>'
+  +(ops.length
+    ?'<div class="ops">'+ops.map(o=>{
+       const id=o.id||o.caso_id||o.caso||'';
+       const nome=o.primeiro_nome||o.cliente_primeiro_nome||o.nome||'Cliente';
+       return '<button type="button" data-caso="'+esc(id)+'" data-nome="'+esc(nome)+'"><span><b>'+esc(nome)+'</b><small>'+esc(PRODUTO[o.produto]||o.produto||'')+' · '+dataBR(o.data||o.criado_em||o.indicado_em)+'</small></span>'+selo(o.estado||o.status)+'</button>'}).join('')+'</div>'
+    :'<p class="ex">Nenhuma indicação registrada ainda. Quando um cliente preencher pelo seu link, a operação aparece aqui.</p>')
+  +'<h2>Comissões</h2>'
+  +(coms.length
+    ?'<div class="com">'+coms.map(c=>{
+       const valor=c.valor_centavos!=null?c.valor_centavos/100:c.valor;
+       return '<div class="item"><b>'+brl(valor)+'</b><small>'+esc(ESTADO[c.estado]||c.estado||'Apta ao comissionamento')
+        +(c.pix_mascarado?' · Pix '+esc(c.pix_mascarado):'')
+        +(c.data||c.apto_em?' · '+dataBR(c.data||c.apto_em):'')+'</small></div>'}).join('')+'</div>'
+    :'<p class="ex" style="text-align:center">Nenhuma comissão apta no momento. Valor só aparece aqui, depois de apto ao comissionamento.</p>'),false);
+ $('sair').onclick=sair;
+ box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>abrir(b.dataset.caso,b.dataset.nome));
+}
+async function abrir(caso,nome){
+ show('<div class="hd"><p class="mi">Operação</p><button class="bk" type="button" id="bk">Voltar</button></div>'
+  +'<h1>'+esc(nome)+'</h1><p class="ex">Carregando o andamento…</p>',false);
+ $('bk').onclick=inicio;
+ let cks=[];
+ try{cks=lista(await api('checkpoints',caso),'checkpoints','itens')}
+ catch(e){const p=box.querySelector('.ex');if(p)p.textContent='Não conseguimos carregar agora. Volte e toque na operação de novo.';return}
+ const classe=c=>{
+  const e=String(c.estado||c.status||(c.concluido?'concluido':'')).toLowerCase();
+  if(['concluido','concluído','ok','feito'].includes(e)||c.concluido_em)return 'ok';
+  if(['atual','andando','parado','em_andamento'].includes(e))return 'at';
+  return 'pend'};
+ show('<div class="hd"><p class="mi">Operação</p><button class="bk" type="button" id="bk">Voltar</button></div>'
+  +'<h1>'+esc(nome)+'</h1>'
+  +(cks.length
+    ?'<ol class="ck">'+cks.map(c=>'<li class="'+classe(c)+'"><i aria-hidden="true"></i><b>'+esc(c.titulo||c.nome||c.checkpoint||'')+'</b>'
+      +(c.concluido_em||c.data?'<small>'+dataBR(c.concluido_em||c.data)+'</small>':'')
+      +(c.descricao||c.motivo?'<p>'+esc(c.descricao||c.motivo)+'</p>':'')
+      +(c.proximo_passo?'<p>Próximo passo: '+esc(c.proximo_passo)+(c.prazo_proximo_passo?' · até '+dataBR(c.prazo_proximo_passo):'')+'</p>':'')
+      +'</li>').join('')+'</ol>'
+    :'<p class="ex">O andamento desta operação aparece aqui assim que houver o primeiro registro.</p>'),false);
+ $('bk').onclick=inicio;
+}
+(async()=>{
+ const m=location.hash.match(/[#&]t=([^&]+)/);
+ if(m){
+  const token=decodeURIComponent(m[1]);
+  history.replaceState(null,'',location.pathname+location.search);
+  try{
+   const {r,j}=await post({acao:'trocar_token',token});
+   if(!r.ok||!j.ok||!(j.sessao||j.sessao_token))return neutra();
+   guardarSessao(j);
+  }catch(e){return neutra()}
+ }else{
+  try{const s=JSON.parse(sessionStorage.getItem(CHAVE_SESSAO)||'null');
+   if(s&&s.sessao&&(!s.expira_em||new Date(s.expira_em)>new Date()))sessao=s.sessao;
+   else if(s)sessionStorage.removeItem(CHAVE_SESSAO)}catch(e){}
+ }
+ if(sessao)return portao();
+ if(dispositivo())return telaPin();
+ neutra();
+})();
+}
+</script>
+</body>
+</html>
