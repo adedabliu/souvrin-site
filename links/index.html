@@ -116,7 +116,7 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
  <section class="card qz" id="agendar" aria-label="Agendar conversa reservada">
   <div id="q"></div>
  </section>
- <p class="nota" id="nota">Ao tocar no valor aproximado do imóvel, registramos seu pedido para a Souvrin entrar em contato, mesmo que você não abra o WhatsApp. A Souvrin não é instituição financeira; faz consultoria e intermediação de operações de instituições parceiras, sujeitas a análise de crédito e avaliação do imóvel. <a href="/privacidade/">Privacidade</a></p>
+ <p class="nota" id="nota">A Souvrin não é instituição financeira; faz consultoria e intermediação de operações de instituições parceiras, sujeitas a análise de crédito e avaliação do imóvel. <a href="/privacidade/">Privacidade</a></p>
 
  <h2>Momentos em que ajudamos</h2>
  <p class="ld">Escolha o seu e comece por ele.</p>
@@ -145,14 +145,16 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
 /* Destino do WhatsApp: o mesmo já configurado nesta página antes da revisão.
    Fica só no link (wa.me), nunca aparece na tela. Para trocar, altere WA. */
 const WA='5512991346990';
-const TOT=6;
+const TOT=7;
 const Q=[
  {k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão, inventário ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
  {k:'para',t:'O atendimento é para',o:['Mim, pessoa física','Minha empresa'],two:1},
  {k:'tipo',t:'Qual imóvel seria a garantia?',ex:'Escolha o mais próximo. Os detalhes ficam para a conversa.',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)']},
- {k:'valor',t:'Valor aproximado do imóvel',why:'<b>Por que perguntamos:</b> só para dimensionar a estrutura antes da conversa. Não é compromisso nem avaliação, e você pode ajustar depois.',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
+ {k:'valor',t:'Valor aproximado do imóvel',why:'Só para dimensionar a estrutura. Você pode ajustar na conversa.',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
 ];
 const A={},box=document.getElementById('q'),$=id=>document.getElementById(id);
+const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const primeiro=()=>esc((A.nome||'').trim().split(/\s+/)[0]||'');
 const ev=n=>{try{(window.dataLayer=window.dataLayer||[]).push({event:'links_'+n})}catch(e){}};
 const zap=msg=>'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
 const INTAKE='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/intake-site';
@@ -182,50 +184,64 @@ function show(html,i,foco){
  if(foco){const h=box.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   const r=box.parentElement.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)box.parentElement.scrollIntoView({block:'start'})}
 }
+function nome(foco){
+ tela=0;
+ show(head(0)+'<h1>Como podemos te chamar?</h1><p class="ex">Só o primeiro nome já basta.</p>'
+  +'<div class="fld"><label>Nome<input id="nome" type="text" autocomplete="given-name" placeholder="Seu nome" value=""></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',0,foco);
+ if(A.nome)$('nome').value=A.nome;
+ const seguir=()=>{
+  const nome=$('nome').value.trim();
+  if(nome.length<2){$('err').textContent='Informe seu nome para continuar.';$('nome').focus();return}
+  A.nome=nome;ev('nome');step(A.obj?2:1)};
+ $('cont').onclick=seguir;
+ $('nome').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
+}
 function step(i,foco=true){
- if(i===3)return dados(foco);
- if(i>Q.length)return final(foco);
- tela=i;const q=i===4?Q[3]:Q[i];
- show(head(i)+(i==0?'<h1>Agende uma conversa reservada</h1><p class="ex">Perguntas rápidas. Ao tocar no valor do imóvel, seu pedido fica registrado; depois, o WhatsApp é opcional.</p><p class="qt" id="qt">'+q.t+'</p>':'<h1>'+q.t+'</h1>'+(q.ex?'<p class="ex">'+q.ex+'</p>':''))
+ if(i===0)return nome(foco);
+ if(i===4)return telefone(foco);
+ if(i>5)return final(foco);
+ tela=i;const q=i===5?Q[3]:Q[i-1],n=primeiro();
+ const titulo=i===1?'Prazer, '+n+'.':i===2?n+', o atendimento é para quem?':i===3?n+', qual imóvel sustenta essa estrutura?':n+', qual o valor aproximado do imóvel?';
+ const apoio=i===1?'<p class="ex">Para onde essa liquidez precisa trabalhar?</p>':q.ex?'<p class="ex">'+q.ex+'</p>':'';
+ show(head(i)+'<h1>'+titulo+'</h1>'+apoio
   +(q.why?'<p class="why">'+q.why+'</p>':'')
-  +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+q.t+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
-  +(i===4?'<p class="err" id="err" role="alert"></p>':'')
-  +(i==0?'<p class="dir">Prefere ir direto?<a id="dir" target="_blank" rel="noopener" href="'+zap('Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.')+'">Falar no WhatsApp</a></p>':''),i,foco);
+  +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+esc(q.t)+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
+  +(i===5?'<p class="err" id="err" role="alert"></p>':''),i,foco);
  box.querySelectorAll('.op button').forEach(b=>b.onclick=async()=>{
   A[q.k]=q.o[b.dataset.k];ev('passo'+(i+1));
-  if(i!==4){step(i+1);return}
+  if(i!==5){step(i+1);return}
   // Clique no valor: grava no CRM antes de qualquer tela de WhatsApp.
   box.querySelectorAll('.op button').forEach(x=>x.disabled=true);
-  const err=$('err');err.textContent='Registrando seu pedido…';
+  const err=$('err');err.textContent='Enviando…';
   try{await registrar();ev('crm_registrado');final(true)}
   catch(e){box.querySelectorAll('.op button').forEach(x=>x.disabled=false);
-   err.textContent=e.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e toque no valor novamente.':'Não conseguimos registrar agora. Suas respostas continuam aqui: toque no valor novamente para tentar de novo.'}
+   err.textContent=e.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e toque no valor novamente.':'Não conseguimos enviar agora. Toque no valor novamente.'}
  });
- if($('dir'))$('dir').onclick=()=>ev('direto');
 }
-function dados(foco){
- tela=3;
- show(head(3)+'<h1>Para quem preparamos a conversa?</h1><p class="ex">Seu nome e WhatsApp ficam registrados quando você tocar no valor do imóvel, na próxima etapa. Assim não perdemos seu pedido se você não abrir o WhatsApp.</p>'
-  +'<div class="fld"><label>Nome<input id="nome" type="text" autocomplete="name" value=""></label>'
-  +'<label>Telefone / WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
-  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Autorizo a Souvrin a registrar meu pedido e me contatar pelo WhatsApp para agendar o atendimento, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>'
-  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',3,foco);
- if(A.nome)$('nome').value=A.nome;if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
- $('cont').onclick=()=>{
-  const nome=$('nome').value.trim(),tel=$('tel').value.trim();
-  if(nome.length<2){$('err').textContent='Informe seu nome para continuar.';$('nome').focus();return}
-  if(tel.replace(/\D/g,'').length<10){$('err').textContent='Confira o WhatsApp com DDD.';$('tel').focus();return}
+function telefone(foco){
+ tela=4;const n=primeiro();
+ show(head(4)+'<h1>'+n+', para te enviar a leitura, qual seu WhatsApp?</h1><p class="ex">É por ele que combinamos sua conversa reservada.</p>'
+  +'<div class="fld"><label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
+  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',4,foco);
+ if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
+ const seguir=()=>{
+  const tel=$('tel').value.trim(),digitos=tel.replace(/\D/g,'');
+  if(digitos.length<10||digitos.length>13){$('err').textContent='Confira o WhatsApp com DDD.';$('tel').focus();return}
   if(!$('okc').checked){$('err').textContent='Marque a autorização para continuar.';$('okc').focus();return}
-  A.nome=nome;A.tel=tel;A.consentimento=$('okc-txt').textContent.trim();ev('dados');step(4)};
+  A.tel=tel;A.consentimento=$('okc-txt').textContent.trim();ev('telefone');step(5)};
+ $('cont').onclick=seguir;
+ $('tel').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
 }
 const msg=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.\n'
  +'Objetivo: '+(A.obj||'-')+'\nAtendimento para: '+(A.para||'-')+'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-');
 function final(foco){
- tela=5;abriu=false;const i=5;
+ tela=6;abriu=false;const i=6,n=primeiro();
  if(A.valor==='Até R$ 1 milhão'){
-  show(head(i,'Pedido registrado')+'<h1>Obrigado pelo contato</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. Registramos o seu pedido e encaminhamos para a Shield Crédito, que atende casos como o seu e entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>',i,foco);
-  $('bk').onclick=()=>step(4);return}
- show(head(i)+'<h1>Pedido registrado. Quer agilizar pelo WhatsApp?</h1><p class="ex">Já registramos suas respostas. Abrir o WhatsApp é opcional e só acelera a conversa.</p>'
+  show(head(i,'Obrigado')+'<h1>Obrigado, '+n+'.</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o seu, entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>',i,foco);
+  $('bk').onclick=()=>step(5);return}
+ show(head(i)+'<h1>'+n+', quer agilizar pelo WhatsApp?</h1><p class="ex">Se preferir, continue agora por lá. A mensagem já vai pronta.</p>'
   +'<ol class="st" id="st"><li id="s1" class="at"><span>Toque em <b>Abrir WhatsApp</b>. A mensagem abaixo já vai escrita.</span></li><li id="s2"><span>No WhatsApp, toque em <b>enviar</b>.</span></li><li id="s3"><span>Volte aqui e toque em <b>Já enviei</b>.</span></li></ol>'
   +'<p class="pv-l" id="pvl">Prévia da mensagem</p><div class="pv" id="pv" aria-labelledby="pvl"></div>'
   +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>'
@@ -238,12 +254,12 @@ function final(foco){
 }
 function pronto(){
  tela=6;
- show(head(6,'Tudo certo')+'<h1>Obrigado. Agora é com a gente.</h1><p class="ex">Um especialista responde pelo WhatsApp para combinar o melhor horário da sua conversa reservada.</p>'
+ show(head(6,'Tudo certo')+'<h1>Obrigado, '+primeiro()+'. Agora é com a gente.</h1><p class="ex">Um especialista responde pelo WhatsApp para combinar o melhor horário da sua conversa reservada.</p>'
   +'<a class="btn alt" target="_blank" rel="noopener" id="de" href="'+zap(msg())+'">'+ICO+'Não enviou? Abrir o WhatsApp de novo</a>'
-  +'<a class="btn" href="/conteudo/">Enquanto isso, ler os guias da Souvrin</a>',5,true);
- $('bk').onclick=()=>step(4);
+  +'<a class="btn" href="/conteudo/">Enquanto isso, ler os guias da Souvrin</a>',6,true);
+ $('bk').onclick=()=>step(5);
 }
-document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q[0].o[b.dataset.o];ev('situacao');step(1)});
+document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q[0].o[b.dataset.o];ev('situacao');step(0)});
 document.querySelectorAll('.ln a').forEach(a=>a.onclick=()=>ev('link_'+a.dataset.ev));
 step(0,false);
 }
