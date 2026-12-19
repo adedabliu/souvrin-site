@@ -184,14 +184,23 @@ function show(html,foco){
   const r=box.parentElement.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)box.parentElement.scrollIntoView({block:'start'})}
 }
 function neutra(){
- /* Sem acesso válido: tela neutra, sem dizer o motivo, sem enumeração. */
+ /* Entrada sem sessão: duas portas claras, sem enumeração e sem prometer
+    login só com PIN. PIN só abre junto da credencial salva neste aparelho;
+    aparelho novo precisa de link de acesso novo da Souvrin. */
+ const salvo=!!dispositivo();
  show('<div class="hd"><p class="mi">Área do indicador</p></div>'
-  +'<h1>Abra pelo seu link de acesso.</h1>'
-  +'<p class="ex">O acesso salvo fica no navegador onde você criou o PIN. Abrir por aqui, pelo navegador interno de outro aplicativo ou em aba privada pode não encontrar esse acesso, mesmo com seu cadastro ativo.</p>'
-  +'<p class="ex">Abra o link de acesso que a Souvrin te enviou, de preferência no Safari ou no Chrome, e adicione esta área à tela de início. Se o link venceu ou você não tem mais, peça um novo pelo canal que você já usa com a gente.</p>'
-  +'<a class="btn" href="/links/">Falar com a Souvrin</a>',false);
+  +'<h1>Você já é indicador?</h1>'
+  +'<h2 style="text-align:left;margin-top:22px">Já sou indicador</h2>'
+  +(salvo
+    ?'<p class="ex">Este aparelho tem seu acesso salvo. Digite seu PIN de 6 dígitos para abrir suas indicações.</p>'
+     +'<button class="btn" type="button" id="entrar-pin">Entrar com meu PIN</button>'
+    :'<p class="ex">Neste navegador não há acesso salvo, e o PIN sozinho não abre em aparelho novo. Peça um novo link de acesso pelo canal que você já usa com a Souvrin e abra no Safari ou no Chrome.</p>'
+     +'<a class="btn" href="/links/">Pedir novo link de acesso</a>')
+  +'<h2 style="text-align:left;margin-top:30px">Quero ser indicador</h2>'
+  +'<p class="ex">O programa de indicação da Souvrin é só por convite. Fale com a gente e peça o seu.</p>'
+  +'<a class="btn alt" href="/links/">Falar com a Souvrin e pedir convite</a>',false);
+ const b=$('entrar-pin');if(b)b.onclick=()=>telaPin();
 }
-
 async function telaCadastro(token){
  let convite=null;
  try{const {r,j}=await post({acao:'resolver_convite',token});if(r.ok&&j.ok)convite=j.dados||j}catch(e){}
