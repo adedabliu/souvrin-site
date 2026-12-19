@@ -51,6 +51,15 @@ a{color:inherit;text-decoration:none}
 .lg{font-size:12px;line-height:1.5;color:var(--aco);text-align:center;margin:14px 0 40px}
 .lg a{text-decoration:underline;display:inline-block;padding:13px 4px}
 /* lista de operações: primeiro nome, data, produto, estado — nada além disso */
+.lk{margin-top:18px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--ala)}
+.lk h2{font:400 18px/1.25 Jost,sans-serif;color:var(--navy)}
+.lk .ex{margin-top:4px}
+.lk .url{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;word-break:break-all;color:var(--navy)}
+.lk .row{display:flex;gap:10px;margin-top:12px}
+.lk .row .btn{margin-top:0;min-height:48px;font-size:15px}
+.lk .vars{display:grid;gap:8px;margin-top:12px}
+.lk .vars button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--navy);font-size:14.5px;font-weight:600}
+.lk .vars small{font-weight:600;color:var(--cob)}
 .ops{display:grid;gap:10px;margin-top:18px}
 .ops button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:var(--ala);color:var(--navy)}
 .ops button:hover{border-color:var(--cob);background:#fff}
@@ -371,15 +380,33 @@ function telaDefinirPinErro(){
 
 /* ---------- lista e checkpoints ---------- */
 async function inicio(){
- let ops=[],coms=[],pixMascarado=null;
- try{[ops,coms]=await Promise.all([
+ let ops=[],coms=[],pixMascarado=null,meuLink=null;
+ try{[ops,coms,meuLink]=await Promise.all([
   api('operacoes').then(j=>lista(j,'operacoes','itens')),
-  api('comissoes').then(j=>({itens:lista(j,'comissoes','itens'),pix:j&&j.pix_mascarado})).catch(()=>({itens:[],pix:null}))])}
+  api('comissoes').then(j=>({itens:lista(j,'comissoes','itens'),pix:j&&j.pix_mascarado})).catch(()=>({itens:[],pix:null})),
+  api('link').catch(()=>null)])}
  catch(e){return sair()}
+ const codigoLink=meuLink&&meuLink.ativo&&typeof meuLink.codigo==='string'&&/^[A-Za-z0-9_-]{32,64}$/.test(meuLink.codigo)?meuLink.codigo:null;
+ const baseLink=codigoLink?location.origin+'/i/'+codigoLink:null;
+ const blocoLink=baseLink
+  ?'<div class="lk"><h2>Seu link de indicação</h2>'
+   +'<p class="ex">Compartilhe com quem você quer apresentar. Quem preenche cai direto na sua lista, já tageado.</p>'
+   +'<div class="url" id="link-url">'+esc(baseLink)+'</div>'
+   +'<div class="row"><button class="btn" type="button" id="link-copiar">Copiar link</button>'
+   +'<button class="btn alt" type="button" id="link-compartilhar">Compartilhar</button></div>'
+   +'<a class="btn" href="/i/'+codigoLink+'?via=painel">Nova indicação</a>'
+   +'<p class="ex" style="text-align:center">Preencha você mesmo os dados do cliente, pela mesma trilha.</p>'
+   +'<div class="vars">'
+   +'<button type="button" data-var=""><span>Home Equity</span><small>Copiar</small></button>'
+   +'<button type="button" data-var="/sfi"><span>Aquisição (SFI)</span><small>Copiar</small></button>'
+   +'<button type="button" data-var="/obra"><span>Construção</span><small>Copiar</small></button>'
+   +'</div><p class="nota" id="link-aviso" aria-live="polite"></p></div>'
+  :'<div class="lk"><h2>Seu link de indicação</h2><p class="ex">Seu link aparece aqui assim que a Souvrin ativar seu cadastro.</p></div>';
  pixMascarado=mascararPix(coms.pix);coms=(coms.itens||[]).filter(c=>COMISSAO_VISIVEL.has(c.estado));
  const selo=e=>'<span class="selo '+esc(e||'')+'">'+esc(ESTADO[e]||e||'Andando')+'</span>';
  show('<div class="hd"><p class="mi">Suas indicações</p><button class="bk" type="button" id="sair" style="margin-left:0">Sair</button></div>'
-  +'<h1>Operações</h1>'
+  +blocoLink
+  +'<h1 style="margin-top:26px">Operações</h1>'
   +(ops.length
     ?'<div class="ops">'+ops.map(o=>{
        const id=o.operacao_id||o.id||o.caso_id||o.caso||'';
@@ -396,6 +423,17 @@ async function inicio(){
     :'<p class="ex" style="text-align:center">Nenhuma comissão apta no momento. Valor só aparece aqui, depois de apto ao comissionamento.</p>')
   +'<p class="nota" style="text-align:center"><a href="#" id="revogar">Revogar acesso de todos os aparelhos</a></p>',false);
  $('sair').onclick=sair;
+ if(baseLink){
+  const aviso=$('link-aviso');
+  const copiar=async(url,rotulo)=>{
+   try{await navigator.clipboard.writeText(url);aviso.textContent=rotulo+' copiado.'}
+   catch(e){aviso.textContent='Copie o link acima: '+url}};
+  $('link-copiar').onclick=()=>copiar(baseLink,'Link');
+  $('link-compartilhar').onclick=async()=>{
+   if(navigator.share){try{await navigator.share({title:'Souvrin',text:'Conversa reservada com a Souvrin:',url:baseLink})}catch(e){}}
+   else copiar(baseLink,'Link')};
+  box.querySelectorAll('.vars button').forEach(b=>b.onclick=()=>copiar(baseLink+b.dataset.var,'Link'));
+ }
  const rev=$('revogar');if(rev)rev.onclick=async e=>{e.preventDefault();if(!confirm('Revogar o acesso salvo em todos os aparelhos?'))return;try{await post({acao:'revogar_dispositivos'},true)}catch(err){}try{localStorage.removeItem(CHAVE_DISPOSITIVO);sessionStorage.removeItem(CHAVE_SESSAO)}catch(err){}sessao=null;neutra()};
  box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>abrir(b.dataset.caso,b.dataset.nome));
 }
