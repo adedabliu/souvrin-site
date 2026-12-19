@@ -166,7 +166,7 @@ async function registrar(){
  const destino=A.valor==='Até R$ 1 milhão'?'shield':'souvrin';
  const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
   chave,website:'',nome:A.nome,telefone:A.tel,
-  consentimento:{aceito:true,texto:A.consentimento,versao:'links-2026-12'},
+  consentimento:{aceito:true,texto:A.consentimento,versao:'links-termos-2026-12-19'},
   pagina:location.origin+location.pathname,referrer:document.referrer||'',utm:utm(),
   extras:{perfil,objetivo,faixa_imovel:A.valor,tipo_imovel:A.tipo,canal:'instagram_bio',destino}})});
  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');
@@ -223,7 +223,7 @@ function telefone(foco){
  tela=4;const n=primeiro();
  show(head(4)+'<h1>'+n+', para te enviar a leitura, qual seu WhatsApp?</h1><p class="ex">É por ele que combinamos sua conversa reservada.</p>'
   +'<div class="fld"><label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
-  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>'
+  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp.</span></label></div>'
   +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',4,foco);
  if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
  const seguir=()=>{
