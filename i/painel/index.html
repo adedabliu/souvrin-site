@@ -142,14 +142,29 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:34px 0 6px;text-align:center}
 const PAINEL='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/painel-indicador';
 const CHAVE_SESSAO='souvrin_painel_sessao';
 const CHAVE_DISPOSITIVO='souvrin_painel_dispositivo';
-const VERSAO_TERMO_LOCAL='indicador-termo-2026-12-19';
+const VERSAO_TERMO_LOCAL='2026-12-19-v1';
 const box=document.getElementById('q'),$=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PRODUTO={home_equity:'Crédito com garantia de imóvel',sfi:'Aquisição de imóvel',construcao:'Crédito para construção'};
 const ESTADO={andando:'Andando',parado:'Parada',assinado:'Assinada',apto:'Apta ao comissionamento',
  nao_avancou:'Não avançou',desistiu:'Cliente desistiu',fora_perfil:'Fora do perfil Souvrin',
- ja_atendimento:'Já estava em atendimento',encerrada:'Encerrada'};
-let sessao=null,pinDefinido=null;
+ ja_atendimento:'Já estava em atendimento',encerrada:'Encerrada',
+ apta:'Apta ao comissionamento',apta_ao_comissionamento:'Apta ao comissionamento',
+ apto_comissionamento:'Apta ao comissionamento',nf_solicitada:'Nota fiscal solicitada',
+ nf_recebida:'Nota fiscal recebida',paga:'Comissão paga',estornada:'Estornada',compensada:'Compensada'};
+/* Valor de comissão só aparece de apto em diante. Mesmo que o servidor
+   devolva uma comissão prevista por engano, ela não é exibida aqui. */
+const COMISSAO_VISIVEL=new Set(['apta','apta_ao_comissionamento','apto','apto_comissionamento',
+ 'nf_solicitada','nf_recebida','paga','estornada','compensada']);
+/* Pix só mascarado nesta área: se vier sem máscara, mascara antes de mostrar. */
+const mascararPix=v=>{
+ if(!v)return null;const t=String(v).trim();if(!t||t.includes('*'))return t||null;
+ if(t.includes('@')){const[a,d]=t.split('@');return a.slice(0,2)+'***@'+d}
+ const digitos=t.replace(/\D/g,'');
+ if(digitos.length>=8&&digitos.length===t.replace(/[\s.\-()]/g,'').length)return '***'+digitos.slice(-2);
+ return '***'+t.slice(-4)};
+const primeiroNome=v=>String(v||'Cliente').trim().split(/\s+/)[0]||'Cliente';
+let sessao=null,pinDefinido=null,precisaVincularAparelho=false;
 
 function show(html,foco){
  box.innerHTML=html;
@@ -163,6 +178,43 @@ function neutra(){
   +'<p class="ex">Peça um novo acesso à Souvrin pelo canal que você já usa com a gente. O link novo chega pronto para abrir aqui.</p>'
   +'<a class="btn" href="/links/">Falar com a Souvrin</a>',false);
 }
+
+async function telaCadastro(token){
+ let convite=null;
+ try{const {r,j}=await post({acao:'resolver_convite',token});if(r.ok&&j.ok)convite=j.dados||j}catch(e){}
+ if(!convite||convite.valido!==true)return neutra();
+ const campo=(id,rotulo,tipo,extra)=>'<div class="fld"><label>'+rotulo+'<input id="'+id+'" type="'+(tipo||'text')+'" '+(extra||'')+'></label></div>';
+ show('<div class="hd"><p class="mi">Cadastro do indicador</p></div>'
+  +'<h1>Complete seu cadastro</h1><p class="ex">Seus dados ficam restritos à operação e ao pagamento da comissão. O Pix aparece só mascarado nesta área.</p>'
+  +campo('cad-nome','Nome completo','text','autocomplete="name"')
+  +campo('cad-exibicao','Como podemos te chamar','text','autocomplete="given-name"')
+  +campo('cad-whatsapp','WhatsApp','tel','inputmode="tel" autocomplete="tel"')
+  +campo('cad-email','E-mail','email','autocomplete="email"')
+  +campo('cad-cidade','Cidade/UF','text','autocomplete="address-level2"')
+  +campo('cad-empresa','Empresa (se houver)')
+  +campo('cad-documento','CPF ou CNPJ','text','inputmode="numeric"')
+  +'<div class="fld"><label>Tipo da chave Pix<select id="cad-pix-tipo"><option value="">Selecionar depois</option><option value="cpf">CPF</option><option value="cnpj">CNPJ</option><option value="email">E-mail</option><option value="telefone">Telefone</option><option value="aleatoria">Aleatória</option></select></label></div>'
+  +campo('cad-pix','Chave Pix')
+  +campo('cad-pix-titular','Nome do titular do Pix')
+  +campo('cad-pix-doc','CPF/CNPJ do titular do Pix','text','inputmode="numeric"')
+  +'<label class="hp" aria-hidden="true">Não preencha<input id="cad-website" type="text" tabindex="-1" autocomplete="off"></label>'
+  +'<div class="fld"><label class="okc"><input id="cad-okc" type="checkbox"><span id="cad-okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a tratar meus dados para cadastro, operação das indicações e pagamento de comissão.</span></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cad-enviar">Enviar cadastro</button>',false);
+ $('cad-enviar').onclick=async()=>{
+  const v=id=>$(id).value.trim();
+  if(v('cad-nome').length<2||v('cad-whatsapp').replace(/\D/g,'').length<10){$('err').textContent='Confira nome e WhatsApp com DDD.';return}
+  if(!$('cad-okc').checked){$('err').textContent='Marque a autorização para continuar.';return}
+  $('cad-enviar').disabled=true;$('err').textContent='Enviando…';
+  try{
+   const {r,j}=await post({acao:'cadastro',token,website:v('cad-website'),nome:v('cad-nome'),nome_exibicao:v('cad-exibicao'),whatsapp:v('cad-whatsapp'),email:v('cad-email'),cidade_uf:v('cad-cidade'),empresa:v('cad-empresa'),documento:v('cad-documento'),
+    consentimento:{aceito:true,texto:$('cad-okc-txt').textContent.trim(),versao:'indicador-cadastro-2026-12-19'},
+    pix:{tipo:$('cad-pix-tipo').value,chave:v('cad-pix'),titular_nome:v('cad-pix-titular'),titular_documento:v('cad-pix-doc')}});
+   if(!r.ok||!j.ok)throw new Error('falha');
+   show('<div class="hd"><p class="mi">Cadastro recebido</p></div><h1>Obrigado.</h1><p class="ex">A Souvrin confere seu cadastro e o contrato. Depois disso, você recebe o acesso para aceitar o termo, criar seu PIN e ativar seu link.</p>',false);
+  }catch(e){$('cad-enviar').disabled=false;$('err').textContent='Não conseguimos enviar agora. Confira os dados e tente novamente.'}
+ };
+}
+
 const dataBR=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})};
 const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const lista=(j,...chaves)=>{if(Array.isArray(j))return j;for(const k of chaves)if(Array.isArray(j&&j[k]))return j[k];return []};
@@ -170,9 +222,9 @@ const guardarDispositivo=t=>{if(t)try{localStorage.setItem(CHAVE_DISPOSITIVO,t)}
 const dispositivo=()=>{try{return localStorage.getItem(CHAVE_DISPOSITIVO)}catch(e){return null}};
 function guardarSessao(j){
  sessao=j.sessao||j.sessao_token;
- try{sessionStorage.setItem(CHAVE_SESSAO,JSON.stringify({sessao,expira_em:j.expira_em||j.sessao_expira_em||null}))}catch(e){}
- if(j.device_token)guardarDispositivo(j.device_token);
  if(typeof j.pin_definido==='boolean')pinDefinido=j.pin_definido;
+ try{sessionStorage.setItem(CHAVE_SESSAO,JSON.stringify({sessao,expira_em:j.expira_em||j.sessao_expira_em||null,pin_definido:pinDefinido}))}catch(e){}
+ if(j.device_token)guardarDispositivo(j.device_token);
 }
 
 async function post(corpo,comSessao){
@@ -190,7 +242,7 @@ async function api(recurso,caso){
  if(!r.ok||!j.ok)throw new Error(String(r.status));
  return (j.dados!==undefined?j.dados:j);
 }
-function sair(){try{sessionStorage.removeItem(CHAVE_SESSAO)}catch(e){}sessao=null;
+async function sair(){try{await post({acao:'sair'},true)}catch(e){}try{sessionStorage.removeItem(CHAVE_SESSAO)}catch(e){}sessao=null;
  if(dispositivo())telaPin();else neutra()}
 
 /* ---------- termo de aceite ---------- */
@@ -201,26 +253,24 @@ const TERMO_LOCAL=[
  'Se o fornecedor pagar zero à Souvrin, a comissão do indicador é zero. Em caso de estorno, distrato ou devolução da comissão do fornecedor, o valor correspondente é devolvido ou compensado em comissões futuras.',
  'Nenhum valor é prometido antes do contrato de indicador assinado e da operação concluída nas condições acima. Valor de comissão só aparece nesta área, depois de apto ao comissionamento.',
  'Sem o aceite deste termo, o seu link não é ativado e esta área não mostra operações.'];
-async function estadoTermo(){
- /* Contrato: termo (GET estado). Aceita GET ?recurso=termo e, se o backend
-    só expuser a ação, POST {acao:'termo'} — documentado para alinhar. */
- try{return await api('termo')}
- catch(e){const {r,j}=await post({acao:'termo'},true);
-  if(!r.ok||!j.ok)throw new Error('termo');return j}
-}
+async function estadoTermo(){return await api('termo')}
 async function portao(){
- /* Termo pendente barra tudo; depois, PIN ainda não definido é criado;
-    só então a lista abre. */
+ /* Fail-closed: sem confirmar o termo no servidor, nenhuma lista abre. */
  let t;
  try{t=await estadoTermo()}
- catch(e){/* backend sem termo exposto ainda: não inventa bloqueio nem libera aceite falso */
-  return pinDefinido===false?telaDefinirPin():inicio()}
- const pendente=t.pendente===true||t.aceite_pendente===true||(t.termo&&t.termo.pendente===true);
+ catch(e){
+  show('<div class="hd"><p class="mi">Área do indicador</p></div>'
+   +'<h1>Não conseguimos confirmar seu acesso agora.</h1>'
+   +'<p class="ex">Tente novamente em instantes. Suas indicações continuam registradas.</p>'
+   +'<button class="btn" type="button" id="retry">Tentar novamente</button>',false);
+  $('retry').onclick=portao;return}
+ if(typeof t.pin_definido==='boolean')pinDefinido=t.pin_definido;
+ const pendente=t.aceito!==true;
  if(pendente)return telaTermo(t);
- return pinDefinido===false?telaDefinirPin():inicio();
+ return (pinDefinido===false||precisaVincularAparelho)?telaDefinirPin():inicio();
 }
 function telaTermo(t){
- const termo=t.termo||t,versao=termo.versao||t.versao||VERSAO_TERMO_LOCAL;
+ const termo=t.termo||t,versao=termo.versao_atual||termo.versao||t.versao_atual||t.versao||VERSAO_TERMO_LOCAL;
  const paragrafos=termo.texto?String(termo.texto).split(/\n{2,}/):TERMO_LOCAL;
  show('<div class="hd"><p class="mi">Termo do indicador</p></div>'
   +'<h1>Antes de ativar seu link</h1>'
@@ -236,7 +286,7 @@ function telaTermo(t){
   $('aceitar').disabled=true;$('err').textContent='Registrando…';
   try{const {r,j}=await post({acao:'aceitar_termo',versao},true);
    if(!r.ok||!j.ok)throw new Error('falha');
-   return pinDefinido===false?telaDefinirPin():inicio()}
+   return (pinDefinido===false||precisaVincularAparelho)?telaDefinirPin():inicio()}
   catch(e){$('aceitar').disabled=false;
    $('err').textContent='Não conseguimos registrar o aceite agora. Tente novamente.'}};
 }
@@ -299,10 +349,11 @@ function telaDefinirPin(){
    teclado('Repita o PIN','Só para confirmar.',
     async(pin2,controle2)=>{
      if(pin1!==pin2)return telaDefinirPinErro();
+     if(['000000','111111','222222','333333','444444','555555','666666','777777','888888','999999','123456','654321','012345','543210'].includes(pin2)){controle2.erro('Use um PIN sem sequência nem repetição.');return}
      try{
       const {r,j}=await post({acao:'definir_pin',pin:pin2},true);
       if(!r.ok||!j.ok)throw new Error('falha');
-      pinDefinido=true;if(j.device_token)guardarDispositivo(j.device_token);
+      pinDefinido=true;precisaVincularAparelho=false;if(j.device_token)guardarDispositivo(j.device_token);
       inicio();
      }catch(e){controle2.erro('Não conseguimos salvar o PIN agora. Tente novamente.')}
     });
@@ -317,29 +368,32 @@ function telaDefinirPinErro(){
 
 /* ---------- lista e checkpoints ---------- */
 async function inicio(){
- let ops=[],coms=[];
+ let ops=[],coms=[],pixMascarado=null;
  try{[ops,coms]=await Promise.all([
   api('operacoes').then(j=>lista(j,'operacoes','itens')),
-  api('comissoes').then(j=>lista(j,'comissoes','itens')).catch(()=>[])])}
+  api('comissoes').then(j=>({itens:lista(j,'comissoes','itens'),pix:j&&j.pix_mascarado})).catch(()=>({itens:[],pix:null}))])}
  catch(e){return sair()}
+ pixMascarado=mascararPix(coms.pix);coms=(coms.itens||[]).filter(c=>COMISSAO_VISIVEL.has(c.estado));
  const selo=e=>'<span class="selo '+esc(e||'')+'">'+esc(ESTADO[e]||e||'Andando')+'</span>';
  show('<div class="hd"><p class="mi">Suas indicações</p><button class="bk" type="button" id="sair" style="margin-left:0">Sair</button></div>'
   +'<h1>Operações</h1>'
   +(ops.length
     ?'<div class="ops">'+ops.map(o=>{
-       const id=o.id||o.caso_id||o.caso||'';
-       const nome=o.primeiro_nome||o.cliente_primeiro_nome||o.nome||'Cliente';
-       return '<button type="button" data-caso="'+esc(id)+'" data-nome="'+esc(nome)+'"><span><b>'+esc(nome)+'</b><small>'+esc(PRODUTO[o.produto]||o.produto||'')+' · '+dataBR(o.data||o.criado_em||o.indicado_em)+'</small></span>'+selo(o.estado||o.status)+'</button>'}).join('')+'</div>'
+       const id=o.operacao_id||o.id||o.caso_id||o.caso||'';
+       const nome=primeiroNome(o.primeiro_nome||o.cliente_primeiro_nome||o.nome);
+       return '<button type="button" data-caso="'+esc(id)+'" data-nome="'+esc(nome)+'"><span><b>'+esc(nome)+'</b><small>'+esc(PRODUTO[o.produto]||o.produto||'')+' · '+dataBR(o.data||o.criado_em||o.indicado_em)+'</small></span>'+selo(o.estado_resumido||o.estado||o.status)+'</button>'}).join('')+'</div>'
     :'<p class="ex">Nenhuma indicação registrada ainda. Quando um cliente preencher pelo seu link, a operação aparece aqui.</p>')
   +'<h2>Comissões</h2>'
   +(coms.length
     ?'<div class="com">'+coms.map(c=>{
        const valor=c.valor_centavos!=null?c.valor_centavos/100:c.valor;
        return '<div class="item"><b>'+brl(valor)+'</b><small>'+esc(ESTADO[c.estado]||c.estado||'Apta ao comissionamento')
-        +(c.pix_mascarado?' · Pix '+esc(c.pix_mascarado):'')
-        +(c.data||c.apto_em?' · '+dataBR(c.data||c.apto_em):'')+'</small></div>'}).join('')+'</div>'
-    :'<p class="ex" style="text-align:center">Nenhuma comissão apta no momento. Valor só aparece aqui, depois de apto ao comissionamento.</p>'),false);
+        +((mascararPix(c.pix_mascarado)||pixMascarado)?' · Pix '+esc(mascararPix(c.pix_mascarado)||pixMascarado):'')
+        +(c.data||c.apta_em||c.apto_em?' · '+dataBR(c.data||c.apta_em||c.apto_em):'')+'</small></div>'}).join('')+'</div>'
+    :'<p class="ex" style="text-align:center">Nenhuma comissão apta no momento. Valor só aparece aqui, depois de apto ao comissionamento.</p>')
+  +'<p class="nota" style="text-align:center"><a href="#" id="revogar">Revogar acesso de todos os aparelhos</a></p>',false);
  $('sair').onclick=sair;
+ const rev=$('revogar');if(rev)rev.onclick=async e=>{e.preventDefault();if(!confirm('Revogar o acesso salvo em todos os aparelhos?'))return;try{await post({acao:'revogar_dispositivos'},true)}catch(err){}try{localStorage.removeItem(CHAVE_DISPOSITIVO);sessionStorage.removeItem(CHAVE_SESSAO)}catch(err){}sessao=null;neutra()};
  box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>abrir(b.dataset.caso,b.dataset.nome));
 }
 async function abrir(caso,nome){
@@ -349,35 +403,43 @@ async function abrir(caso,nome){
  let cks=[];
  try{cks=lista(await api('checkpoints',caso),'checkpoints','itens')}
  catch(e){const p=box.querySelector('.ex');if(p)p.textContent='Não conseguimos carregar agora. Volte e toque na operação de novo.';return}
- const classe=c=>{
-  const e=String(c.estado||c.status||(c.concluido?'concluido':'')).toLowerCase();
-  if(['concluido','concluído','ok','feito'].includes(e)||c.concluido_em)return 'ok';
-  if(['atual','andando','parado','em_andamento'].includes(e))return 'at';
-  return 'pend'};
+ const ROTULO={indicacao_recebida:'Indicação recebida',em_leitura:'Em leitura',estruturacao_documentos:'Estruturação e documentos',em_analise:'Em análise',formalizacao:'Formalização',contrato_assinado:'Contrato assinado',garantia_registrada:'Garantia registrada',credito_liberado:'Crédito liberado',fornecedor_pagou:'Fornecedor pagou a Souvrin',apto_comissionamento:'Apto ao comissionamento',nf_solicitada:'Nota fiscal solicitada',nf_recebida:'Nota fiscal recebida',comissao_paga:'Comissão paga',nao_avancou:'Não avançou',cliente_desistiu:'Cliente desistiu',fora_perfil:'Fora do perfil Souvrin',ja_em_atendimento:'Já estava em atendimento',encerrada:'Encerrada',estorno_compensacao:'Estorno ou compensação'};
+ const MOTIVO_OK=new Set(['aguardando documento do cliente','aguardando retorno do cliente','em análise',
+  'aguardando avaliação do imóvel','aguardando cartório/jurídico','aguardando assinatura',
+  'aguardando liberação','aguardando pagamento do fornecedor','aguardando sua NF']);
+ const classe=(c,i)=>i===cks.length-1?'at':'ok';
  show('<div class="hd"><p class="mi">Operação</p><button class="bk" type="button" id="bk">Voltar</button></div>'
   +'<h1>'+esc(nome)+'</h1>'
   +(cks.length
-    ?'<ol class="ck">'+cks.map(c=>'<li class="'+classe(c)+'"><i aria-hidden="true"></i><b>'+esc(c.titulo||c.nome||c.checkpoint||'')+'</b>'
-      +(c.concluido_em||c.data?'<small>'+dataBR(c.concluido_em||c.data)+'</small>':'')
-      +(c.descricao||c.motivo?'<p>'+esc(c.descricao||c.motivo)+'</p>':'')
-      +(c.proximo_passo?'<p>Próximo passo: '+esc(c.proximo_passo)+(c.prazo_proximo_passo?' · até '+dataBR(c.prazo_proximo_passo):'')+'</p>':'')
+    ?'<ol class="ck">'+cks.map((c,i)=>'<li class="'+classe(c,i)+'"><i aria-hidden="true"></i><b>'+esc(ROTULO[c.checkpoint]||'Atualização registrada')+'</b>'
+      +(c.concluido_em||c.ocorrido_em||c.data?'<small>'+dataBR(c.concluido_em||c.ocorrido_em||c.data)+'</small>':'')
+      +(MOTIVO_OK.has(c.motivo_resumido||c.motivo)?'<p>'+esc(c.motivo_resumido||c.motivo)+'</p>':'')
+      +(c.proximo_passo?'<p>Próximo passo: '+esc(c.proximo_passo)+(c.prazo||c.prazo_proximo_passo?' · até '+dataBR(c.prazo||c.prazo_proximo_passo):'')+'</p>':'')
       +'</li>').join('')+'</ol>'
     :'<p class="ex">O andamento desta operação aparece aqui assim que houver o primeiro registro.</p>'),false);
  $('bk').onclick=inicio;
 }
 (async()=>{
+ const mc=location.hash.match(/[#&]c=([^&]+)/);
+ if(mc){let tokenConvite='';try{tokenConvite=decodeURIComponent(mc[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);return telaCadastro(tokenConvite)}
  const m=location.hash.match(/[#&]t=([^&]+)/);
  if(m){
-  const token=decodeURIComponent(m[1]);
+  let token='';try{token=decodeURIComponent(m[1])}catch(e){token=''}
   history.replaceState(null,'',location.pathname+location.search);
   try{
    const {r,j}=await post({acao:'trocar_token',token});
    if(!r.ok||!j.ok||!(j.sessao||j.sessao_token))return neutra();
+   /* Acesso mágico pode ser de outro indicador neste mesmo aparelho: a
+      credencial salva anterior sai para o PIN nunca abrir a área de outra
+      pessoa. Se a resposta trouxer credencial nova, ela é a que vale. */
+   if(!(j.device_token||(j.dados&&j.dados.device_token))){
+    try{localStorage.removeItem(CHAVE_DISPOSITIVO)}catch(e){}
+    precisaVincularAparelho=true}
    guardarSessao(j);
   }catch(e){return neutra()}
  }else{
   try{const s=JSON.parse(sessionStorage.getItem(CHAVE_SESSAO)||'null');
-   if(s&&s.sessao&&(!s.expira_em||new Date(s.expira_em)>new Date()))sessao=s.sessao;
+   if(s&&s.sessao&&(!s.expira_em||new Date(s.expira_em)>new Date())){sessao=s.sessao;if(typeof s.pin_definido==='boolean')pinDefinido=s.pin_definido}
    else if(s)sessionStorage.removeItem(CHAVE_SESSAO)}catch(e){}
  }
  if(sessao)return portao();

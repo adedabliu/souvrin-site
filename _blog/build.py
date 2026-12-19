@@ -268,6 +268,16 @@ def paginas():
         if meta.get('connect'):  # ex.: a home envia o formulário ao intake do CRM
             page = page.replace("connect-src 'self'", "connect-src 'self' " + meta['connect'], 1)
         if u == '/404.html':
+            # Link do indicador /i/<codigo-opaco>[/he|/sfi|/obra]: o GitHub Pages
+            # serve este 404; o script cai na trilha estática /i/ com ?c=.
+            # Sem isto aqui, o próximo build apagaria o redirecionamento.
+            page = page.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
+                '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                '<script>{/* Link do indicador: /i/<codigo-opaco>[/he|/sfi|/obra] cai na trilha\n'
+                '   estática /i/ com o código em ?c=. Só esse formato redireciona; todo o\n'
+                '   resto continua sendo a página 404 normal. */\n'
+                'const m=location.pathname.match(/^\\/i\\/([A-Za-z0-9_-]{16,})(?:\\/(he|sfi|obra))?\\/?$/);\n'
+                "if(m)location.replace('/i/?c='+encodeURIComponent(m[1])+(m[2]?'&p='+m[2]:''))}</script>", 1)
             page = page.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/').replace(', assets/', ', /assets/').replace(' 1x, assets/', ' 1x, /assets/').replace('href=""', 'href="/"').replace('href="#', 'href="/#').replace('href="conteudo/', 'href="/conteudo/').replace('href="simulador/', 'href="/simulador/').replace('href="privacidade/', 'href="/privacidade/')
             (ROOT / '404.html').write_text(page)
             continue

@@ -165,8 +165,9 @@ if(rota.codigo){try{
 
 async function registrar(){
  const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-  codigo:rota.codigo,produto,nome:A.nome,telefone:A.tel,cidade:A.cidade,
-  respostas:A.respostas,faixa:A.faixa,
+  codigo:rota.codigo,produto,nome:A.nome,telefone:A.tel,
+  respostas:{...A.respostas,tipo_imovel:A.respostas.imovel||A.respostas.tipo||'',cidade:A.cidade,faixa_valor:A.faixa},
+  pagina:location.href,referrer:document.referrer,
   consentimento:{aceito:true,texto:A.consentimento,versao:'indicador-termos-2026-12-19'},
   chave,website:A.website||'',utm:utm()})});
  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');
@@ -251,7 +252,7 @@ function telefone(){
  show(head(4,null,true)+'<h1>'+n+', qual seu WhatsApp?</h1><p class="ex">Para te enviar a leitura.</p>'
   +'<div class="fld"><label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
   +'<label class="hp" aria-hidden="true">Não preencha<input id="website" type="text" tabindex="-1" autocomplete="off"></label>'
-  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp.</span></label></div>'
+  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a registrar meu pedido, compartilhar os dados com a Shield Crédito quando meu caso estiver fora das políticas da Souvrin e entrar em contato pelo WhatsApp.</span></label></div>'
   +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>');
  $('bk').onclick=()=>step(3);
  if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
@@ -296,9 +297,9 @@ function step(i){
  try{
   const r=await fetch(INTAKE+'?codigo='+encodeURIComponent(rota.codigo),{headers:{'Accept':'application/json'}});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.ok)return neutra();
-  if(Array.isArray(j.produtos)&&j.produtos.length){
-   const lista=j.produtos.filter(k=>PRODUTOS[k]);if(lista.length)permitidos=lista}
+  if(!r.ok||!(j.ok||j.valido))return neutra();
+  if(Array.isArray(j.produtos)){
+   const lista=j.produtos.filter(k=>PRODUTOS[k]);if(!lista.length)return neutra();permitidos=lista}
   if(j.nome_exibicao){const el=$('ind');el.innerHTML='Indicação de <b>'+esc(j.nome_exibicao)+'</b>';el.hidden=false}
   if(produto&&!permitidos.includes(produto))produto=null;
   if(produto||permitidos.length===1){produto=produto||permitidos[0];step(0)}
