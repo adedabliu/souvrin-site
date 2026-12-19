@@ -107,22 +107,22 @@ const TOT=6;
 
 /*LOGICA-PURA-INI*/
 const PRODUTOS={
- home_equity:{sufixo:'he',rotulo:'Liquidez com meu imóvel',ref:'Crédito com garantia de imóvel',
-  q1:{k:'objetivo',apoio:'Para onde essa liquidez precisa trabalhar?',o:['Capital para a empresa','Liquidez para a família','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
+ home_equity:{sufixo:'he',rotulo:'Liquidez com meu imóvel',rotuloPainel:'Liquidez com o imóvel dele',ref:'Crédito com garantia de imóvel',
+  q1:{k:'objetivo',apoio:'Para onde essa liquidez precisa trabalhar?',apoioPainel:'Para onde essa liquidez precisa trabalhar para o cliente?',o:['Capital para a empresa','Liquidez para a família','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando'],oPainel:['Capital para a empresa','Liquidez para a família','Sucessão ou partilha','Oportunidade de investimento','Ele ainda está avaliando']},
   q2:{k:'imovel',t:n=>n+', qual imóvel sustenta essa estrutura?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro']},
   cidade:n=>n+', em que cidade fica o imóvel?',
   faixa:n=>n+', qual o valor aproximado do imóvel?',
   faixas:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa'],
   fora:['Até R$ 1 milhão']},
- sfi:{sufixo:'sfi',rotulo:'Comprar um imóvel',ref:'Aquisição de imóvel',
-  q1:{k:'momento',apoio:'Você já escolheu o imóvel?',o:['Já escolhi','Estou negociando','Ainda procurando']},
+ sfi:{sufixo:'sfi',rotulo:'Comprar um imóvel',rotuloPainel:'Comprar um imóvel',ref:'Aquisição de imóvel',
+  q1:{k:'momento',apoio:'Você já escolheu o imóvel?',apoioPainel:'O cliente já escolheu o imóvel?',o:['Já escolhi','Estou negociando','Ainda procurando'],oPainel:['Já escolheu','Está negociando','Ainda procurando']},
   q2:{k:'tipo',t:n=>n+', que imóvel você quer comprar?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno']},
   cidade:n=>n+', em que cidade?',
   faixa:n=>n+', qual o valor aproximado do imóvel?',
   faixas:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa'],
   fora:['Até R$ 1 milhão']},
- construcao:{sufixo:'obra',rotulo:'Construir ou reformar',ref:'Crédito para construção',
-  q1:{k:'terreno',apoio:'O terreno já é seu?',o:['Sim, é meu','Estou comprando','Ainda não tenho']},
+ construcao:{sufixo:'obra',rotulo:'Construir ou reformar',rotuloPainel:'Construir ou reformar',ref:'Crédito para construção',
+  q1:{k:'terreno',apoio:'O terreno já é seu?',apoioPainel:'O terreno já é do cliente?',o:['Sim, é meu','Estou comprando','Ainda não tenho'],oPainel:['Sim, é dele','Está comprando','Ainda não tem']},
   q2:{k:'etapa',t:n=>n+', em que ponto está o projeto?',o:['Só a ideia','Projeto em desenho','Projeto aprovado','Obra em andamento']},
   cidade:n=>n+', em que cidade vai ser a obra?',
   faixa:n=>n+', qual o orçamento aproximado da obra?',
@@ -195,16 +195,16 @@ function neutra(){
 function telaZero(){
  const n=primeiro();
  show(head(0,'Começar',false)
-  +'<h1>'+(n?n+', o':'O')+' que você quer estruturar?</h1>'
-  +'<div class="op" role="group" aria-label="O que você quer estruturar">'
-  +permitidos.map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(produto===k)+'"><span>'+PRODUTOS[k].rotulo+'<small>'+PRODUTOS[k].ref+'</small></span></button>').join('')
+  +'<h1>'+(VIA_PAINEL?'O que o cliente quer estruturar?':(n?n+', o':'O')+' que você quer estruturar?')+'</h1>'
+  +'<div class="op" role="group" aria-label="'+(VIA_PAINEL?'O que o cliente quer estruturar':'O que você quer estruturar')+'">'
+  +permitidos.map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(produto===k)+'"><span>'+(VIA_PAINEL?PRODUTOS[k].rotuloPainel:PRODUTOS[k].rotulo)+'<small>'+PRODUTOS[k].ref+'</small></span></button>').join('')
   +'</div>');
  box.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{produto=b.dataset.p;step(0)});
 }
 function nome(){
  show(head(0,null,permitidos.length>1&&!rota.produto)
-  +(VIA_PAINEL?'<h1>Quem você está indicando?</h1><p class="ex">Nome do cliente. Só o primeiro nome já basta.</p>':'<h1>Como podemos te chamar?</h1><p class="ex">Só o primeiro nome já basta.</p>')
-  +'<div class="fld"><label>Nome<input id="nome" type="text" autocomplete="given-name" placeholder="Nome" value=""></label></div>'
+  +(VIA_PAINEL?'<h1>Qual o nome do cliente?</h1><p class="ex">Quem você está indicando. Só o primeiro nome já basta.</p>':'<h1>Como podemos te chamar?</h1><p class="ex">Só o primeiro nome já basta.</p>')
+  +'<div class="fld"><label>'+(VIA_PAINEL?'Nome do cliente':'Nome')+'<input id="nome" type="text" autocomplete="given-name" placeholder="Nome" value=""></label></div>'
   +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>');
  if($('bk'))$('bk').onclick=()=>telaZero();
  if(A.nome)$('nome').value=A.nome;
@@ -214,11 +214,11 @@ function nome(){
  $('cont').onclick=seguir;
  $('nome').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
 }
-function opcoes(i,q,titulo,apoio){
+function opcoes(i,q,titulo,apoio,rotulos){
  const n=primeiro();
  show(head(i,null,true)+'<h1>'+titulo+'</h1>'+(apoio?'<p class="ex">'+apoio+'</p>':'')
   +'<div class="op" role="group" aria-label="'+esc(titulo)+'">'
-  +q.o.map(o=>'<button type="button" data-v="'+esc(o)+'" aria-pressed="'+(A.respostas[q.k]===o)+'">'+esc(o)+'</button>').join('')+'</div>'
+  +q.o.map((o,idx)=>'<button type="button" data-v="'+esc(o)+'" aria-pressed="'+(A.respostas[q.k]===o)+'">'+esc(rotulos&&rotulos[idx]?rotulos[idx]:o)+'</button>').join('')+'</div>'
   +(i===5?'<p class="err" id="err" role="alert"></p>':''));
  $('bk').onclick=()=>step(i-1);
  box.querySelectorAll('.op button').forEach(b=>b.onclick=async()=>{
@@ -237,7 +237,7 @@ function opcoes(i,q,titulo,apoio){
 }
 function cidade(){
  const n=primeiro(),P=PRODUTOS[produto];
- show(head(3,null,true)+'<h1>'+P.cidade(n)+'</h1><p class="ex">Cidade e estado, do seu jeito. Ex.: São Paulo/SP.</p>'
+ show(head(3,null,true)+'<h1>'+(VIA_PAINEL?(produto==='construcao'?n+', em que cidade vai ser a obra dele?':produto==='sfi'?n+', em que cidade fica o imóvel que ele quer comprar?':n+', em que cidade fica o imóvel dele?'):P.cidade(n))+'</h1><p class="ex">Cidade e estado. Ex.: São Paulo/SP.</p>'
   +'<div class="fld"><label>Cidade<input id="cidade" type="text" autocomplete="address-level2" placeholder="Cidade/UF" value=""></label></div>'
   +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>');
  $('bk').onclick=()=>step(2);
@@ -269,13 +269,18 @@ const msg=()=>{const P=PRODUTOS[produto];
  +P.ref+'\n'+Object.values(A.respostas).join(' · ')+'\nCidade: '+(A.cidade||'-')+'\nValor aproximado: '+(A.faixa||'-')};
 function final(){
  const n=primeiro();
+ if(VIA_PAINEL){
+  /* Indicador preenchendo pelo painel: confirmação e volta para a área
+     dele. Nunca etapa de WhatsApp — quem fala com o cliente é a Souvrin. */
+  show(head(5,'Indicação registrada',true)+'<h1>Indicação de '+n+' registrada.</h1><p class="ex">'
+   +(foraDasPoliticas(produto,A.faixa)
+     ?'Neste momento, o caso dele está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o dele, entrará em contato com o cliente pelo WhatsApp informado.'
+     :'Já entrou no CRM tageada com você como indicador. A Souvrin entra em contato com o cliente e você acompanha os checkpoints na sua área.')
+   +'</p><a class="btn" href="/i/painel/">Voltar para minhas indicações</a>');
+  $('bk').onclick=()=>step(5);return}
  if(foraDasPoliticas(produto,A.faixa)){
   /* Registrado, mas fora das políticas da Souvrin: sem WhatsApp Souvrin. */
   show(head(5,'Obrigado',true)+'<h1>Obrigado, '+n+'.</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o seu, entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>');
-  $('bk').onclick=()=>step(5);return}
- if(VIA_PAINEL){
-  show(head(5,'Indicação registrada',true)+'<h1>Indicação de '+n+' registrada.</h1><p class="ex">Já entrou no CRM tageada com você como indicador. Acompanhe os checkpoints na sua área.</p>'
-   +'<a class="btn" href="/i/painel/">Voltar para minhas indicações</a>');
   $('bk').onclick=()=>step(5);return}
  show(head(5,null,true)+'<h1>'+n+', quer continuar pelo WhatsApp?</h1><p class="ex">Seu pedido já ficou registrado. A mensagem já vai pronta, é só enviar.</p>'
   +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>'
@@ -285,17 +290,23 @@ function final(){
 function step(i){
  if(gravado&&i===5){/* voltar da tela final não regrava: mostra a faixa já registrada */
   const P=PRODUTOS[produto];
-  opcoes(5,{k:'_faixa',o:P.faixas},P.faixa(primeiro()));
+  opcoes(5,{k:'_faixa',o:P.faixas},VIA_PAINEL?(produto==='construcao'?'Qual o orçamento aproximado da obra de '+primeiro()+'?':'Qual o valor aproximado do imóvel de '+primeiro()+'?'):P.faixa(primeiro()),null,VIA_PAINEL?P.faixas.map(f=>f==='Prefiro falar na conversa'?'Ele prefere falar na conversa':f):null);
   box.querySelectorAll('.op button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(b.dataset.v===A.faixa))});
-  const e=$('err');if(e)e.textContent='Pedido já registrado. Obrigado.';
+  const e=$('err');if(e)e.textContent=VIA_PAINEL?'Indicação já registrada.':'Pedido já registrado. Obrigado.';
   return}
  if(i===0)return nome();
  if(i===3)return cidade();
  if(i===4)return telefone();
  const P=PRODUTOS[produto],n=primeiro();
- if(i===1)return opcoes(1,P.q1,'Prazer, '+n+'.',P.q1.apoio);
- if(i===2)return opcoes(2,P.q2,P.q2.t(n));
- if(i===5)return opcoes(5,{k:'_faixa',o:P.faixas},P.faixa(n));
+ if(i===1)return VIA_PAINEL
+   ?opcoes(1,P.q1,'Qual o objetivo de '+n+'?',P.q1.apoioPainel,P.q1.oPainel)
+   :opcoes(1,P.q1,'Prazer, '+n+'.',P.q1.apoio);
+ if(i===2)return opcoes(2,P.q2,VIA_PAINEL
+   ?(produto==='construcao'?'Em que ponto está o projeto de '+n+'?':produto==='sfi'?'Que imóvel '+n+' quer comprar?':'Qual imóvel de '+n+' sustenta essa estrutura?')
+   :P.q2.t(n));
+ if(i===5)return opcoes(5,{k:'_faixa',o:P.faixas},VIA_PAINEL
+   ?(produto==='construcao'?'Qual o orçamento aproximado da obra de '+n+'?':'Qual o valor aproximado do imóvel de '+n+'?')
+   :P.faixa(n),null,VIA_PAINEL?P.faixas.map(f=>f==='Prefiro falar na conversa'?'Ele prefere falar na conversa':f):null);
 }
 (async()=>{
  if(!rota.codigo)return neutra();
@@ -305,7 +316,7 @@ function step(i){
   if(!r.ok||!(j.ok||j.valido))return neutra();
   if(Array.isArray(j.produtos)){
    const lista=j.produtos.filter(k=>PRODUTOS[k]);if(!lista.length)return neutra();permitidos=lista}
-  if(j.nome_exibicao){const el=$('ind');el.innerHTML='Indicação de <b>'+esc(j.nome_exibicao)+'</b>';el.hidden=false}
+  if(j.nome_exibicao&&!VIA_PAINEL){const el=$('ind');el.innerHTML='Indicação de <b>'+esc(j.nome_exibicao)+'</b>';el.hidden=false}
   if(produto&&!permitidos.includes(produto))produto=null;
   if(produto||permitidos.length===1){produto=produto||permitidos[0];step(0)}
   else telaZero();
