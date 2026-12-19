@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>{/* Link do indicador: /i/<codigo-opaco>[/he|/sfi|/obra] cai na trilha
+   estática /i/ com o código em ?c=. Só esse formato redireciona; todo o
+   resto continua sendo a página 404 normal. */
+const m=location.pathname.match(/^\/i\/([A-Za-z0-9_-]{16,})(?:\/(he|sfi|obra))?\/?$/);
+if(m)location.replace('/i/?c='+encodeURIComponent(m[1])+(m[2]?'&p='+m[2]:''))}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Página não encontrada | SOUVRIN</title>
@@ -15,12 +20,11 @@
 <meta property="og:image" content="https://www.souvrin.com.br/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Souvrin: crédito com garantia de imóvel, explicado" href="https://www.souvrin.com.br/conteudo/feed.xml">
-<link rel="icon" href="/favicon.ico?v=20261219" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=20261219">
-<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=20261219">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=20261219">
-<link rel="manifest" href="/manifest.webmanifest?v=20261219">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261219">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=ac59284e">
