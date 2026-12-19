@@ -194,10 +194,10 @@ function neutra(){
   +(salvo
     ?'<p class="ex">Este aparelho tem seu acesso salvo. Digite seu PIN de 6 dígitos para abrir suas indicações.</p>'
      +'<button class="btn" type="button" id="entrar-pin">Entrar com meu PIN</button>'
-    :'<p class="ex">Neste navegador não há acesso salvo. Informe o e-mail cadastrado: enviamos um link de acesso para ele e, ao abrir, você cria o PIN deste navegador.</p>'
+    :'<p class="ex">Neste navegador não há acesso salvo. Informe o e-mail cadastrado: enviamos um código de acesso para ele e, ao digitar o código aqui, você cria o PIN deste navegador.</p>'
      +'<div class="fld"><label>E-mail cadastrado<input id="rec-email" type="email" autocomplete="email" inputmode="email"></label></div>'
      +'<p class="err" id="rec-err" role="alert"></p>'
-     +'<button class="btn" type="button" id="rec-enviar">Enviar link de acesso</button>')
+     +'<button class="btn" type="button" id="rec-enviar">Enviar código de acesso</button>')
   +'<h2 style="text-align:left;margin-top:30px">Quero ser indicador</h2>'
   +'<p class="ex">O programa de indicação da Souvrin é só por convite. Fale com a gente e peça o seu.</p>'
   +'<a class="btn alt" href="/links/">Falar com a Souvrin e pedir convite</a>',false);
@@ -210,9 +210,25 @@ function neutra(){
   /* Resposta sempre genérica: não confirma se o e-mail está cadastrado. */
   show('<div class="hd"><p class="mi">Área do indicador</p></div>'
    +'<h1>Confira seu e-mail.</h1>'
-   +'<p class="ex">Se esse e-mail estiver cadastrado, enviamos o link de acesso. Abra o link neste navegador para criar seu PIN e entrar. O link vale por 30 minutos.</p>'
+   +'<p class="ex">Se esse e-mail estiver cadastrado, enviamos um código de 6 dígitos. Digite o código aqui para criar seu PIN deste navegador e entrar. O código vale por 30 minutos.</p>'
+   +'<div class="fld"><label>Código recebido por e-mail<input id="rec-codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label></div>'
+   +'<p class="err" id="rec-cod-err" role="alert"></p>'
+   +'<button class="btn" type="button" id="rec-entrar">Entrar com o código</button>'
    +'<button class="btn alt" type="button" id="rec-voltar">Voltar</button>',false);
   $('rec-voltar').onclick=neutra;
+  $('rec-entrar').onclick=async()=>{
+   const codigo=$('rec-codigo').value.replace(/\D/g,'');
+   if(!/^\d{6}$/.test(codigo)){$('rec-cod-err').textContent='Digite o código de 6 dígitos do e-mail.';return}
+   $('rec-entrar').disabled=true;$('rec-cod-err').textContent='Conferindo…';
+   try{
+    const {r,j}=await post({acao:'verificar_codigo_recuperacao',email,codigo});
+    if(!r.ok||!j.ok||!(j.sessao||j.sessao_token))throw new Error('falha');
+    try{localStorage.removeItem(CHAVE_DISPOSITIVO)}catch(e){}
+    precisaVincularAparelho=true;
+    guardarSessao(j);
+    return portao();
+   }catch(e){$('rec-entrar').disabled=false;$('rec-cod-err').textContent='Código inválido ou vencido. Confira o e-mail mais recente ou peça um novo código.'}
+  };
  };
 }
 async function telaCadastro(token){
