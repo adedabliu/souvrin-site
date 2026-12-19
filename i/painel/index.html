@@ -509,8 +509,20 @@ async function abrir(caso,nome){
 (async()=>{
  const mc=location.hash.match(/[#&]c=([^&]+)/);
  if(mc){let tokenConvite='';try{tokenConvite=decodeURIComponent(mc[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);return telaCadastro(tokenConvite)}
+ const ma=location.hash.match(/[#&]access_token=([^&]+)/);
+ if(ma){
+  let accessToken='';try{accessToken=decodeURIComponent(ma[1])}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);
+  try{
+   const {r,j}=await post({acao:'trocar_auth',access_token:accessToken});
+   if(!r.ok||!j.ok||!(j.sessao||j.sessao_token))return neutra();
+   try{localStorage.removeItem(CHAVE_DISPOSITIVO)}catch(e){}
+   precisaVincularAparelho=true;
+   guardarSessao(j);
+  }catch(e){return neutra()}
+ }
  const m=location.hash.match(/[#&]t=([^&]+)/);
- if(m){
+ if(m&&!sessao){
   let token='';try{token=decodeURIComponent(m[1])}catch(e){token=''}
   history.replaceState(null,'',location.pathname+location.search);
   try{
