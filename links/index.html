@@ -25,8 +25,8 @@ body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--ala
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:12px}
 .w{max-width:480px;margin:0 auto;padding:0 20px}
-.top{background:var(--navy);color:#fff;text-align:center;padding:32px 0 60px;border-radius:0 0 28px 28px}
-.av{width:76px;height:76px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 19px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
+.top{background:var(--navy);color:#fff;text-align:center;padding:24px 0 52px;border-radius:0 0 28px 28px}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 19px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
 .nm{margin-top:14px;font:400 15px Jost,sans-serif;letter-spacing:.42em;padding-left:.42em}
 .tg{margin-top:10px;font:400 21px/1.25 Jost,sans-serif;color:#fff}
 .tg em{font-style:normal;color:var(--ouro)}
@@ -145,12 +145,11 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
 /* Destino do WhatsApp: o mesmo já configurado nesta página antes da revisão.
    Fica só no link (wa.me), nunca aparece na tela. Para trocar, altere WA. */
 const WA='5512991346990';
-const TOT=7;
+const TOT=6;
 const Q=[
- {k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão, inventário ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
- {k:'para',t:'O atendimento é para',o:['Mim, pessoa física','Minha empresa'],two:1},
- {k:'tipo',t:'Qual imóvel seria a garantia?',ex:'Escolha o mais próximo. Os detalhes ficam para a conversa.',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)']},
- {k:'valor',t:'Valor aproximado do imóvel',why:'Só para dimensionar a estrutura. Você pode ajustar na conversa.',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
+ {k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
+ {k:'tipo',t:'Qual imóvel seria a garantia?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)']},
+ {k:'valor',t:'Valor aproximado do imóvel',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
 ];
 const A={},box=document.getElementById('q'),$=id=>document.getElementById(id);
 const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -161,7 +160,7 @@ const INTAKE='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/intake-site'
 const chave=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
 const utm=()=>{const p=new URLSearchParams(location.search),o={utm_source:'instagram',utm_medium:'bio',utm_campaign:'links'};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(p.get(k))o[k]=p.get(k)});return o};
 async function registrar(){
- const perfil=A.para==='Minha empresa'?'Empresa':'Pessoa física';
+ const perfil=A.obj==='Capital para a empresa'?'Empresa':'Pessoa física';
  const objetivo=A.obj==='Ainda estou avaliando'?'Outro':A.obj;
  const destino=A.valor==='Até R$ 1 milhão'?'shield':'souvrin';
  const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
@@ -199,18 +198,18 @@ function nome(foco){
 }
 function step(i,foco=true){
  if(i===0)return nome(foco);
- if(i===4)return telefone(foco);
- if(i>5)return final(foco);
- tela=i;const q=i===5?Q[3]:Q[i-1],n=primeiro();
- const titulo=i===1?'Prazer, '+n+'.':i===2?n+', o atendimento é para quem?':i===3?n+', qual imóvel sustenta essa estrutura?':n+', qual o valor aproximado do imóvel?';
+ if(i===3)return telefone(foco);
+ if(i>4)return final(foco);
+ tela=i;const q=i===4?Q[2]:Q[i-1],n=primeiro();
+ const titulo=i===1?'Prazer, '+n+'.':i===2?n+', qual imóvel sustenta essa estrutura?':n+', qual o valor aproximado do imóvel?';
  const apoio=i===1?'<p class="ex">Para onde essa liquidez precisa trabalhar?</p>':q.ex?'<p class="ex">'+q.ex+'</p>':'';
  show(head(i)+'<h1>'+titulo+'</h1>'+apoio
   +(q.why?'<p class="why">'+q.why+'</p>':'')
   +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+esc(q.t)+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
-  +(i===5?'<p class="err" id="err" role="alert"></p>':''),i,foco);
+  +(i===4?'<p class="err" id="err" role="alert"></p>':''),i,foco);
  box.querySelectorAll('.op button').forEach(b=>b.onclick=async()=>{
   A[q.k]=q.o[b.dataset.k];ev('passo'+(i+1));
-  if(i!==5){step(i+1);return}
+  if(i!==4){step(i+1);return}
   // Clique no valor: grava no CRM antes de qualquer tela de WhatsApp.
   box.querySelectorAll('.op button').forEach(x=>x.disabled=true);
   const err=$('err');err.textContent='Enviando…';
@@ -220,44 +219,30 @@ function step(i,foco=true){
  });
 }
 function telefone(foco){
- tela=4;const n=primeiro();
- show(head(4)+'<h1>'+n+', para te enviar a leitura, qual seu WhatsApp?</h1><p class="ex">É por ele que combinamos sua conversa reservada.</p>'
+ tela=3;const n=primeiro();
+ show(head(3)+'<h1>'+n+', qual seu WhatsApp?</h1><p class="ex">Para te enviar a leitura.</p>'
   +'<div class="fld"><label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
   +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp.</span></label></div>'
-  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',4,foco);
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',3,foco);
  if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
  const seguir=()=>{
   const tel=$('tel').value.trim(),digitos=tel.replace(/\D/g,'');
   if(digitos.length<10||digitos.length>13){$('err').textContent='Confira o WhatsApp com DDD.';$('tel').focus();return}
   if(!$('okc').checked){$('err').textContent='Marque a autorização para continuar.';$('okc').focus();return}
-  A.tel=tel;A.consentimento=$('okc-txt').textContent.trim();ev('telefone');step(5)};
+  A.tel=tel;A.consentimento=$('okc-txt').textContent.trim();ev('telefone');step(4)};
  $('cont').onclick=seguir;
  $('tel').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
 }
 const msg=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.\n'
- +'Objetivo: '+(A.obj||'-')+'\nAtendimento para: '+(A.para||'-')+'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-');
+ +'Objetivo: '+(A.obj||'-')+'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-');
 function final(foco){
- tela=6;abriu=false;const i=6,n=primeiro();
+ tela=5;abriu=false;const i=5,n=primeiro();
  if(A.valor==='Até R$ 1 milhão'){
   show(head(i,'Obrigado')+'<h1>Obrigado, '+n+'.</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o seu, entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>',i,foco);
-  $('bk').onclick=()=>step(5);return}
- show(head(i)+'<h1>'+n+', quer agilizar pelo WhatsApp?</h1><p class="ex">Se preferir, continue agora por lá. A mensagem já vai pronta.</p>'
-  +'<ol class="st" id="st"><li id="s1" class="at"><span>Toque em <b>Abrir WhatsApp</b>. A mensagem abaixo já vai escrita.</span></li><li id="s2"><span>No WhatsApp, toque em <b>enviar</b>.</span></li><li id="s3"><span>Volte aqui e toque em <b>Já enviei</b>.</span></li></ol>'
-  +'<p class="pv-l" id="pvl">Prévia da mensagem</p><div class="pv" id="pv" aria-labelledby="pvl"></div>'
-  +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>'
-  +'<button class="btn alt" type="button" id="ok" aria-disabled="true" aria-describedby="err">Já enviei</button><p class="err" id="err" role="alert"></p>'
-  +'<a class="lk" href="/simulador/" id="sim">Quer ver uma parcela estimada antes? Abrir o simulador</a>',i,foco);
- $('pv').textContent=msg();
- $('go').onclick=()=>{abriu=true;ev('whatsapp');if(!lead){lead=true;document.dispatchEvent(new Event('souvrin:lead'))}$('s1').className='ok';$('s2').className='at';$('ok').setAttribute('aria-disabled','false');$('err').textContent=''};
- $('ok').onclick=()=>{if(!abriu){$('err').textContent='Primeiro toque em Abrir WhatsApp e envie a mensagem. Depois é só voltar aqui.';$('go').focus();return}ev('concluido');pronto()};
- $('sim').onclick=()=>ev('simulador_final');
-}
-function pronto(){
- tela=6;
- show(head(6,'Tudo certo')+'<h1>Obrigado, '+primeiro()+'. Agora é com a gente.</h1><p class="ex">Um especialista responde pelo WhatsApp para combinar o melhor horário da sua conversa reservada.</p>'
-  +'<a class="btn alt" target="_blank" rel="noopener" id="de" href="'+zap(msg())+'">'+ICO+'Não enviou? Abrir o WhatsApp de novo</a>'
-  +'<a class="btn" href="/conteudo/">Enquanto isso, ler os guias da Souvrin</a>',6,true);
- $('bk').onclick=()=>step(5);
+  $('bk').onclick=()=>step(4);return}
+ show(head(i)+'<h1>'+n+', quer continuar pelo WhatsApp?</h1><p class="ex">A mensagem já vai pronta. É só enviar.</p>'
+  +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>',i,foco);
+ $('go').onclick=()=>{ev('whatsapp');if(!lead){lead=true;document.dispatchEvent(new Event('souvrin:lead'))}};
 }
 document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q[0].o[b.dataset.o];ev('situacao');step(0)});
 document.querySelectorAll('.ln a').forEach(a=>a.onclick=()=>ev('link_'+a.dataset.ev));
