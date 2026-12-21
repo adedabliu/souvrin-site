@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SOUVRIN | Andrew Oliveira</title>
+<meta name="description" content="Conversa reservada com Andrew Oliveira, fundador da Souvrin. WhatsApp, simulação ou site — você escolhe o próximo passo.">
+<link rel="canonical" href="https://www.souvrin.com.br/cartao/">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0B1B33">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="SOUVRIN">
+<meta property="og:title" content="SOUVRIN | Andrew Oliveira"><meta property="og:description" content="Soberania patrimonial. Escolha o próximo passo.">
+<meta property="og:url" content="https://www.souvrin.com.br/cartao/">
+<meta property="og:image" content="https://www.souvrin.com.br/assets/og.png">
+<link rel="icon" href="/favicon.ico?v=20261219" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=20261219">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=20261219">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=20261219">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261219">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(/assets/fonts/jost.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{--navy:#0B1B33;--navy2:#0F2342;--ouro:#C9A96A;--ouro-claro:#E4CFA0;--cob:#8A6A2C;--ala:#FAF9F6;--aco:#5A6678}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--navy);color:var(--ala);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:12px}
+/* fundo fosco: luz profunda, grão fino e um halo dourado quase invisível */
+.fundo{position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(90% 55% at 50% -8%,rgba(201,169,106,.14) 0%,transparent 55%),
+ radial-gradient(120% 90% at 85% -10%,var(--navy2) 0%,var(--navy) 58%)}
+.grao{position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.w{position:relative;max-width:480px;margin:0 auto;padding:44px 24px 36px;min-height:100dvh;display:flex;flex-direction:column}
+/* o cartão físico, recriado: fosco, verniz no conteúdo, vira ao toque */
+.cena{perspective:1200px;margin-top:6px}
+.cartao{position:relative;width:100%;aspect-ratio:88/48;transform-style:preserve-3d;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ box-shadow:0 34px 60px -28px rgba(0,0,0,.75),0 12px 24px -14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(250,249,246,.08)}
+.face.frente{background:radial-gradient(130% 120% at 82% -20%,#14294A 0%,var(--navy2) 42%,var(--navy) 78%);display:grid;place-items:center}
+.face.verso{background:linear-gradient(150deg,#FDFBF7 0%,var(--ala) 55%,#F1EBDF 100%);color:var(--navy);transform:rotateY(180deg);padding:7% 8%}
+.face .verniz{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(228,207,160,.16) 48%,rgba(250,249,246,.22) 51%,transparent 62%);background-size:260% 260%;background-position:130% 0;mix-blend-mode:screen}
+.face.verso .verniz{mix-blend-mode:multiply;background:linear-gradient(112deg,transparent 40%,rgba(201,169,106,.20) 50%,transparent 60%);background-size:260% 260%;background-position:130% 0}
+.frente .miolo{text-align:center;position:relative}
+.frente .logo{width:min(46%,196px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 1px 6px rgba(228,207,160,.25))}
+.frente .filete{width:38px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+.verso .v-nome{font:400 clamp(19px,5.6vw,25px)/1.2 Jost,sans-serif}
+.verso .v-cargo{margin-top:6px;font:500 10.5px Jost,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--cob)}
+.verso .v-filete{width:30px;height:1px;background:var(--ouro);margin-top:12px}
+.verso .v-url{position:absolute;right:8%;bottom:9%;font-size:11.5px;color:var(--navy);letter-spacing:.02em}
+.verso .v-selo{position:absolute;right:8%;top:12%;width:44px;height:44px;border:1px solid rgba(201,169,106,.75);border-radius:8px;display:grid;place-items:center;font:400 11px Jost,sans-serif;letter-spacing:.18em;padding-left:.18em;color:var(--cob)}
+.dica{margin-top:16px;text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8FA0B6}
+.nome{margin-top:38px;font:400 28px/1.2 Jost,sans-serif}
+.cargo{margin-top:8px;font:500 12px Jost,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--ouro)}
+.intro{margin-top:18px;font-size:15.5px;color:#C3CBD6;max-width:35ch}
+.pergunta{margin-top:38px;font:400 19px/1.3 Jost,sans-serif}
+.opcoes{display:grid;gap:12px;margin-top:18px}
+.opcao{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:70px;padding:16px 18px;border:1px solid rgba(250,249,246,.15);border-radius:16px;cursor:pointer;color:var(--ala);text-align:left;
+ background:linear-gradient(160deg,rgba(250,249,246,.055),rgba(250,249,246,.018));box-shadow:inset 0 1px 0 rgba(250,249,246,.06)}
+.opcao b{display:block;font:500 17px/1.3 Jost,sans-serif;letter-spacing:.02em}
+.opcao small{display:block;margin-top:3px;font-size:13.5px;color:#A9B4C4;line-height:1.4}
+.opcao .seta{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,169,106,.55);display:grid;place-items:center;color:var(--ouro);font-size:15px}
+.opcao:hover{border-color:rgba(201,169,106,.6)}
+.opcao[aria-pressed=true]{border-color:var(--ouro);background:linear-gradient(160deg,rgba(201,169,106,.14),rgba(201,169,106,.05))}
+.opcao[aria-pressed=true] .seta{background:linear-gradient(160deg,var(--ouro-claro),var(--ouro));color:var(--navy);border-color:transparent}
+.painel{margin-top:16px;border:1px solid rgba(201,169,106,.35);border-radius:16px;padding:18px;background:linear-gradient(165deg,rgba(15,35,66,.85),rgba(11,27,51,.65));box-shadow:0 24px 44px -30px rgba(0,0,0,.8)}
+.painel p{font-size:14.5px;color:#C3CBD6}
+.painel p b{color:var(--ala);font-weight:600}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:16px;padding:14px 16px;border-radius:14px;color:var(--navy);font:600 16px Manrope,sans-serif;text-align:center;
+ background:linear-gradient(160deg,#FDFBF7,var(--ala) 55%,#EFE7D6);box-shadow:0 14px 28px -16px rgba(228,207,160,.55)}
+.salvar{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;font-size:14.5px;color:#C3CBD6;text-decoration:underline;text-underline-offset:3px}
+.salvar:hover{color:var(--ala)}
+.rodape{margin-top:auto;padding-top:42px;font-size:12px;line-height:1.6;color:#7E8CA0}
+.rodape a{text-decoration:underline;text-underline-offset:2px;padding:6px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+ .cena{animation:entra 1s cubic-bezier(.2,.7,.2,1) both}
+ @keyframes entra{from{opacity:0;transform:translateY(26px) rotateX(9deg)}to{opacity:1;transform:none}}
+ .cartao{transition:transform .9s cubic-bezier(.25,.75,.25,1)}
+ .cartao.virado{transform:rotateY(180deg)}
+ .face .verniz{transition:background-position 1.4s cubic-bezier(.2,.7,.2,1)}
+ body.brilhou .face .verniz{background-position:-70% 0}
+ .revela{animation:surge .7s cubic-bezier(.2,.7,.2,1) both}
+ .d1{animation-delay:.45s}.d2{animation-delay:.58s}.d3{animation-delay:.71s}.d4{animation-delay:.84s}.d5{animation-delay:.97s}
+ @keyframes surge{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .opcao,.cta{transition:border-color .18s,background-color .18s,transform .12s cubic-bezier(.2,.7,.2,1)}
+ .opcao:active,.cta:active{transform:scale(.985)}
+ .painel{animation:surge .3s cubic-bezier(.2,.7,.2,1)}
+}
+@media (prefers-reduced-motion:reduce){
+ .cartao.virado{transform:rotateY(180deg)}
+}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"></div>
+<div class="grao" aria-hidden="true"></div>
+<main class="w">
+ <div class="cena">
+  <div class="cartao" id="cartao" role="button" tabindex="0" aria-label="Cartão da Souvrin. Toque para virar.">
+   <div class="face frente">
+    <div class="miolo">
+     <img class="logo" src="/assets/logo-claro-600.png" alt="SOUVRIN" width="600" height="69">
+     <div class="filete" aria-hidden="true"></div>
+    </div>
+    <div class="verniz" aria-hidden="true"></div>
+   </div>
+   <div class="face verso">
+    <p class="v-nome">Andrew Oliveira</p>
+    <p class="v-cargo">Fundador</p>
+    <div class="v-filete" aria-hidden="true"></div>
+    <div class="v-selo" aria-hidden="true">SOU</div>
+    <p class="v-url">souvrin.com.br/cartao</p>
+    <div class="verniz" aria-hidden="true"></div>
+   </div>
+  </div>
+ </div>
+ <p class="dica revela d1">Toque no cartão para virar</p>
+
+ <h1 class="nome revela d2">Andrew Oliveira</h1>
+ <p class="cargo revela d2">Fundador</p>
+ <p class="intro revela d3">Soberania patrimonial. Obrigado por escanear — a partir daqui, o próximo passo é seu, sem pressa e sem exposição.</p>
+
+ <h2 class="pergunta revela d4" id="pergunta">Como prefere seguir?</h2>
+ <div class="opcoes revela d4" role="group" aria-labelledby="pergunta">
+  <button class="opcao" type="button" data-opcao="whatsapp" aria-pressed="false">
+   <span><b>Conversa no WhatsApp</b><small>Direto comigo, no seu ritmo</small></span>
+   <span class="seta" aria-hidden="true">→</span>
+  </button>
+  <button class="opcao" type="button" data-opcao="simulacao" aria-pressed="false">
+   <span><b>Realizar uma simulação</b><small>Veja o que o seu patrimônio sustenta</small></span>
+   <span class="seta" aria-hidden="true">→</span>
+  </button>
+  <button class="opcao" type="button" data-opcao="site" aria-pressed="false">
+   <span><b>Conhecer a Souvrin</b><small>Quem somos e como conduzimos</small></span>
+   <span class="seta" aria-hidden="true">→</span>
+  </button>
+ </div>
+
+ <section class="painel" id="painel" hidden aria-live="polite">
+  <p id="painel-texto"></p>
+  <a class="cta" id="painel-cta" href="#" rel="noopener"></a>
+ </section>
+
+ <a class="salvar revela d5" id="salvar" href="#" download="andrew-oliveira-souvrin.vcf">Salvar contato</a>
+
+ <footer class="rodape">
+  <p>A Souvrin é originadora de crédito e não é instituição financeira. Crédito com garantia de imóvel envolve alienação fiduciária do bem. <a href="/privacidade/">Privacidade</a></p>
+ </footer>
+</main>
+<script>
+(function(){
+ /* o cartão vira ao toque, com uma passagem de luz de verniz */
+ var cartao=document.getElementById('cartao');
+ function virar(){
+  cartao.classList.toggle('virado');
+  document.body.classList.remove('brilhou');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('brilhou')})});
+  if(navigator.vibrate)navigator.vibrate(8);
+ }
+ cartao.addEventListener('click',virar);
+ cartao.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();virar()}
+ });
+ /* luz de abertura: o verniz aparece uma vez, como quando o cartão sai da carteira */
+ setTimeout(function(){document.body.classList.add('brilhou')},500);
+
+ var destinos={
+  whatsapp:{
+   texto:'<b>Conversa reservada, direto comigo.</b> A mensagem já vai escrita — é só enviar quando quiser. Nada é compartilhado com terceiros.',
+   cta:'Abrir o WhatsApp',
+   href:'https://wa.me/5512991346990?text='+encodeURIComponent('Olá, Andrew. Recebi seu cartão e gostaria de conversar.'),
+   externo:true
+  },
+  simulacao:{
+   texto:'<b>Uma leitura inicial, sem compromisso.</b> Você informa o imóvel e o objetivo; a estrutura só avança depois de uma conversa.',
+   cta:'Começar a simulação',
+   href:'/simulador/?origem=cartao',
+   externo:false
+  },
+  site:{
+   texto:'<b>Conheça a casa antes de decidir.</b> Como conduzimos, o que defendemos e os conteúdos que publicamos.',
+   cta:'Visitar o site',
+   href:'/?origem=cartao',
+   externo:false
+  }
+ };
+ var botoes=document.querySelectorAll('.opcao');
+ var painel=document.getElementById('painel');
+ var texto=document.getElementById('painel-texto');
+ var cta=document.getElementById('painel-cta');
+ botoes.forEach(function(botao){
+  botao.addEventListener('click',function(){
+   var destino=destinos[botao.getAttribute('data-opcao')];
+   botoes.forEach(function(b){b.setAttribute('aria-pressed',b===botao?'true':'false')});
+   texto.innerHTML=destino.texto;
+   cta.textContent=destino.cta;
+   cta.href=destino.href;
+   if(destino.externo){cta.target='_blank'}else{cta.removeAttribute('target')}
+   painel.hidden=false;
+   if(navigator.vibrate)navigator.vibrate(6);
+   painel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+ });
+ /* salvar contato (vCard gerado na hora, sem servidor) */
+ var vcard=['BEGIN:VCARD','VERSION:3.0','N:Oliveira;Andrew;;;','FN:Andrew Oliveira','ORG:SOUVRIN','TITLE:Fundador','TEL;TYPE=CELL:+55 12 99134-6990','URL:https://www.souvrin.com.br/cartao/','END:VCARD'].join('\r\n');
+ document.getElementById('salvar').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(vcard);
+})();
+</script>
+</body>
+</html>
