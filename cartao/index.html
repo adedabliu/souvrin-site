@@ -135,28 +135,24 @@ a{color:inherit;text-decoration:none}
 
  <h2 class="pergunta revela d4" id="pergunta">Como prefere seguir?</h2>
  <div class="opcoes revela d4" role="group" aria-labelledby="pergunta">
-  <button class="opcao principal" type="button" data-opcao="simulacao" aria-pressed="false">
+  <a class="opcao principal" href="/simulador/?origem=cartao">
    <span><span class="selo">Principal</span><b>Simulador de home equity</b><small>Veja o que o seu patrimônio sustenta</small></span>
    <span class="seta" aria-hidden="true">→</span>
-  </button>
-  <button class="opcao" type="button" data-opcao="whatsapp" aria-pressed="false">
+  </a>
+  <a class="opcao" href="https://wa.me/5512991346990?text=Ol%C3%A1%2C%20Andrew.%20Recebi%20seu%20cart%C3%A3o%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
    <span><b>Conversa no WhatsApp</b><small>Direto comigo, no seu ritmo</small></span>
    <span class="seta" aria-hidden="true">→</span>
-  </button>
-  <button class="opcao" type="button" data-opcao="site" aria-pressed="false">
+  </a>
+  <a class="opcao" href="/?origem=cartao">
    <span><b>Conhecer a Souvrin</b><small>Quem somos e como conduzimos</small></span>
    <span class="seta" aria-hidden="true">→</span>
-  </button>
-  <button class="opcao" type="button" data-opcao="artigos" aria-pressed="false">
+  </a>
+  <a class="opcao" href="/conteudo/?origem=cartao">
    <span><b>Ler os artigos</b><small>Patrimônio, estrutura e decisão, sem ruído</small></span>
    <span class="seta" aria-hidden="true">→</span>
-  </button>
+  </a>
  </div>
 
- <section class="painel" id="painel" hidden aria-live="polite">
-  <p id="painel-texto"></p>
-  <a class="cta" id="painel-cta" href="#" rel="noopener"></a>
- </section>
 
  <nav class="sociais revela d5" aria-label="Redes sociais da Souvrin">
   <a href="https://www.instagram.com/souvrin.co/" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
@@ -186,49 +182,6 @@ a{color:inherit;text-decoration:none}
  /* luz de abertura: o verniz aparece uma vez, como quando o cartão sai da carteira */
  setTimeout(function(){document.body.classList.add('brilhou')},500);
 
- var destinos={
-  whatsapp:{
-   texto:'<b>Conversa reservada, direto comigo.</b> A mensagem já vai escrita — é só enviar quando quiser. Nada é compartilhado com terceiros.',
-   cta:'Abrir o WhatsApp',
-   href:'https://wa.me/5512991346990?text='+encodeURIComponent('Olá, Andrew. Recebi seu cartão e gostaria de conversar.'),
-   externo:true
-  },
-  simulacao:{
-   texto:'<b>Uma leitura inicial, sem compromisso.</b> Você informa o imóvel e o objetivo; a estrutura só avança depois de uma conversa.',
-   cta:'Começar a simulação',
-   href:'/simulador/?origem=cartao',
-   externo:false
-  },
-  artigos:{
-   texto:'<b>Para saber mais, com calma.</b> Artigos sobre patrimônio, estrutura e as decisões que protegem o que você construiu.',
-   cta:'Ler os artigos',
-   href:'/conteudo/?origem=cartao',
-   externo:false
-  },
-  site:{
-   texto:'<b>Conheça a casa antes de decidir.</b> Como conduzimos, o que defendemos e os conteúdos que publicamos.',
-   cta:'Visitar o site',
-   href:'/?origem=cartao',
-   externo:false
-  }
- };
- var botoes=document.querySelectorAll('.opcao');
- var painel=document.getElementById('painel');
- var texto=document.getElementById('painel-texto');
- var cta=document.getElementById('painel-cta');
- botoes.forEach(function(botao){
-  botao.addEventListener('click',function(){
-   var destino=destinos[botao.getAttribute('data-opcao')];
-   botoes.forEach(function(b){b.setAttribute('aria-pressed',b===botao?'true':'false')});
-   texto.innerHTML=destino.texto;
-   cta.textContent=destino.cta;
-   cta.href=destino.href;
-   if(destino.externo){cta.target='_blank'}else{cta.removeAttribute('target')}
-   painel.hidden=false;
-   if(navigator.vibrate)navigator.vibrate(6);
-   painel.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
- });
  /* salvar contato (vCard gerado na hora, sem servidor) */
  var vcard=['BEGIN:VCARD','VERSION:3.0','N:Oliveira;Andrew;;;','FN:Andrew Oliveira','ORG:SOUVRIN','TITLE:Fundador','TEL;TYPE=CELL:+55 12 99134-6990','URL:https://www.souvrin.com.br/cartao/','END:VCARD'].join('\r\n');
  document.getElementById('salvar').href='data:text/vcard;charset=utf-8,'+encodeURIComponent(vcard);
