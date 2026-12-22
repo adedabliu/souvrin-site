@@ -13,6 +13,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 22/12/2026 · artigo · matrícula escolar IPVA IPTU janeiro liquidez · /conteudo/matricula-ipva-iptu-conta-de-janeiro/ (aprovado por Andrew em 15/12; cron souvrin-blog-matricula-janeiro-2026-12-22)
 - 21/12/2026 · artigo · janeiro sem desmontar a carteira de investimentos · /conteudo/janeiro-sem-desmontar-carteira-investimentos/ (cluster janeiro; reparo de publicação agendada de 21/12/2026)
 - 18/12/2026 · artigo · IPVA e IPTU liquidez de janeiro sem vender patrimônio · /conteudo/ipva-iptu-liquidez-janeiro-sem-vender-patrimonio/ (reparo de publicação agendada de 18/12/2026)
 - 17/12/2026 · artigo · termos na matrícula que impedem home equity · /conteudo/termos-matricula-que-impedem-home-equity/ (aprovado por Andrew em 15/12; cron souvrin-blog-matricula-2026-12-17)
