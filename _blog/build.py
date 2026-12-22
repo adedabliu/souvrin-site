@@ -322,7 +322,7 @@ def pagina_simulador(arquivo, url, title, desc, depth, typ, tipo_ld):
     assert "connect-src 'self'" in page
     page = page.replace("connect-src 'self'", IPCA_FONTES)
     if url.startswith('/conteudo/'):
-        util = '<div class="util" data-conteudo-metrica="como-funciona-o-simulador-souvrin"><p>Este conteúdo foi útil?<small data-metrica-nota>Sem cadastro. Contamos só o total, para saber o que publicar mais.</small></p><button type="button" aria-pressed="false">Útil</button></div>'
+        util = '<div class="util" data-conteudo-metrica="como-funciona-o-simulador-souvrin"><p>Este conteúdo foi útil?</p><button type="button" aria-pressed="false">Útil</button></div>'
         page = page.replace('</main>', util + '</main>', 1)
         page = page.replace('</body>', '<script src="../../assets/conteudo-metrica.js" defer></script></body>', 1)
     if url == '/simulador/':
@@ -421,7 +421,7 @@ def build():
   <div class="body">
 {body}
   </div>
-  <div class="util" data-conteudo-metrica="{p['slug']}"><p>Este conteúdo foi útil?<small data-metrica-nota>Sem cadastro. Contamos só o total, para saber o que publicar mais.</small></p><button type="button" aria-pressed="false">Útil</button></div>
+  <div class="util" data-conteudo-metrica="{p['slug']}"><p>Este conteúdo foi útil?</p><button type="button" aria-pressed="false">Útil</button></div>
   <div class="box"><h2>Quer ver a conta do seu caso?</h2><p>Um consultor da Souvrin responde pelo WhatsApp com as opções e o custo total, antes de qualquer assinatura.</p>
    <div class="row" style="margin-top:18px"><a class="btn cta" href="../../#atendimento">Agendar minha conversa reservada</a>{cta_prod}</div></div>
   <p class="disc">Publicado em {data_br(p['data'])}{upd}. Conteúdo informativo. Taxas, prazos e limites são referências e dependem da análise de crédito e das regras de cada instituição. A Souvrin não é instituição financeira: atua na consultoria e intermediação de operações de instituições parceiras.</p>
