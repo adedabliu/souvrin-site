@@ -35,3 +35,4 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 - 15/12/2026 · artigo · CBS IBS 2027 empresário home equity · /conteudo/cbs-ibs-2027-empresario-caixa-home-equity/ (pedido de Andrew em 15/12: reforma tributária descomplicada e liquidez na transição)
 - 16/12/2026 · dúvida · procuração home equity morando no exterior · /conteudo/procuracao-home-equity-morando-exterior/ (aprovado por Andrew em 15/12; publicado em 16/12 com aval explícito para rodar o gerador)
 - 16/12/2026 · artigo · Alfredo Soares Lásaro do Carmo Galleria home equity · /conteudo/alfredo-soares-lasaro-carmo-galleria-home-equity/ (anúncio de 16/12; Andrew autorizou citar Galleria e os nomes; publicado no mesmo dia a pedido dele)
+- 23/12/2026 · atualização · ata do Copom de 15/12 e Relatório de Política Monetária de 17/12 incorporados ao artigo da Selic · /conteudo/selic-13-75-credito-com-garantia-de-imovel/ (checagem semanal Copom/regulação; sem decisão nova em 23/12)
