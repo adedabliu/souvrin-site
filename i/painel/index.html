@@ -65,6 +65,12 @@ a{color:inherit;text-decoration:none}
 .ops button:hover{border-color:var(--cob);background:#fff}
 .ops b{font-size:16px}
 .ops small{display:block;font-weight:500;font-size:13.5px;color:var(--aco);margin-top:2px}
+/* novidades: cada mudança de estágio */
+.avs{list-style:none;padding:0;margin-top:12px;display:grid;gap:0;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.avs li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.avs li+li{border-top:1px solid var(--line)}
+.avs li.novo{background:#FBF8EF}
+.avs small{display:block;font-size:13.5px;color:var(--aco);margin-top:2px}
 .selo{flex:none;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:#EEEBE5;color:var(--body)}
 .selo.andando{background:#E7F0E4;color:#2F5D2A}
 .selo.parado{background:#F7E8E8;color:var(--erro)}
@@ -442,11 +448,12 @@ function telaDefinirPinErro(){
 
 /* ---------- lista e checkpoints ---------- */
 async function inicio(){
- let ops=[],coms=[],pixMascarado=null,meuLink=null;
- try{[ops,coms,meuLink]=await Promise.all([
+ let ops=[],coms=[],pixMascarado=null,meuLink=null,avisos=[];
+ try{[ops,coms,meuLink,avisos]=await Promise.all([
   api('operacoes').then(j=>lista(j,'operacoes','itens')),
   api('comissoes').then(j=>({itens:lista(j,'comissoes','itens'),pix:j&&j.pix_mascarado})).catch(()=>({itens:[],pix:null})),
-  api('link').catch(()=>null)])}
+  api('link').catch(()=>null),
+  api('avisos').then(j=>lista(j,'avisos','itens')).catch(()=>[])])}
  catch(e){return sair()}
  const codigoLink=meuLink&&meuLink.ativo&&typeof meuLink.codigo==='string'&&/^[A-Za-z0-9_-]{32,64}$/.test(meuLink.codigo)?meuLink.codigo:null;
  const baseLink=codigoLink?location.origin+'/i/'+codigoLink:null;
@@ -468,6 +475,10 @@ async function inicio(){
  const selo=e=>'<span class="selo '+esc(e||'')+'">'+esc(ESTADO[e]||e||'Andando')+'</span>';
  show('<div class="hd"><p class="mi">Suas indicações</p><button class="bk" type="button" id="sair" style="margin-left:0">Sair</button></div>'
   +blocoLink
+  +(avisos.length
+    ?'<h2 id="t-avisos" style="text-align:left">Novidades</h2><ul class="avs" aria-labelledby="t-avisos">'+avisos.slice(0,8).map(a=>
+      '<li'+(a.lido?'':' class="novo"')+'><span><b>'+esc(primeiroNome(a.cliente))+'</b><small>'+dataBR(a.data)+(a.lido?'':' · novo')+'</small></span>'+selo(a.checkpoint)+'</li>').join('')+'</ul>'
+    :'')
   +'<h1 style="margin-top:26px">Operações</h1>'
   +(ops.length
     ?'<div class="ops">'+ops.map(o=>{
@@ -485,6 +496,7 @@ async function inicio(){
     :'<p class="ex" style="text-align:center">Nenhuma comissão apta no momento. Valor só aparece aqui, depois de apto ao comissionamento.</p>')
   +'<p class="nota" style="text-align:center"><a href="#" id="revogar">Revogar acesso de todos os aparelhos</a></p>',false);
  $('sair').onclick=sair;
+ if(avisos.some(a=>!a.lido))post({acao:'avisos_lidos'},true).catch(()=>{});
  if(baseLink){
   const aviso=$('link-aviso');
   const copiar=async(url,rotulo)=>{

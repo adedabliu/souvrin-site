@@ -150,8 +150,16 @@ const b=[{nm:'Com garantia de imóvel',m:x.n,p:x.L[0].t,me:1},...x.linhas],M=Mat
 $('bars').innerHTML=b.map(l=>`<div class="bar${l.me?' me':''}"><div><span>${l.nm} (${l.m?l.m+'x':'só os juros'})</span><b>${R(l.p)}</b></div><i style="width:${Math.max(3,l.p/M*100)}%"></i></div>`).join('');
 $('nbar').textContent='Prazos diferentes. Prazo maior reduz a parcela e aumenta o custo total. Médias do Banco Central '+(['pj60','com'].includes(CAT[q.t])?'para empresas':'para pessoas físicas')+', outubro/2026.';
 $('ver').href=VER+'#'+hash(q)}
-$('f').addEventListener('change',e=>{if(e.target.id==='rg')return;if(['tipo','mod'].includes(e.target.id))listaPrazos(+$('n').value);if(['tipo','imo'].includes(e.target.id)){const i=num($('imo').value),mx=Math.min(i*(LTV[CAT[$('tipo').value]]||.5),25e6),v=num($('cred').value);if(i>=1e6&&i*.3<=mx)$('cred').value=Math.round(Math.min(mx,Math.max(i*.3,v))).toLocaleString('pt-BR')}if(['imo','cred'].includes(e.target.id))e.target.value=num(e.target.value).toLocaleString('pt-BR');calc()});
-$('rg').addEventListener('input',()=>{const v=+$('rg').value;$('cred').value=v.toLocaleString('pt-BR');calc();$('rg').value=v});
+/* Moeda formatada a cada tecla, com o cursor no mesmo dígito. O crédito que a pessoa quer fica guardado: enquanto ela digita o imóvel, os valores do meio do caminho não o estragam. */
+const mil=v=>v?v.toLocaleString('pt-BR'):'';
+let querido=num($('cred').value);
+function mascara(el){const antes=el.value.slice(0,el.selectionStart).replace(/\D/g,'').length;el.value=mil(+el.value.replace(/\D/g,'').slice(0,11));let p=0,d=0;while(p<el.value.length&&d<antes){if(/\d/.test(el.value[p]))d++;p++}el.setSelectionRange(p,p)}
+function ajustaCredito(){const i=num($('imo').value),mx=Math.min(i*(LTV[CAT[$('tipo').value]]||.5),25e6);if(i>=1e6&&i*.3<=mx)$('cred').value=mil(Math.round(Math.min(mx,Math.max(i*.3,querido))))}
+/* no meio da digitação um valor ainda incompleto não vira erro nem apaga o resultado; ao sair do campo, a conferência é completa */
+function valido(){const i=num($('imo').value),c=num($('cred').value),cat=CAT[$('tipo').value],mx=Math.min(i*(LTV[cat]||.5),25e6);return !cat||(i>=1e6&&i*.3<=mx&&c>=i*.3-1&&c<=mx)}
+$('f').addEventListener('input',e=>{const el=e.target;if(!['imo','cred'].includes(el.id))return;mascara(el);if(el.id==='cred')querido=num(el.value);else ajustaCredito();$('err').textContent='';if(valido())calc()});
+$('f').addEventListener('change',e=>{if(e.target.id==='rg')return;if(['tipo','mod'].includes(e.target.id))listaPrazos(+$('n').value);if(e.target.id==='tipo')ajustaCredito();calc()});
+$('rg').addEventListener('input',()=>{const v=+$('rg').value;querido=v;$('cred').value=mil(v);calc();$('rg').value=v});
 calc();buscaIPCA(calc);
 /* envio ao CRM da Souvrin (intake-site). Sem segredo no navegador; a Edge Function valida, deduplica e limita. */
 const INTAKE='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/intake-site';
