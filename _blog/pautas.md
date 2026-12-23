@@ -13,6 +13,8 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 23/12/2026 · artigo · carta contemplada para imóvel ágio conta completa · /conteudo/carta-contemplada-imovel-conta-completa-agio/ (terceiro dos três artigos autorizados por Andrew em 22/12; cron souvrin-blog-carta-contemplada-oferta-2026-12-23)
+- 23/12/2026 · artigo · liquidez patrimonial com garantia de imóvel · /conteudo/o-que-a-souvrin-estrutura-liquidez-patrimonial/ (segundo dos três artigos autorizados por Andrew em 22/12; cron souvrin-blog-oferta-liquidez-2026-12-23-meio-dia)
 - 23/12/2026 · artigo · operações com garantia imobiliária até R$ 25 milhões · /conteudo/operacoes-garantia-imobiliaria-ate-25-milhoes/ (aprovado por Andrew em 22/12; cron souvrin-blog-oferta-liquidez-2026-12-23-cedo)
 - 22/12/2026 · artigo · matrícula escolar IPVA IPTU janeiro liquidez · /conteudo/matricula-ipva-iptu-conta-de-janeiro/ (aprovado por Andrew em 15/12; cron souvrin-blog-matricula-janeiro-2026-12-22)
 - 21/12/2026 · artigo · janeiro sem desmontar a carteira de investimentos · /conteudo/janeiro-sem-desmontar-carteira-investimentos/ (cluster janeiro; reparo de publicação agendada de 21/12/2026)
