@@ -13,6 +13,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 24/12/2026 · artigo · imposto de renda 2027 declarar home equity consórcio · /conteudo/imposto-de-renda-2027-declarar-home-equity-consorcio/ (pedido por Andrew em 15/12/2026 para indexar antes da temporada de declaração; movido de 23/12 para 24/12)
 - 23/12/2026 · artigo · carta contemplada para imóvel ágio conta completa · /conteudo/carta-contemplada-imovel-conta-completa-agio/ (terceiro dos três artigos autorizados por Andrew em 22/12; cron souvrin-blog-carta-contemplada-oferta-2026-12-23)
 - 23/12/2026 · artigo · liquidez patrimonial com garantia de imóvel · /conteudo/o-que-a-souvrin-estrutura-liquidez-patrimonial/ (segundo dos três artigos autorizados por Andrew em 22/12; cron souvrin-blog-oferta-liquidez-2026-12-23-meio-dia)
 - 23/12/2026 · artigo · operações com garantia imobiliária até R$ 25 milhões · /conteudo/operacoes-garantia-imobiliaria-ate-25-milhoes/ (aprovado por Andrew em 22/12; cron souvrin-blog-oferta-liquidez-2026-12-23-cedo)
