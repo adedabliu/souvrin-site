@@ -448,13 +448,14 @@ function telaDefinirPinErro(){
 
 /* ---------- lista e checkpoints ---------- */
 async function inicio(){
- let ops=[],coms=[],pixMascarado=null,meuLink=null,avisos=[];
+ let ops=[],coms=[],pixMascarado=null,meuLink=null,avisos=[],naoLidas=0;
  try{[ops,coms,meuLink,avisos]=await Promise.all([
   api('operacoes').then(j=>lista(j,'operacoes','itens')),
   api('comissoes').then(j=>({itens:lista(j,'comissoes','itens'),pix:j&&j.pix_mascarado})).catch(()=>({itens:[],pix:null})),
   api('link').catch(()=>null),
-  api('avisos').then(j=>lista(j,'avisos','itens')).catch(()=>[])])}
+  api('notificacoes').then(j=>({itens:lista(j,'notificacoes','avisos','itens'),nao_lidas:j&&j.nao_lidas})).catch(()=>({itens:[],nao_lidas:0}))])}
  catch(e){return sair()}
+ naoLidas=avisos.nao_lidas!=null?avisos.nao_lidas:(avisos.itens||[]).filter(a=>!a.lido).length;avisos=avisos.itens||[];
  const codigoLink=meuLink&&meuLink.ativo&&typeof meuLink.codigo==='string'&&/^[A-Za-z0-9_-]{32,64}$/.test(meuLink.codigo)?meuLink.codigo:null;
  const baseLink=codigoLink?location.origin+'/i/'+codigoLink:null;
  const blocoLink=baseLink
@@ -476,8 +477,9 @@ async function inicio(){
  show('<div class="hd"><p class="mi">Suas indicações</p><button class="bk" type="button" id="sair" style="margin-left:0">Sair</button></div>'
   +blocoLink
   +(avisos.length
-    ?'<h2 id="t-avisos" style="text-align:left">Novidades</h2><ul class="avs" aria-labelledby="t-avisos">'+avisos.slice(0,8).map(a=>
-      '<li'+(a.lido?'':' class="novo"')+'><span><b>'+esc(primeiroNome(a.cliente))+'</b><small>'+dataBR(a.data)+(a.lido?'':' · novo')+'</small></span>'+selo(a.checkpoint)+'</li>').join('')+'</ul>'
+    ?'<h2 id="t-avisos" style="text-align:left">Notificações'+(naoLidas?' ('+naoLidas+' nova'+(naoLidas>1?'s':'')+')':'')+'</h2><ul class="avs" aria-labelledby="t-avisos">'+avisos.slice(0,20).map(a=>
+      '<li'+(a.lido?'':' class="novo"')+'><span><b>'+esc(a.texto||a.rotulo||primeiroNome(a.cliente))+'</b><small>'+dataBR(a.data||a.ocorrido_em)+(a.lido?'':' · nova')+'</small></span></li>').join('')+'</ul>'
+     +(naoLidas?'<button class="btn alt" type="button" id="avisos-lidos">Marcar todas como lidas</button>':'')
     :'')
   +'<h1 style="margin-top:26px">Operações</h1>'
   +(ops.length
@@ -496,7 +498,7 @@ async function inicio(){
     :'<p class="ex" style="text-align:center">Nenhuma comissão apta no momento. Valor só aparece aqui, depois de apto ao comissionamento.</p>')
   +'<p class="nota" style="text-align:center"><a href="#" id="revogar">Revogar acesso de todos os aparelhos</a></p>',false);
  $('sair').onclick=sair;
- if(avisos.some(a=>!a.lido))post({acao:'avisos_lidos'},true).catch(()=>{});
+ const bl=$('avisos-lidos');if(bl)bl.onclick=async()=>{bl.disabled=true;try{await post({acao:'avisos_lidos'},true)}catch(e){}inicio()};
  if(baseLink){
   const aviso=$('link-aviso');
   const copiar=async(url,rotulo)=>{
@@ -515,24 +517,49 @@ async function abrir(caso,nome){
  show('<div class="hd"><p class="mi">Operação</p><button class="bk" type="button" id="bk">Voltar</button></div>'
   +'<h1>'+esc(nome)+'</h1><p class="ex">Carregando o andamento…</p>',false);
  $('bk').onclick=inicio;
- let cks=[];
- try{cks=lista(await api('checkpoints',caso),'checkpoints','itens')}
+ let d=null;
+ try{d=await api('checkpoints',caso)}
  catch(e){const p=box.querySelector('.ex');if(p)p.textContent='Não conseguimos carregar agora. Volte e toque na operação de novo.';return}
- const ROTULO={indicacao_recebida:'Indicação recebida',em_leitura:'Em leitura',estruturacao_documentos:'Estruturação e documentos',em_analise:'Em análise',formalizacao:'Formalização',contrato_assinado:'Contrato assinado',garantia_registrada:'Garantia registrada',credito_liberado:'Crédito liberado',fornecedor_pagou:'Fornecedor pagou a Souvrin',apto_comissionamento:'Apto ao comissionamento',nf_solicitada:'Nota fiscal solicitada',nf_recebida:'Nota fiscal recebida',comissao_paga:'Comissão paga',nao_avancou:'Não avançou',cliente_desistiu:'Cliente desistiu',fora_perfil:'Fora do perfil Souvrin',ja_em_atendimento:'Já estava em atendimento',encerrada:'Encerrada',estorno_compensacao:'Estorno ou compensação'};
- const MOTIVO_OK=new Set(['aguardando documento do cliente','aguardando retorno do cliente','em análise',
-  'aguardando avaliação do imóvel','aguardando cartório/jurídico','aguardando assinatura',
-  'aguardando liberação','aguardando pagamento do fornecedor','aguardando sua NF']);
- const classe=(c,i)=>i===cks.length-1?'at':'ok';
+ const andamento=lista(d,'andamento','checkpoints','itens');
+ const pag=(d&&d.pagamento)||{};
+ const trilhaPag=Array.isArray(pag.trilha)?pag.trilha:[];
+ const podeAnexar=d&&d.pode_anexar_nf===true;
+ const tipoNf=(d&&d.tipo_nf)||pag.tipo_nf||'Nota fiscal de serviço (NFS-e) emitida pelo indicador para a Souvrin';
+ const item=(rotulo,data,atual)=>'<li class="'+(atual?'at':'ok')+'"><i aria-hidden="true"></i><b>'+esc(rotulo)+'</b>'
+   +(data?'<small>'+dataBR(data)+'</small>':'')+'</li>';
  show('<div class="hd"><p class="mi">Operação</p><button class="bk" type="button" id="bk">Voltar</button></div>'
   +'<h1>'+esc(nome)+'</h1>'
-  +(cks.length
-    ?'<ol class="ck">'+cks.map((c,i)=>'<li class="'+classe(c,i)+'"><i aria-hidden="true"></i><b>'+esc(ROTULO[c.checkpoint]||'Atualização registrada')+'</b>'
-      +(c.concluido_em||c.ocorrido_em||c.data?'<small>'+dataBR(c.concluido_em||c.ocorrido_em||c.data)+'</small>':'')
-      +(MOTIVO_OK.has(c.motivo_resumido||c.motivo)?'<p>'+esc(c.motivo_resumido||c.motivo)+'</p>':'')
-      +(c.proximo_passo?'<p>Próximo passo: '+esc(c.proximo_passo)+(c.prazo||c.prazo_proximo_passo?' · até '+dataBR(c.prazo||c.prazo_proximo_passo):'')+'</p>':'')
-      +'</li>').join('')+'</ol>'
-    :'<p class="ex">O andamento desta operação aparece aqui assim que houver o primeiro registro.</p>'),false);
+  +'<h2 style="text-align:left">Andamento da operação</h2>'
+  +(andamento.length
+    ?'<ol class="ck">'+andamento.map((c,i)=>item(c.rotulo||c.etapa||'Etapa',c.ocorrido_em||c.data||c.concluido_em,i===andamento.length-1)).join('')+'</ol>'
+    :'<p class="ex">O andamento desta operação aparece aqui assim que houver o primeiro registro.</p>')
+  +'<h2 style="text-align:left">Pagamento da sua comissão</h2>'
+  +(pag.rotulo?'<p class="ex">'+esc(pag.rotulo)+(pag.valor_comissao!=null?' · '+brl(pag.valor_comissao):'')+'</p>':'')
+  +(trilhaPag.length
+    ?'<ol class="ck">'+trilhaPag.map((c,i)=>item(c.rotulo||c.estado,c.data,i===trilhaPag.length-1)).join('')+'</ol>'
+    :'')
+  +(podeAnexar
+    ?'<div class="lk"><h2>Anexar nota fiscal</h2><p class="ex">Você está apto à comissão. Anexe a '+esc(tipoNf)+', em PDF ou XML, até 5 MB. O pagamento é feito depois da conferência.</p>'
+     +(pag.valor_comissao!=null?'<p class="ex"><b>Valor da nota fiscal: '+brl(pag.valor_comissao)+'</b>. Gere a NFS-e exatamente nesse valor, que é a sua comissão calculada pela regra vigente.</p>':'')
+     +'<input type="file" id="nf-arquivo" accept=".pdf,.xml,application/pdf,text/xml,application/xml" style="margin-top:14px">'
+     +'<p class="err" id="nf-err" role="alert"></p>'
+     +'<button class="btn" type="button" id="nf-enviar">Enviar nota fiscal</button></div>'
+    :(pag.estado==='nf_em_conferencia'?'<p class="nota">Nota fiscal recebida, em conferência pela Souvrin.</p>':'')),false);
  $('bk').onclick=inicio;
+ const enviar=$('nf-enviar');
+ if(enviar)enviar.onclick=async()=>{
+  const arq=$('nf-arquivo').files[0];
+  if(!arq){$('nf-err').textContent='Escolha o arquivo da nota fiscal.';return}
+  if(arq.size>5*1024*1024){$('nf-err').textContent='Arquivo acima de 5 MB.';return}
+  enviar.disabled=true;$('nf-err').textContent='Enviando…';
+  try{
+   const fd=new FormData();fd.append('acao','anexar_nf');fd.append('operacao_id',caso);fd.append('arquivo',arq);
+   const r=await fetch(PAINEL,{method:'POST',headers:{'Authorization':'Bearer '+sessao},body:fd});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||!j.ok)throw new Error('falha');
+   abrir(caso,nome);
+  }catch(e){enviar.disabled=false;$('nf-err').textContent='Não conseguimos enviar agora. Confira o arquivo e tente novamente.'}
+ };
 }
 (async()=>{
  const mc=location.hash.match(/[#&]c=([^&]+)/);
