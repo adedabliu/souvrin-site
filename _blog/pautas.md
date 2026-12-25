@@ -2,6 +2,9 @@
 
 ## Fila
 
+- Sem data · artigo · imóvel com usufruto pode ser garantia: o que a matrícula precisa mostrar
+- Sem data · artigo · renda de aluguel e dividendos na análise do crédito com garantia: como comprovar
+
 - Sem data · artigo · dinheiro inteligente com estrutura: alavancagem sem euforia (desdobramento do artigo Alfredo/Lásaro/Galleria de 16/12)
 - Sem data · artigo · audiência de empresário e crédito patrimonial: o que muda na captura de demanda em 2027
 
@@ -12,6 +15,8 @@
 Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew pedir.
 
 ## Publicadas
+
+- 25/12/2026 · artigo · comprar imóvel sem vender o atual · /conteudo/comprar-outro-imovel-sem-vender-o-atual/ (cauda longa seg/qua/sex; fila da agenda já coberta, pauta nova de busca relacionada; revisão Claude Duet aprovado com ajustes e revisão independente aprovada)
 
 - 24/12/2026 · artigo · imposto de renda 2027 declarar home equity consórcio · /conteudo/imposto-de-renda-2027-declarar-home-equity-consorcio/ (pedido por Andrew em 15/12/2026 para indexar antes da temporada de declaração; movido de 23/12 para 24/12)
 - 23/12/2026 · artigo · carta contemplada para imóvel ágio conta completa · /conteudo/carta-contemplada-imovel-conta-completa-agio/ (terceiro dos três artigos autorizados por Andrew em 22/12; cron souvrin-blog-carta-contemplada-oferta-2026-12-23)
