@@ -155,16 +155,17 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
    Fica só no link (wa.me), nunca aparece na tela. Para trocar, altere WA. */
 const WA='5512991346990';
 const K=()=>A.obj==='Crédito para construção';
-const seq=()=>K()?['nome','obj','terreno','etapa','tel','orc','final']:['nome','obj','tipo','tel','valor','final'];
+const seq=()=>(K()?['nome','obj','obra','tel','orc','final']:['nome','obj','tipo','tel','valor','final']).filter(k=>!(A.pre&&k==='obj'));
 const TOT=()=>seq().length;
 const Q={
  obj:{k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Crédito para construção','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando'],tt:n=>'Prazer, '+n+'.',ex:'Para onde essa liquidez precisa trabalhar?'},
  tipo:{k:'tipo',t:'Qual imóvel seria a garantia?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)'],tt:n=>n+', qual imóvel sustenta essa estrutura?'},
  valor:{k:'valor',t:'Valor aproximado do imóvel',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa'],tt:n=>n+', qual o valor aproximado do imóvel?'},
- terreno:{k:'terreno',t:'O terreno',o:['Já tenho o terreno','Ainda vou comprar o terreno','Ainda estou avaliando'],tt:n=>n+', você já tem o terreno?'},
- etapa:{k:'etapa',t:'Etapa do projeto ou da obra',o:['Ainda no projeto','Projeto aprovado','Obra em andamento','Ainda não sei'],tt:n=>n+', em que etapa está o projeto ou a obra?'},
+ obra:{k:'terreno',t:'O terreno',o:['Já tenho o terreno','Ainda vou comprar o terreno','Ainda estou avaliando'],tt:n=>n+', você já tem o terreno?'},
  orc:{k:'orc',t:'Faixa de orçamento, lote e obra',o:['Até R$ 500 mil','De R$ 500 mil a R$ 1 milhão','De R$ 1 a 3 milhões','Acima de R$ 3 milhões','Prefiro falar na conversa'],tt:n=>n+', qual a faixa de orçamento, lote e obra?'}
 };
+const ETAPA={k:'etapa',t:'Etapa do projeto ou da obra',o:['Ainda no projeto','Projeto aprovado','Obra em andamento','Ainda não sei'],tt:n=>n+', em que etapa está o projeto ou a obra?'};
+const abaixo=()=>K()?A.orc==='Até R$ 500 mil':A.valor==='Até R$ 1 milhão';
 const A={},box=document.getElementById('q'),$=id=>document.getElementById(id);
 const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const primeiro=()=>esc((A.nome||'').trim().split(/\s+/)[0]||'');
@@ -176,9 +177,9 @@ const utm=()=>{const p=new URLSearchParams(location.search),o={utm_source:'insta
 async function registrar(){
  const perfil=A.obj==='Capital para a empresa'?'Empresa':'Pessoa física';
  const objetivo=A.obj==='Ainda estou avaliando'?'Outro':A.obj;
- const destino=A.valor==='Até R$ 1 milhão'?'shield':'souvrin';
+ const destino=abaixo()?'shield':'souvrin';
  /* construção: terreno, etapa e orçamento no lugar de imóvel e valor; o produto é derivado no servidor a partir do objetivo */
- const extras=K()?{perfil,objetivo,terreno:A.terreno,etapa_obra:A.etapa,faixa_orcamento:A.orc,canal:'instagram_bio'}:{perfil,objetivo,faixa_imovel:A.valor,tipo_imovel:A.tipo,canal:'instagram_bio',destino};
+ const extras=K()?{perfil,objetivo,terreno:A.terreno,etapa_obra:A.etapa,faixa_orcamento:A.orc,canal:'instagram_bio',destino}:{perfil,objetivo,faixa_imovel:A.valor,tipo_imovel:A.tipo,canal:'instagram_bio',destino};
  const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
   chave,website:'',nome:A.nome,telefone:A.tel,
   consentimento:{aceito:true,texto:A.consentimento,versao:'links-termos-2026-12-19'},
@@ -208,7 +209,7 @@ function nome(foco){
  const seguir=()=>{
   const nome=$('nome').value.trim();
   if(nome.length<2){$('err').textContent='Informe seu nome para continuar.';$('nome').focus();return}
-  A.nome=nome;ev('nome');step(A.obj?2:1)};
+  A.nome=nome;ev('nome');step(1)};
  $('cont').onclick=seguir;
  $('nome').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
 }
@@ -216,6 +217,7 @@ function step(i,foco=true){
  const kind=seq()[i];
  if(kind==='nome')return nome(foco);
  if(kind==='tel')return telefone(foco);
+ if(kind==='obra')return obra(i,foco);
  if(!kind||kind==='final')return final(foco);
  const ult=seq().length-2; /* última pergunta: registra no CRM ao tocar */
  tela=i;const q=Q[kind],n=primeiro();
@@ -235,6 +237,15 @@ function step(i,foco=true){
   catch(e){box.querySelectorAll('.op button').forEach(x=>x.disabled=false);
    err.textContent=e.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e toque na opção novamente.':'Não conseguimos enviar agora. Toque na opção novamente.'}
  });
+}
+function obra(i,foco){
+ /* uma tela só para terreno e etapa: mesmas duas perguntas, mesmos textos, sem texto novo */
+ tela=i;const n=primeiro(),T=Q.obra;
+ const grupo=(q,id)=>'<div class="op" id="'+id+'" role="group" aria-label="'+esc(q.t)+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>';
+ show(head(i)+'<h1>'+T.tt(n)+'</h1>'+grupo(T,'g-terr')+'<h2 class="ex" style="margin-top:26px;font-size:inherit">'+ETAPA.tt(n)+'</h2>'+grupo(ETAPA,'g-etapa'),i,foco);
+ const tenta=()=>{if(A.terreno&&A.etapa){ev('passo'+(i+1));step(i+1)}};
+ box.querySelectorAll('#g-terr button').forEach(b=>b.onclick=()=>{A.terreno=T.o[b.dataset.k];box.querySelectorAll('#g-terr button').forEach(x=>x.setAttribute('aria-pressed',x===b));tenta()});
+ box.querySelectorAll('#g-etapa button').forEach(b=>b.onclick=()=>{A.etapa=ETAPA.o[b.dataset.k];box.querySelectorAll('#g-etapa button').forEach(x=>x.setAttribute('aria-pressed',x===b));tenta()});
 }
 const i_tel=()=>seq().indexOf('tel');
 function telefone(foco){
@@ -256,14 +267,14 @@ const msg=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma con
  +'Objetivo: '+(A.obj||'-')+(K()?'\nTerreno: '+(A.terreno||'-')+'\nEtapa: '+(A.etapa||'-')+'\nOrçamento aproximado: '+(A.orc||'-'):'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-'));
 function final(foco){
  const i=seq().length-1;tela=i;abriu=false;const n=primeiro();
- if(A.valor==='Até R$ 1 milhão'){
+ if(abaixo()){
   show(head(i,'Obrigado')+'<h1>Obrigado, '+n+'.</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o seu, entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>',i,foco);
   $('bk').onclick=()=>step(i-1);return}
  show(head(i)+'<h1>'+n+', quer continuar pelo WhatsApp?</h1><p class="ex">A mensagem já vai pronta. É só enviar.</p>'
   +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>',i,foco);
  $('go').onclick=()=>{ev('whatsapp');if(!lead){lead=true;document.dispatchEvent(new Event('souvrin:lead'))}};
 }
-document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q.obj.o[b.dataset.o];ev('situacao');step(0)});
+document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q.obj.o[b.dataset.o];A.pre=true;ev('situacao');step(0)});
 document.querySelectorAll('.ln a').forEach(a=>a.onclick=()=>ev('link_'+a.dataset.ev));
 step(0,false);
 }
