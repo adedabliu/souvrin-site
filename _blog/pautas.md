@@ -17,6 +17,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 28/12/2026 · artigo · capital de giro para e-commerce · /conteudo/capital-de-giro-ecommerce-home-equity/ (texto aprovado em revisão independente em 15/12/2026; gerador aprovado por Andrew em 15/12/2026 às 11:02 America/Sao_Paulo; cron souvrin-blog-ecommerce-2026-12-28)
 - 25/12/2026 · artigo · comprar imóvel sem vender o atual · /conteudo/comprar-outro-imovel-sem-vender-o-atual/ (cauda longa seg/qua/sex; fila da agenda já coberta, pauta nova de busca relacionada; revisão Claude Duet aprovado com ajustes e revisão independente aprovada)
 
 - 24/12/2026 · artigo · imposto de renda 2027 declarar home equity consórcio · /conteudo/imposto-de-renda-2027-declarar-home-equity-consorcio/ (pedido por Andrew em 15/12/2026 para indexar antes da temporada de declaração; movido de 23/12 para 24/12)
