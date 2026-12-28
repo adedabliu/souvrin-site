@@ -2,7 +2,8 @@
 
 ## Fila
 
-- Sem data · artigo · imóvel com usufruto pode ser garantia: o que a matrícula precisa mostrar
+- 28/12/2026 · artigo · consórcio de imóveis em 2027 projeção ABAC · /conteudo/consorcio-imoveis-2027-abac/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
+- 28/12/2026 · artigo · imóvel com usufruto pode ser garantia · /conteudo/imovel-com-usufruto-pode-ser-garantia/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
 - Sem data · artigo · renda de aluguel e dividendos na análise do crédito com garantia: como comprovar
 
 - Sem data · artigo · dinheiro inteligente com estrutura: alavancagem sem euforia (desdobramento do artigo Alfredo/Lásaro/Galleria de 16/12)
@@ -16,6 +17,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 28/12/2026 · artigo · capital de giro para e-commerce · /conteudo/capital-de-giro-ecommerce-home-equity/ (texto aprovado em revisão independente em 15/12/2026 e versão exata aprovada por Andrew em 28/12/2026; gerador aprovado por Andrew em 15/12/2026 às 11:02 America/Sao_Paulo; cron souvrin-blog-ecommerce-2026-12-28)
 - 25/12/2026 · artigo · comprar imóvel sem vender o atual · /conteudo/comprar-outro-imovel-sem-vender-o-atual/ (cauda longa seg/qua/sex; fila da agenda já coberta, pauta nova de busca relacionada; revisão Claude Duet aprovado com ajustes e revisão independente aprovada)
 
 - 24/12/2026 · artigo · imposto de renda 2027 declarar home equity consórcio · /conteudo/imposto-de-renda-2027-declarar-home-equity-consorcio/ (pedido por Andrew em 15/12/2026 para indexar antes da temporada de declaração; movido de 23/12 para 24/12)
