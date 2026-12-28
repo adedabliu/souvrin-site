@@ -86,7 +86,7 @@ Nesses casos, a leitura correta não é forçar a carta. É renegociar o ágio c
 
 ## Combinada ao home equity, nunca rival
 
-Na leitura da Souvrin, carta contemplada e home equity não são rivais. Combinam-se, como explicamos no artigo sobre [home equity e consórcio como alavancagem patrimonial](/conteudo/home-equity-e-consorcio-alavancagem-patrimonial/). O [crédito com garantia de imóvel que você já tem](/emprestimo-com-garantia-de-imovel/) entrega liquidez sobre o patrimônio que já existe; a carta contemplada, verificada com critério, antecipa a aquisição do patrimônio que vem.
+Na leitura da Souvrin, carta contemplada e home equity não são rivais. Combinam-se, como explicamos no artigo sobre [home equity e consórcio como alavancagem patrimonial](/conteudo/home-equity-e-consorcio-alavancagem-patrimonial/). O crédito com garantia de imóvel entrega liquidez sobre o patrimônio que já existe; a carta contemplada, verificada com critério, antecipa a aquisição do patrimônio que vem.
 
 A combinação exige o mesmo cuidado em dobro: são duas obrigações mensais correndo ao mesmo tempo, e a renda precisa sustentar a soma das parcelas reajustadas com folga, com a reserva fora das duas operações. O mapa completo dessas frentes está em [o que a Souvrin estrutura para quem tem patrimônio e precisa de liquidez](/conteudo/o-que-a-souvrin-estrutura-liquidez-patrimonial/), e a escala das operações maiores, em [como estruturamos operações de até R$ 25 milhões com garantia imobiliária](/conteudo/operacoes-garantia-imobiliaria-ate-25-milhoes/).
 

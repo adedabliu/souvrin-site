@@ -9,7 +9,7 @@ resumo: Duas consultas gratuitas mostram contas esquecidas, dívidas e pendênci
 imagem: mesa-escritorio
 imagem_alt: Mesa de escritório organizada para conferir documentos
 ---
-O Registrato, do Banco Central, mostra de graça as contas, os empréstimos e as chaves Pix ligados ao seu CPF. A Receita Federal mostra a situação cadastral e as pendências fiscais. Vale consultar os dois antes de pedir crédito, porque a instituição também vai olhar essas informações.
+O Registrato, do Banco Central, mostra de graça as contas, as operações de crédito e as chaves Pix ligados ao seu CPF. A Receita Federal mostra a situação cadastral e as pendências fiscais. Vale consultar os dois antes de pedir crédito, porque a instituição também vai olhar essas informações.
 
 ## O que pode aparecer sem você saber
 
@@ -67,7 +67,7 @@ Chegar com as consultas feitas muda a conversa em três pontos:
 - **A explicação vem antes da dúvida.** Um atraso antigo e documentado é lido de outro jeito quando é você quem o apresenta.
 - **Sobra menos para resolver no caminho.** Corrigir um registro leva tempo, e é melhor gastar esse tempo antes de o processo começar.
 
-Se há restrição no nome, ela não encerra o assunto. Veja [como o crédito com garantia trata nome restrito](/conteudo/credito-garantia-imovel-nome-restrito/) e entenda [o que o empréstimo com garantia de imóvel exige](/emprestimo-com-garantia-de-imovel/).
+Se há restrição no nome, ela não encerra o assunto. Veja [como o crédito com garantia trata nome restrito](/conteudo/credito-garantia-imovel-nome-restrito/) e entenda [o que o crédito com garantia de imóvel exige](/emprestimo-com-garantia-de-imovel/).
 
 ## Cuidados ao consultar
 

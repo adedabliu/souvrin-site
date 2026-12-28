@@ -210,13 +210,22 @@ def com_pixel(h, r):
     return h.replace("connect-src 'self'", "connect-src 'self' https://www.facebook.com https://connect.facebook.net", 1)
 
 
-def render(head, ld, main, depth, aria=True):
+CTA_PADRAO = '#atendimento'
+CTA_OBRA = '?objetivo=construcao#atendimento'  # abre o formulário da home já em crédito para construção
+# Posts que ficam no ar, mas não aparecem como sugestão em outras páginas: o conteúdo de atração é só
+# home equity e construção, sem carta de consórcio, nome de parceiro ou limite de valor.
+FORA_DA_ATRACAO = re.compile(r'consorcio|carta-contemplada|galleria|ate-25-milhoes')
+
+
+def render(head, ld, main, depth, aria=True, cta=CTA_PADRAO):
     r = '../' * depth
     h = MOLDE.replace('{{HEAD}}', head).replace('{{LD}}', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
-    h = h.replace('{{V}}', hashlib.md5((ROOT / 'assets/site.css').read_bytes()).hexdigest()[:8]).replace('{{CSS}}', re.sub(r'\s*\n\s*', '', CSS)).replace('{{MAIN}}', main).replace('{{R}}', r)
+    h = h.replace('{{V}}', hashlib.md5((ROOT / 'assets/site.css').read_bytes()).hexdigest()[:8]).replace('{{CSS}}', re.sub(r'\s*\n\s*', '', CSS)).replace('{{MAIN}}', main).replace('{{CTA}}', cta).replace('{{R}}', r)
     if not aria:
         h = h.replace(' aria-current="page"', '', 1)
     h = re.sub(r'<!--(cookies|semcookies):ini-->(.*?)<!--\1:fim-->', lambda m: m.group(2) if (m.group(1) == 'cookies') == bool(PIXEL_ID) else '', h, flags=re.S)
+    # a nota legal sobre cartas de consórcio só acompanha páginas que tratam de consórcio
+    h = re.sub(r'<!--consorcio:ini-->(.*?)<!--consorcio:fim-->', lambda m: m.group(1) if 'consórcio' in main.lower() else '', h, flags=re.S)
     if 'instagram.com/p/' in main and 'frame-src' not in h:
         h = h.replace("connect-src 'self';", "connect-src 'self'; frame-src https://www.instagram.com;", 1)
     return com_pixel(h, r)
@@ -236,7 +245,7 @@ def head(title, desc, url, typ='website', extra=''):
 ORG = {"@type": ["FinancialService", "Organization"], "@id": SITE + "/#org", "name": "SOUVRIN Soluções Financeiras",
        "url": SITE + "/", "email": "contato@souvrin.com.br",
        "areaServed": {"@type": "Country", "name": "Brasil"}, "logo": SITE + "/assets/icon-512.png", "image": SITE + "/assets/og.png", "sameAs": ["https://www.instagram.com/souvrin.co/", "https://www.linkedin.com/company/souvrin/"],
-       "description": "Boutique de crédito patrimonial: crédito com garantia de imóvel (home equity) e cartas de consórcio contempladas para empresas e famílias."}
+       "description": "Boutique de crédito patrimonial: crédito com garantia de imóvel (home equity) e crédito para construção, para empresas e famílias."}
 
 
 def paginas():
@@ -262,7 +271,7 @@ def paginas():
             txt = lambda x: html.unescape(re.sub(r'<[^>]+>', '', x)).strip()
             ld['@graph'].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": txt(q),
                 "acceptedAnswer": {"@type": "Answer", "text": txt(r)}} for q, r in qa]})
-        page = render(h, ld, m.group(2), depth).replace(' class="on" aria-current="page"', '')
+        page = render(h, ld, m.group(2), depth, cta=meta.get('cta', CTA_PADRAO)).replace(' class="on" aria-current="page"', '')
         page = re.sub(r'<!--(soberania|processo-atual):ini-->\n(.*?)<!--\1:fim-->\n',
                       lambda x: x.group(2) if (x.group(1) == 'soberania') == SOBERANIA else '', page, flags=re.S)
         if meta.get('connect'):  # ex.: a home envia o formulário ao intake do CRM
@@ -389,8 +398,10 @@ def build():
             if not alvo.exists() and not (link.startswith('/conteudo/') and link.strip('/').split('/')[-1] in slugs):
                 avisos.append(f'{p["slug"]}: link interno quebrado {link}')
         cat_nome, cat_slug = CAT[p['categoria']]
-        rel = [q for q in posts if q is not p and q['categoria'] == p['categoria']][:3]
-        rel += [q for q in posts if q is not p and q not in rel][:3 - len(rel)]
+        cta = CTA_OBRA if p['categoria'] == 'construcao' else CTA_PADRAO
+        sugeridos = [q for q in posts if q is not p and not FORA_DA_ATRACAO.search(q['slug'])]
+        rel = [q for q in sugeridos if q['categoria'] == p['categoria']][:3]
+        rel += [q for q in sugeridos if q not in rel][:3 - len(rel)]
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "BlogPosting", "@id": url + "#post", "headline": p['titulo'], "description": p['descricao'],
              "datePublished": str(p['data']), "dateModified": str(p['atualizado']), "inLanguage": "pt-BR",
@@ -423,7 +434,7 @@ def build():
   </div>
   <div class="util" data-conteudo-metrica="{p['slug']}"><p>Este conteúdo foi útil?</p><button type="button" aria-pressed="false">Útil</button></div>
   <div class="box"><h2>Quer ver a conta do seu caso?</h2><p>Um consultor da Souvrin responde pelo WhatsApp com as opções e o custo total, antes de qualquer assinatura.</p>
-   <div class="row" style="margin-top:18px"><a class="btn cta" href="../../#atendimento">Agendar minha conversa reservada</a>{cta_prod}</div></div>
+   <div class="row" style="margin-top:18px"><a class="btn cta" href="../../{cta}">Agendar minha conversa reservada</a>{cta_prod}</div></div>
   <p class="disc">Publicado em {data_br(p['data'])}{upd}. Conteúdo informativo. Taxas, prazos e limites são referências e dependem da análise de crédito e das regras de cada instituição. A Souvrin não é instituição financeira: atua na consultoria e intermediação de operações de instituições parceiras.</p>
  </article></div>
  <div class="band" style="padding-top:0"><div class="wrap">
@@ -433,7 +444,7 @@ def build():
         extra = f'\n<meta property="article:published_time" content="{p["data"]}"><meta property="article:modified_time" content="{p["atualizado"]}">'
         d = OUT / p['slug']
         d.mkdir(parents=True, exist_ok=True)
-        page = render(head(title, p['descricao'], url, 'article', extra), ld, main, 2, aria=False)
+        page = render(head(title, p['descricao'], url, 'article', extra), ld, main, 2, aria=False, cta=cta)
         page = page.replace("connect-src 'self'", METRICA_FONTES, 1)
         page = page.replace('</body>', '<script src="../../assets/conteudo-metrica.js" defer></script></body>', 1)
         (d / 'index.html').write_text(page)
@@ -490,14 +501,14 @@ def build():
     guias = ''.join(f'- [{p["titulo"]}]({SITE}/conteudo/{p["slug"]}/): {p.get("resumo") or p["descricao"]}\n' for p in posts)
     (ROOT / 'llms.txt').write_text(
         '# SOUVRIN Soluções Financeiras\n\n'
-        '> Boutique de crédito patrimonial em São Paulo: crédito com garantia de imóvel (home equity) e cartas de consórcio '
-        'contempladas para empresas e famílias. A Souvrin atua na originação; a análise, a concessão e a cobrança do crédito '
+        '> Boutique de crédito patrimonial em São Paulo: crédito com garantia de imóvel (home equity) e crédito para '
+        'construção, para empresas e famílias. A Souvrin atua na originação; a análise, a concessão e a cobrança do crédito '
         'são da instituição financeira.\n\n'
         'Os guias abaixo são escritos pela Equipe Souvrin, com data de publicação e de atualização em cada página. '
         'Taxas, prazos e limites citados são referências e dependem da análise de cada instituição.\n\n'
         f'## Páginas\n\n- [Início]({SITE}/): o que a Souvrin faz e como conduz cada operação\n'
-        f'- [Empréstimo com garantia de imóvel]({SITE}/emprestimo-com-garantia-de-imovel/): guia completo do home equity\n'
-        f'- [Empréstimo com garantia de imóvel em São Paulo]({SITE}/emprestimo-com-garantia-de-imovel-sao-paulo/): cartório, IPTU e avaliação na capital\n'
+        f'- [Crédito com garantia de imóvel]({SITE}/emprestimo-com-garantia-de-imovel/): guia completo do home equity\n'
+        f'- [Crédito com garantia de imóvel em São Paulo]({SITE}/emprestimo-com-garantia-de-imovel-sao-paulo/): cartório, IPTU e avaliação na capital\n'
         f'- [Crédito para construção]({SITE}/construcao/): lote e obra, apoio à produção e o que não entra\n'
         f'- [Simulador]({SITE}/simulador/): simulação prévia de parcela, sem valor de proposta\n'
         f'- [Política de Privacidade]({SITE}/privacidade/)\n\n'

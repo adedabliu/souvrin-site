@@ -13,12 +13,12 @@ Sim, você continua morando no imóvel dado em garantia e pode alugá-lo. Na ali
 
 ## O que muda quando o imóvel vira garantia
 
-O patrimônio que você construiu pode gerar liquidez sem ser vendido. No [empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), a propriedade é dividida em dois papéis durante o contrato:
+O patrimônio que você construiu pode gerar liquidez sem ser vendido. No [crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), a propriedade é dividida em dois papéis durante o contrato:
 
 - **você** fica com a posse direta: mora, usa, aluga e cuida;
 - **o credor** fica com a propriedade fiduciária, registrada na matrícula, só como garantia.
 
-É o que prevê o artigo 23 da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). O artigo 24 completa: o contrato deve assegurar ao devedor a livre utilização do imóvel, por sua conta e risco, exceto em caso de inadimplência.
+É o que prevê o artigo 23 da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). O artigo 24 completa: o contrato deve assegurar ao devedor a livre utilização do imóvel, por sua conta e risco, enquanto o contrato estiver em dia.
 
 Com a posse vêm as contas. IPTU e condomínio continuam sendo seus.
 
@@ -38,7 +38,7 @@ Com a posse vêm as contas. IPTU e condomínio continuam sendo seus.
 
 Aqui mora o detalhe que quase ninguém conta. O artigo 37-B da mesma lei diz que a locação por prazo superior a um ano, contratada ou prorrogada sem concordância escrita do credor, não produz efeito perante ele.
 
-O contrato entre você e o inquilino existe. Mas, se um dia o credor precisar assumir o imóvel, ele não é obrigado a respeitar aquele prazo. Quem aluga de boa-fé pode ter de sair antes do combinado.
+O contrato entre você e o inquilino existe, mas o credor não é obrigado a reconhecer aquele prazo. Para quem aluga de boa-fé, isso é uma insegurança que dá para evitar.
 
 A solução é simples: **peça a concordância por escrito antes de assinar uma locação longa** e guarde o documento junto do contrato. Vale o mesmo para a renovação.
 
@@ -61,7 +61,7 @@ O que não funciona é o acordo informal, o chamado contrato de gaveta. O compra
 
 ## Onde está o limite
 
-A livre utilização vale enquanto o contrato é cumprido. O imóvel responde pela dívida até a quitação e, se a inadimplência persistir depois da intimação, a propriedade passa ao credor e segue para leilão. Explicamos cada passo em [o que acontece se as parcelas atrasarem](/conteudo/execucao-garantia-imovel-inadimplencia/).
+A livre utilização vale enquanto o contrato é cumprido, e o imóvel responde pela dívida até a quitação. O que a lei prevê para atraso está em um [guia próprio](/conteudo/execucao-garantia-imovel-inadimplencia/).
 
 Por isso, manter o imóvel em uso depende menos da garantia e mais da parcela. Dimensione o crédito pelo mês mais fraco da sua renda e deixe uma reserva fora da operação, em vez de usar todo o valor que o imóvel permitiria.
 
