@@ -16,6 +16,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 30/12/2026 (previsto) · artigo · financiamento para construir a própria casa · /conteudo/financiamento-para-construir-lote-e-obra/ (lote de SEO de 27/12; aguarda aprovação do Andrew)
 - 25/12/2026 · artigo · comprar imóvel sem vender o atual · /conteudo/comprar-outro-imovel-sem-vender-o-atual/ (cauda longa seg/qua/sex; fila da agenda já coberta, pauta nova de busca relacionada; revisão Claude Duet aprovado com ajustes e revisão independente aprovada)
 
 - 24/12/2026 · artigo · imposto de renda 2027 declarar home equity consórcio · /conteudo/imposto-de-renda-2027-declarar-home-equity-consorcio/ (pedido por Andrew em 15/12/2026 para indexar antes da temporada de declaração; movido de 23/12 para 24/12)
