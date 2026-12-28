@@ -102,6 +102,19 @@ for (const [nome, vp] of [['mobile', { width: 390, height: 844 }], ['desktop', {
     await ctx.close()
   }
 }
+// regra única: home, bio e indicador usam a mesma definição (assets/regra-destino.js), sem cópia do corte nos HTML
+{
+  const regra = (e) => ({ obraBaixo: e.destino({ objetivo: e.OBRA, faixa_orcamento: 'Até R$ 500 mil' }), obraAlto: e.destino({ objetivo: e.OBRA, faixa_orcamento: 'De R$ 1 a 3 milhões' }), heBaixo: e.destino({ objetivo: 'Capital para a empresa', faixa_imovel: 'Abaixo de R$ 1 milhão' }), heAlto: e.destino({ objetivo: 'Capital para a empresa', faixa_imovel: 'De R$ 1 a 2 milhões' }) })
+  for (const url of ['/', '/links/', '/i/?c=' + 'x'.repeat(43) + '&p=obra']) {
+    const { ctx, page } = await nova({ width: 390, height: 844 }); await page.goto(BASE + url, { waitUntil: 'load' })
+    const r = await page.evaluate(`(${regra.toString()})(window.SouvrinRegra)`)
+    ok(r.obraBaixo === 'shield' && r.obraAlto === 'souvrin' && r.heBaixo === 'shield' && r.heAlto === 'souvrin', `regra única em ${url}: ${JSON.stringify(r)}`)
+    await ctx.close()
+  }
+  const fs = await import('node:fs')
+  for (const f of ['_blog/paginas/index.html', 'links/index.html', 'i/index.html'])
+    ok(!/===\s*'Até R\$ 500 mil'/.test(fs.readFileSync(f, 'utf8')), `${f}: corte duplicado fora de assets/regra-destino.js`)
+}
 await browser.close()
 console.log(falhas.length ? 'FALHAS:\n' + falhas.join('\n') : 'TUDO OK')
 process.exit(falhas.length ? 1 : 0)

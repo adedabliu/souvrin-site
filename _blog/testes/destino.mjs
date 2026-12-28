@@ -8,8 +8,8 @@ const posts = fs.readdirSync('_blog/posts').filter((f) => f.slice(0, 10) >= '202
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] })
 const falhas = []; let n = 0
 const ok = (c, m) => { n++; if (!c) falhas.push(m) }
-// o que o servidor em produção faz com a faixa (intake-site v6): só ela decide o destino
-const servidor = (e) => e.faixa_imovel ? (['Até R$ 1 milhão', 'Abaixo de R$ 1 milhão'].includes(e.faixa_imovel) ? 'shield' : 'souvrin') : 'sem destino'
+// o que o servidor faz com a faixa: imóvel abaixo de R$ 1 milhão ou orçamento de construção até R$ 500 mil vão para a Shield
+const servidor = (e) => e.faixa_orcamento ? (e.faixa_orcamento === 'Até R$ 500 mil' ? 'shield' : 'souvrin') : e.faixa_imovel ? (['Até R$ 1 milhão', 'Abaixo de R$ 1 milhão'].includes(e.faixa_imovel) ? 'shield' : 'souvrin') : 'sem destino'
 async function nova(vp) {
   const ctx = await browser.newContext({ viewport: vp, reducedMotion: 'reduce' }), page = await ctx.newPage(), envios = [], erros = []
   await page.route('**/*', (r) => {
@@ -57,13 +57,13 @@ for (const [tela, vp] of [['celular', { width: 390, height: 844 }], ['desktop', 
   }
   // formulário da home
   const enviar = async (page) => { await page.fill('#s-nome', 'Lead Fictício'); await page.fill('#s-tel', '(12) 97777-2222'); await page.fill('#s-cid', 'São Paulo/SP'); await page.click('#f-sim button[type=submit]') }
-  const casos = [['link', null, 'souvrin'], ...['De R$ 1 a 2 milhões', 'Abaixo de R$ 1 milhão'].flatMap((f) => [['manual', f, 'souvrin'], ['he', f, f.startsWith('Abaixo') ? 'shield' : 'souvrin']])]
+  const casos = [['link', null, 'souvrin'], ...['De R$ 1 a 3 milhões', 'Até R$ 500 mil'].map((f) => ['obra', f, f.startsWith('Até') ? 'shield' : 'souvrin']), ...['De R$ 1 a 2 milhões', 'Abaixo de R$ 1 milhão'].map((f) => ['he', f, f.startsWith('Abaixo') ? 'shield' : 'souvrin'])]
   for (const [modo, faixa, destino] of casos) {
     const { ctx, page, envios } = await nova(vp), id = `${tela} home ${modo}/${faixa}`
     await page.goto(BASE + (modo === 'link' ? '/?objetivo=construcao#atendimento' : '/#atendimento'), { waitUntil: 'load' })
-    if (faixa) await page.selectOption('#s-imo', faixa) // no modo manual a faixa baixa é escolhida ANTES de trocar para construção
-    if (modo === 'manual') await page.selectOption('#s-obj', 'Crédito para construção')
-    ok(await page.isVisible('#s-imo') === (modo === 'he'), `${id}: campo do valor do imóvel`)
+    if (modo === 'he') await page.selectOption('#s-imo', faixa)
+    if (modo === 'obra') { await page.selectOption('#s-obj', 'Crédito para construção'); await page.selectOption('#s-orc', faixa) }
+    ok(await page.isVisible('#s-imo') === (modo === 'he') && await page.isVisible('#s-orc') === (modo !== 'he'), `${id}: campos do formulário`)
     await enviar(page); ok(!envios.length && (await page.textContent('#s-err')).includes('autorização'), `${id}: enviou sem consentimento`)
     if (OUT && modo === 'link') await page.locator('#atendimento').screenshot({ path: `${OUT}/form-construcao-${tela}.png` })
     await page.check('#s-ok'); await page.click('#f-sim button[type=submit]'); await page.waitForSelector('#s-res h3')
@@ -71,11 +71,11 @@ for (const [tela, vp] of [['celular', { width: 390, height: 844 }], ['desktop', 
     ok(envios.length === 1 && e.destino === destino, `${id}: destino ${JSON.stringify(e)}`)
     ok(txt.includes('Shield') === (destino === 'shield') && !!(await page.$('#wa-depois')) === (destino === 'souvrin'), `${id}: tela final`)
     if (modo === 'he') ok(e.faixa_imovel === faixa && servidor(e) === destino && !envios[0].pagina.includes('objetivo'), `${id}: home equity mudou`)
-    else ok(!('faixa_imovel' in e) && servidor(e) !== 'shield' && e.objetivo === 'Crédito para construção' && envios[0].pagina.endsWith('/?objetivo=construcao'), `${id}: servidor mandaria para a Shield ${JSON.stringify(envios[0])}`)
+    else ok(!('faixa_imovel' in e) && servidor(e) === destino && e.objetivo === 'Crédito para construção' && envios[0].pagina.endsWith('/?objetivo=construcao'), `${id}: destino da construção ${JSON.stringify(envios[0])}`)
     if (OUT && modo === 'link') await page.locator('#atendimento').screenshot({ path: `${OUT}/form-construcao-enviado-${tela}.png` })
     await ctx.close()
   }
-  // trilha do indicador: nenhuma faixa de obra cai na Shield; home equity continua igual
+  // trilha do indicador: construção até R$ 500 mil vai para a Shield (regra única); home equity continua igual
   for (const [p, faixas] of [['obra', ['Até R$ 500 mil', 'De R$ 500 mil a R$ 1 milhão', 'De R$ 1 a 3 milhões', 'Acima de R$ 3 milhões', 'Prefiro falar na conversa']], ['he', ['Até R$ 1 milhão', 'De R$ 1 a 3 milhões']]]) for (const faixa of faixas) {
     const { ctx, page, envios } = await nova(vp), id = `${tela} indicador ${p}/${faixa}`
     await page.goto(`${BASE}/i/?c=${'x'.repeat(43)}&p=${p}`, { waitUntil: 'load' })
@@ -83,7 +83,7 @@ for (const [tela, vp] of [['celular', { width: 390, height: 844 }], ['desktop', 
     for (let k = 0; k < 2; k++) await page.locator('.op button').first().click()
     await page.fill('#cidade', 'São Paulo/SP'); await page.click('#cont')
     await page.fill('#tel', '(12) 97777-2222'); await page.check('#okc'); await page.click('#cont')
-    await page.click(`.op button:has-text("${faixa}")`); const shield = p === 'he' && faixa === 'Até R$ 1 milhão'
+    await page.click(`.op button:has-text("${faixa}")`); const shield = (p === 'he' && faixa === 'Até R$ 1 milhão') || (p === 'obra' && faixa === 'Até R$ 500 mil')
     await page.waitForSelector(shield ? 'h1:has-text("Obrigado")' : '#go')
     const corpo = await page.textContent('body main, body'); ok(envios.length === 1 && (await page.locator('.ex').first().textContent()).includes('Shield') === shield, `${id}: tela final`)
     if (OUT && p === 'obra' && faixa === 'Até R$ 500 mil') await page.screenshot({ path: `${OUT}/indicador-obra-faixa-baixa-${tela}.png` })

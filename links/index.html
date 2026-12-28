@@ -149,6 +149,7 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
  <p class="lg">© SOUVRIN · <a href="https://www.instagram.com/souvrin.co/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/souvrin/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/privacidade/">Política de privacidade</a></p>
 </main>
 
+<script src="../assets/regra-destino.js"></script>
 <script>
 {
 /* Destino do WhatsApp: o mesmo já configurado nesta página antes da revisão.
@@ -165,7 +166,7 @@ const Q={
  orc:{k:'orc',t:'Faixa de orçamento, lote e obra',o:['Até R$ 500 mil','De R$ 500 mil a R$ 1 milhão','De R$ 1 a 3 milhões','Acima de R$ 3 milhões','Prefiro falar na conversa'],tt:n=>n+', qual a faixa de orçamento, lote e obra?'}
 };
 const ETAPA={k:'etapa',t:'Etapa do projeto ou da obra',o:['Ainda no projeto','Projeto aprovado','Obra em andamento','Ainda não sei'],tt:n=>n+', em que etapa está o projeto ou a obra?'};
-const abaixo=()=>K()?A.orc==='Até R$ 500 mil':A.valor==='Até R$ 1 milhão';
+const abaixo=()=>window.SouvrinRegra.destino(K()?{objetivo:window.SouvrinRegra.OBRA,faixa_orcamento:A.orc}:{objetivo:A.obj,faixa_imovel:A.valor})==='shield'; /* regra única: assets/regra-destino.js */
 const A={},box=document.getElementById('q'),$=id=>document.getElementById(id);
 const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const primeiro=()=>esc((A.nome||'').trim().split(/\s+/)[0]||'');
