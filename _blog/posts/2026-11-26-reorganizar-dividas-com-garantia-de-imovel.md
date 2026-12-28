@@ -93,6 +93,8 @@ O valor liberado também depende da avaliação e costuma ficar abaixo do teto. 
 
 O processo costuma levar algumas semanas, principalmente por causa da avaliação e do registro. Na Souvrin, acompanhamos cada uma dessas etapas com você, do mapa das dívidas aos termos de quitação. O passo a passo completo, com o papel de cada parte, está em [crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/), e a lista do que separar, em [documentos para crédito com garantia de imóvel](/conteudo/documentos-credito-com-garantia-de-imovel/). Se quiser avaliar o seu caso com discrição, [agende uma conversa reservada](/#atendimento).
 
+Para quem decide com imóvel na capital, o caminho está em [empréstimo com garantia de imóvel em São Paulo](/emprestimo-com-garantia-de-imovel-sao-paulo/), e o desenho geral da operação em [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Vale ler também [Capital de giro curto ou garantia de imóvel?](/conteudo/capital-de-giro-ou-garantia-de-imovel/).
+
 ## Perguntas frequentes
 
 ### Compensa dar o imóvel em garantia para sair do cartão de crédito?

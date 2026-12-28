@@ -57,6 +57,8 @@ Para quem pensa em usar o equity como passo seguinte, e não como socorro, vale 
 
 Patrimônio se constrói em décadas. A decisão de usar uma parte dele como garantia merece o mesmo respeito em 2027 que merecia em 2026. O mercado amadureceu, os números estão aí e o juro de partida é alto. Nada disso substitui a pergunta central: o objetivo justifica, a parcela cabe e o custo total está claro? Se as três respostas forem sim, a liquidez pode trabalhar a favor da família sem que o imóvel precise sair dela.
 
+Na prática paulistana, [a operação com imóvel na capital paulista](/emprestimo-com-garantia-de-imovel-sao-paulo/) detalha cartório, IPTU e avaliação; o guia geral é [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Leia ainda [Mercado imobiliário em 2027: decisão com estrutura](/conteudo/mercado-imobiliario-2027-decisao-com-estrutura/).
+
 ## Perguntas frequentes
 
 ### O que é home equity, em uma frase?

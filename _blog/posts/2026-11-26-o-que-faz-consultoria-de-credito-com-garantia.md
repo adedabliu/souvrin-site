@@ -67,6 +67,8 @@ Usamos tecnologia para organizar o atendimento e acelerar a parte operacional, c
 
 Para conhecer melhor o que fazemos, navegue pelo [conteúdo](/conteudo/) e pela seção de [dúvidas](/#duvidas).
 
+Se o imóvel fica em São Paulo, veja [home equity em São Paulo, na prática paulistana](/emprestimo-com-garantia-de-imovel-sao-paulo/); a estrutura completa está em [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). O tema se conecta com [Home equity em 2027: liquidez sem vender o imóvel](/conteudo/home-equity-brasil-2026-crescimento/).
+
 ## Perguntas frequentes
 
 ### Uma consultoria de crédito é a mesma coisa que um banco?

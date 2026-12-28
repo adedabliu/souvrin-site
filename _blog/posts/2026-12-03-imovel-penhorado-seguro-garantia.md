@@ -56,6 +56,8 @@ Se o imóvel for liberado e a operação avançar, o bem, em geral, será dado e
 
 Na Souvrin, lemos a matrícula e alinhamos com o seu advogado antes de qualquer passo. [Agende uma conversa reservada](/#atendimento).
 
+Quem quer a visão completa encontra em [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Home equity com casa ou terreno em condomínio](/conteudo/home-equity-casa-terreno-condominio/).
+
 ## Perguntas frequentes
 
 ### Fiança bancária também serve?

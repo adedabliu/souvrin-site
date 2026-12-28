@@ -58,6 +58,8 @@ A Souvrin acompanha a emissão e ajuda a esclarecer as condições, mas o contra
 
 **Etapa anterior:** [análise jurídica](/conteudo/esteira-analise-juridica/). **Próxima etapa:** [prazo do cartório para registro](/conteudo/esteira-registro-em-cartorio/).
 
+O contexto inteiro da operação está em [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Liberação dos recursos no home equity: o que vem](/conteudo/esteira-liberacao-dos-recursos/).
+
 ## Perguntas frequentes
 
 ### Posso desistir depois de receber o contrato?

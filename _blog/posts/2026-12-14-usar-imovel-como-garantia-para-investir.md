@@ -8,11 +8,11 @@ palavra_chave: usar imóvel como garantia para investir
 resumo: Com o mercado paulistano aquecido em lançamentos, proprietários avaliam usar o equity do imóvel para o próximo passo sem vender nem esvaziar o caixa.
 imagem: rua-arborizada
 imagem_alt: Rua arborizada com edifícios residenciais de alto padrão
-rascunho: sim
+rascunho: nao
 ---
 Usar imóvel como garantia para investir é estruturar liquidez sobre parte do patrimônio, sem vender um bem valorizado nem esvaziar a reserva. Faz sentido quando o investimento tem destino claro, como outro imóvel, uma reforma relevante ou capital para o negócio, e quando o custo dessa liquidez cabe no plano.
 
-O pano de fundo é um mercado ativo. A cidade de São Paulo registrou 65.210 lançamentos residenciais no primeiro semestre de 2026, alta de 6,6% sobre o mesmo período de 2025, segundo levantamento do Secovi-SP. O volume é puxado sobretudo pelo Minha Casa, Minha Vida, que respondeu por 71,8% dos lançamentos.
+O pano de fundo é um mercado ativo. A cidade de São Paulo registrou 65.210 lançamentos residenciais no primeiro semestre de 2026, alta de 6,6% sobre o mesmo período de 2025, segundo [levantamento do Secovi-SP](https://portalgmi.com.br/noticias/minha-casa-minha-vida-concentra-706-das-vendas-de-imoveis-novos-em-sao-paulo). O volume é puxado sobretudo pelo Minha Casa, Minha Vida, que respondeu por 71,8% dos lançamentos.
 
 ## Preservar caixa é uma decisão, não um acaso
 
@@ -34,13 +34,19 @@ Reformas de alto padrão bem planejadas protegem e podem valorizar o ativo. Fina
 
 Empresas saudáveis às vezes precisam de fôlego para crescer, não para sobreviver. Prazo longo e parcela previsível mudam a qualidade dessa decisão, desde que o retorno esperado seja tratado com conservadorismo, nunca como certeza.
 
+### A conta que separa investimento de aposta
+
+Antes de assinar, três perguntas protegem a decisão. O retorno esperado foi calculado com premissas conservadoras, sem depender do melhor cenário? O prazo do investimento é compatível com o prazo da operação, ou o caixa pode ser exigido antes de a garantia ser baixada? E a parcela cabe no orçamento mesmo se o retorno atrasar alguns anos? Se uma resposta for não, o desenho precisa ser revisto — não porque a estrutura seja ruim, mas porque ela foi pensada para um objetivo diferente do seu.
+
 Em todos os casos, a régua é a mesma: custo efetivo total, parcela sustentável e objetivo definido antes da assinatura. A Souvrin origina e estrutura essa análise com discrição. Não prometemos aprovação, taxa ou retorno, e a concessão é sempre da instituição financeira. Se a base da modalidade ainda não está clara, comece pelo guia [o que é home equity](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/).
 
 ## O risco que precisa estar na mesa
 
 Garantia real exige respeito. Em caso de inadimplência, a dívida pode levar à execução da garantia, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). Investimento nenhum, por mais promissor que pareça, justifica uma parcela que o orçamento não sustenta sem o retorno esperado. A estrutura correta sobrevive mesmo se o plano atrasar.
 
-Também vale comparar caminhos. Para alguns objetivos, o consórcio pode fazer mais sentido, como mostramos no comparativo entre [home equity e consórcio](/conteudo/home-equity-ou-consorcio-qual-vale-a-pena/). E o crescimento recente da modalidade, detalhado em [home equity no Brasil em 2026](/conteudo/home-equity-brasil-2026-crescimento/), mostra que essa conta passou a fazer parte do repertório de quem tem patrimônio.
+Também vale comparar caminhos. Se o objetivo é adquirir um imóvel, [simular o financiamento além da parcela](/conteudo/simular-financiamento-imobiliario-alem-da-parcela/) mostra as linhas da conta antes da decisão. E o crescimento recente da modalidade, detalhado em [home equity no Brasil em 2026](/conteudo/home-equity-brasil-2026-crescimento/), mostra que essa conta passou a fazer parte do repertório de quem tem patrimônio.
+
+Na prática paulistana, [crédito com garantia de imóvel na capital](/emprestimo-com-garantia-de-imovel-sao-paulo/) detalha cartório, IPTU e avaliação; o guia geral é [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Leia ainda [Home equity e consórcio: alavancagem com estrutura](/conteudo/home-equity-e-consorcio-alavancagem-patrimonial/).
 
 ## Perguntas frequentes
 

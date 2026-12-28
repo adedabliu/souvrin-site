@@ -86,6 +86,8 @@ Oferecer o imóvel em garantia é uma decisão séria. Se as parcelas deixarem d
 
 Para uma primeira estimativa, use o [simulador](/#simulador).
 
+Quem quer a visão completa encontra em [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Contrato do home equity: conferência e assinatura](/conteudo/esteira-contrato-e-assinatura/).
+
 ## Perguntas frequentes
 
 ### Quanto tempo leva a esteira inteira?

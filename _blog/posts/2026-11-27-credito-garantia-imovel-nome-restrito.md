@@ -69,6 +69,8 @@ Quem está com o nome restrito é alvo frequente de ofertas fraudulentas. A regr
 
 A Souvrin é consultoria e intermediação, não instituição financeira, e não aprova crédito. Para uma estimativa inicial, use o [simulador](/#simulador).
 
+Quem quer a visão completa encontra em [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Hipoteca ou alienação fiduciária: o que muda?](/conteudo/hipoteca-ou-alienacao-fiduciaria/).
+
 ## Perguntas frequentes
 
 ### Quem está negativado consegue crédito com garantia de imóvel?

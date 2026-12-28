@@ -115,6 +115,8 @@ Por isso, a recomendação mais prudente é planejar a operação pela parte de 
 
 Na Souvrin, ajudamos você a estimar essa faixa antes da vistoria, mas o laudo oficial é sempre da instituição financeira e do avaliador credenciado por ela. Para uma primeira referência com base no seu caso, use o [simulador](/#simulador).
 
+Quem quer a visão completa encontra em [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [CET: o que olhar além da taxa de juros](/conteudo/cet-o-que-olhar-alem-da-taxa/).
+
 ## Perguntas frequentes
 
 ### Quem faz a avaliação do imóvel em um empréstimo com garantia?

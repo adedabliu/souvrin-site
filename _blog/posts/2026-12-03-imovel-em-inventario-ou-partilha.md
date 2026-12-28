@@ -54,6 +54,8 @@ Este conteúdo é informativo e não substitui a análise de um advogado. E vale
 
 Na Souvrin, começamos pela matrícula, antes de pedir qualquer outro documento. [Agende uma conversa reservada](/#atendimento).
 
+Este ponto faz parte de um desenho maior: [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Imóvel penhorado: o seguro garantia libera?](/conteudo/imovel-penhorado-seguro-garantia/).
+
 ## Perguntas frequentes
 
 ### Posso pegar crédito para pagar o inventário usando o próprio imóvel herdado?

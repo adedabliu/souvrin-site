@@ -63,6 +63,8 @@ Em qualquer das duas, vale saber como [amortizar e encurtar o contrato](/conteud
 
 Na Souvrin, colocamos as propostas lado a lado, com as premissas escritas, antes de qualquer decisão. [Agende uma conversa reservada](/#atendimento).
 
+Este ponto faz parte de um desenho maior: [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Price ou SAC: qual sistema faz sentido?](/conteudo/price-ou-sac/).
+
 ## Perguntas frequentes
 
 ### A prefixada é sempre mais cara?

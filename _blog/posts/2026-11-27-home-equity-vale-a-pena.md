@@ -80,6 +80,8 @@ Há situações em que a recomendação é clara: não fazer, ou pelo menos não
 
 Nesses casos, dizemos isso na primeira conversa. Uma operação que não deveria existir não melhora com uma boa taxa.
 
+Na prática paulistana, [empréstimo com garantia de imóvel em São Paulo](/emprestimo-com-garantia-de-imovel-sao-paulo/) detalha cartório, IPTU e avaliação; o guia geral é [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/). Leia ainda [Negociar só com o gerente pode custar caro](/conteudo/negociar-so-com-o-gerente/).
+
 ## Perguntas frequentes
 
 ### Home equity é mais barato que empréstimo pessoal?

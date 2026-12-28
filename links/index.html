@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gfzqczskhmdxdbfqowhk.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SOUVRIN | Atendimento reservado</title>
 <meta name="description" content="Agende uma conversa reservada com a Souvrin, boutique de crédito patrimonial para empresas e famílias.">
@@ -13,7 +13,15 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="SOUVRIN">
 <meta property="og:title" content="SOUVRIN | Atendimento reservado"><meta property="og:description" content="Soberania sobre o seu patrimônio. Agende uma conversa reservada."><meta property="og:url" content="https://www.souvrin.com.br/links/">
 <meta property="og:image" content="https://www.souvrin.com.br/assets/og.png">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=20261219" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png?v=20261219">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=20261219">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=20261219">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261219">
+<link rel="manifest" href="/links/manifest.webmanifest?v=20261219">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SOUVRIN">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -25,8 +33,8 @@ body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:var(--ala
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:12px}
 .w{max-width:480px;margin:0 auto;padding:0 20px}
-.top{background:var(--navy);color:#fff;text-align:center;padding:32px 0 60px;border-radius:0 0 28px 28px}
-.av{width:76px;height:76px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 19px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
+.top{background:var(--navy);color:#fff;text-align:center;padding:24px 0 52px;border-radius:0 0 28px 28px}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto;background:var(--navy2);border:1px solid rgba(201,169,106,.45);display:grid;place-items:center;font:400 19px/1 Jost,sans-serif;letter-spacing:.32em;padding-left:.32em;color:#fff}
 .nm{margin-top:14px;font:400 15px Jost,sans-serif;letter-spacing:.42em;padding-left:.42em}
 .tg{margin-top:10px;font:400 21px/1.25 Jost,sans-serif;color:#fff}
 .tg em{font-style:normal;color:var(--ouro)}
@@ -71,6 +79,7 @@ a{color:inherit;text-decoration:none}
 .btn svg{flex:none}
 .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:10px}
 .btn.alt[aria-disabled=true]{background:#EEEBE5;border:1.5px dashed #B9B2A4;color:#5A6678;cursor:not-allowed}
+.fld{display:grid;gap:12px;margin-top:18px}.fld label{font-weight:700;font-size:14px}.fld input[type=text],.fld input[type=tel]{width:100%;min-height:52px;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:400 16px Manrope,sans-serif;color:var(--navy);background:#fff}.okc{display:flex;gap:10px;align-items:flex-start;font-weight:500!important;line-height:1.45}.okc input{width:20px;height:20px;flex:none;margin-top:2px}.okc a{text-decoration:underline}
 .err{color:var(--erro);font-size:14.5px;font-weight:600;margin-top:8px;display:flex;gap:8px;align-items:flex-start}
 .err:empty{display:none}
 .err:before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--erro);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:1px}
@@ -115,7 +124,7 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
  <section class="card qz" id="agendar" aria-label="Agendar conversa reservada">
   <div id="q"></div>
  </section>
- <p class="nota" id="nota">O site não guarda suas respostas: elas só seguem para a Souvrin se você enviar a mensagem no WhatsApp. A Souvrin não é instituição financeira; faz consultoria e intermediação de operações de instituições parceiras, sujeitas a análise de crédito e avaliação do imóvel. <a href="/privacidade/">Privacidade</a></p>
+ <p class="nota" id="nota">A Souvrin não é instituição financeira; faz consultoria e intermediação de operações de instituições parceiras, sujeitas a análise de crédito e avaliação do imóvel. <a href="/privacidade/">Privacidade</a></p>
 
  <h2>Momentos em que ajudamos</h2>
  <p class="ld">Escolha o seu e comece por ele.</p>
@@ -136,7 +145,7 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
  </nav>
 
  <p class="tr">ATENDIMENTO INDIVIDUAL · SEM CALL CENTER</p>
- <p class="lg">© SOUVRIN · <a href="/privacidade/">Política de privacidade</a></p>
+ <p class="lg">© SOUVRIN · <a href="https://www.instagram.com/souvrin.co/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/souvrin/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/privacidade/">Política de privacidade</a></p>
 </main>
 
 <script>
@@ -144,16 +153,31 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
 /* Destino do WhatsApp: o mesmo já configurado nesta página antes da revisão.
    Fica só no link (wa.me), nunca aparece na tela. Para trocar, altere WA. */
 const WA='5512991346990';
-const TOT=5;
+const TOT=6;
 const Q=[
- {k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão, inventário ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
- {k:'para',t:'O atendimento é para',o:['Mim, pessoa física','Minha empresa'],two:1},
- {k:'tipo',t:'Qual imóvel seria a garantia?',ex:'Escolha o mais próximo. Os detalhes ficam para a conversa.',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)']},
- {k:'valor',t:'Valor aproximado do imóvel',why:'<b>Por que perguntamos:</b> só para dimensionar a estrutura antes da conversa. Não é compromisso nem avaliação, e você pode ajustar depois.',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
+ {k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
+ {k:'tipo',t:'Qual imóvel seria a garantia?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)']},
+ {k:'valor',t:'Valor aproximado do imóvel',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
 ];
 const A={},box=document.getElementById('q'),$=id=>document.getElementById(id);
+const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const primeiro=()=>esc((A.nome||'').trim().split(/\s+/)[0]||'');
 const ev=n=>{try{(window.dataLayer=window.dataLayer||[]).push({event:'links_'+n})}catch(e){}};
 const zap=msg=>'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+const INTAKE='https://gfzqczskhmdxdbfqowhk.supabase.co/functions/v1/intake-site';
+const chave=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+const utm=()=>{const p=new URLSearchParams(location.search),o={utm_source:'instagram',utm_medium:'bio',utm_campaign:'links'};['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{if(p.get(k))o[k]=p.get(k)});return o};
+async function registrar(){
+ const perfil=A.obj==='Capital para a empresa'?'Empresa':'Pessoa física';
+ const objetivo=A.obj==='Ainda estou avaliando'?'Outro':A.obj;
+ const destino=A.valor==='Até R$ 1 milhão'?'shield':'souvrin';
+ const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+  chave,website:'',nome:A.nome,telefone:A.tel,
+  consentimento:{aceito:true,texto:A.consentimento,versao:'links-termos-2026-12-19'},
+  pagina:location.origin+location.pathname,referrer:document.referrer||'',utm:utm(),
+  extras:{perfil,objetivo,faixa_imovel:A.valor,tipo_imovel:A.tipo,canal:'instagram_bio',destino}})});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');
+}
 const ICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
 let tela=0,abriu=false,lead=false;
 addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.op button');if(!b)return;const r=b.getBoundingClientRect();b.style.transformOrigin=(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px'},{passive:true});
@@ -167,39 +191,68 @@ function show(html,i,foco){
  if(foco){const h=box.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   const r=box.parentElement.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)box.parentElement.scrollIntoView({block:'start'})}
 }
+function nome(foco){
+ tela=0;
+ show(head(0)+'<h1>Como podemos te chamar?</h1><p class="ex">Só o primeiro nome já basta.</p>'
+  +'<div class="fld"><label>Nome<input id="nome" type="text" autocomplete="given-name" placeholder="Seu nome" value=""></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',0,foco);
+ if(A.nome)$('nome').value=A.nome;
+ const seguir=()=>{
+  const nome=$('nome').value.trim();
+  if(nome.length<2){$('err').textContent='Informe seu nome para continuar.';$('nome').focus();return}
+  A.nome=nome;ev('nome');step(A.obj?2:1)};
+ $('cont').onclick=seguir;
+ $('nome').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
+}
 function step(i,foco=true){
- if(i>=Q.length)return final(foco);
- tela=i;const q=Q[i];
- show(head(i)+(i==0?'<h1>Agende uma conversa reservada</h1><p class="ex">Quatro perguntas rápidas. No fim, você revisa a mensagem e decide se envia pelo WhatsApp.</p><p class="qt" id="qt">'+q.t+'</p>':'<h1>'+q.t+'</h1>'+(q.ex?'<p class="ex">'+q.ex+'</p>':''))
+ if(i===0)return nome(foco);
+ if(i===3)return telefone(foco);
+ if(i>4)return final(foco);
+ tela=i;const q=i===4?Q[2]:Q[i-1],n=primeiro();
+ const titulo=i===1?'Prazer, '+n+'.':i===2?n+', qual imóvel sustenta essa estrutura?':n+', qual o valor aproximado do imóvel?';
+ const apoio=i===1?'<p class="ex">Para onde essa liquidez precisa trabalhar?</p>':q.ex?'<p class="ex">'+q.ex+'</p>':'';
+ show(head(i)+'<h1>'+titulo+'</h1>'+apoio
   +(q.why?'<p class="why">'+q.why+'</p>':'')
-  +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+q.t+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
-  +(i==0?'<p class="dir">Prefere ir direto?<a id="dir" target="_blank" rel="noopener" href="'+zap('Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.')+'">Falar no WhatsApp</a></p>':''),i,foco);
- box.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{A[q.k]=q.o[b.dataset.k];ev('passo'+(i+1));step(i+1)});
- if($('dir'))$('dir').onclick=()=>ev('direto');
+  +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+esc(q.t)+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
+  +(i===4?'<p class="err" id="err" role="alert"></p>':''),i,foco);
+ box.querySelectorAll('.op button').forEach(b=>b.onclick=async()=>{
+  A[q.k]=q.o[b.dataset.k];ev('passo'+(i+1));
+  if(i!==4){step(i+1);return}
+  // Clique no valor: grava no CRM antes de qualquer tela de WhatsApp.
+  box.querySelectorAll('.op button').forEach(x=>x.disabled=true);
+  const err=$('err');err.textContent='Enviando…';
+  try{await registrar();ev('crm_registrado');final(true)}
+  catch(e){box.querySelectorAll('.op button').forEach(x=>x.disabled=false);
+   err.textContent=e.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e toque no valor novamente.':'Não conseguimos enviar agora. Toque no valor novamente.'}
+ });
+}
+function telefone(foco){
+ tela=3;const n=primeiro();
+ show(head(3)+'<h1>'+n+', qual seu WhatsApp?</h1><p class="ex">Para te enviar a leitura.</p>'
+  +'<div class="fld"><label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
+  +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp.</span></label></div>'
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',3,foco);
+ if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
+ const seguir=()=>{
+  const tel=$('tel').value.trim(),digitos=tel.replace(/\D/g,'');
+  if(digitos.length<10||digitos.length>13){$('err').textContent='Confira o WhatsApp com DDD.';$('tel').focus();return}
+  if(!$('okc').checked){$('err').textContent='Marque a autorização para continuar.';$('okc').focus();return}
+  A.tel=tel;A.consentimento=$('okc-txt').textContent.trim();ev('telefone');step(4)};
+ $('cont').onclick=seguir;
+ $('tel').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
 }
 const msg=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.\n'
- +'Objetivo: '+(A.obj||'-')+'\nAtendimento para: '+(A.para||'-')+'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-');
+ +'Objetivo: '+(A.obj||'-')+'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-');
 function final(foco){
- tela=4;abriu=false;const i=4;
- show(head(i)+'<h1>Envie sua mensagem pelo WhatsApp</h1>'
-  +'<ol class="st" id="st"><li id="s1" class="at"><span>Toque em <b>Abrir WhatsApp</b>. A mensagem abaixo já vai escrita.</span></li><li id="s2"><span>No WhatsApp, toque em <b>enviar</b>.</span></li><li id="s3"><span>Volte aqui e toque em <b>Já enviei</b>.</span></li></ol>'
-  +'<p class="pv-l" id="pvl">Prévia da mensagem</p><div class="pv" id="pv" aria-labelledby="pvl"></div>'
-  +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>'
-  +'<button class="btn alt" type="button" id="ok" aria-disabled="true" aria-describedby="err">Já enviei</button><p class="err" id="err" role="alert"></p>'
-  +'<a class="lk" href="/simulador/" id="sim">Quer ver uma parcela estimada antes? Abrir o simulador</a>',i,foco);
- $('pv').textContent=msg();
- $('go').onclick=()=>{abriu=true;ev('whatsapp');if(!lead){lead=true;document.dispatchEvent(new Event('souvrin:lead'))}$('s1').className='ok';$('s2').className='at';$('ok').setAttribute('aria-disabled','false');$('err').textContent=''};
- $('ok').onclick=()=>{if(!abriu){$('err').textContent='Primeiro toque em Abrir WhatsApp e envie a mensagem. Depois é só voltar aqui.';$('go').focus();return}ev('concluido');pronto()};
- $('sim').onclick=()=>ev('simulador_final');
+ tela=5;abriu=false;const i=5,n=primeiro();
+ if(A.valor==='Até R$ 1 milhão'){
+  show(head(i,'Obrigado')+'<h1>Obrigado, '+n+'.</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o seu, entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>',i,foco);
+  $('bk').onclick=()=>step(4);return}
+ show(head(i)+'<h1>'+n+', quer continuar pelo WhatsApp?</h1><p class="ex">A mensagem já vai pronta. É só enviar.</p>'
+  +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>',i,foco);
+ $('go').onclick=()=>{ev('whatsapp');if(!lead){lead=true;document.dispatchEvent(new Event('souvrin:lead'))}};
 }
-function pronto(){
- tela=5;
- show(head(5,'Tudo certo')+'<h1>Obrigado. Agora é com a gente.</h1><p class="ex">Um especialista responde pelo WhatsApp para combinar o melhor horário da sua conversa reservada.</p>'
-  +'<a class="btn alt" target="_blank" rel="noopener" id="de" href="'+zap(msg())+'">'+ICO+'Não enviou? Abrir o WhatsApp de novo</a>'
-  +'<a class="btn" href="/conteudo/">Enquanto isso, ler os guias da Souvrin</a>',5,true);
- $('bk').onclick=()=>final(true);
-}
-document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q[0].o[b.dataset.o];ev('situacao');step(1)});
+document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q[0].o[b.dataset.o];ev('situacao');step(0)});
 document.querySelectorAll('.ln a').forEach(a=>a.onclick=()=>ev('link_'+a.dataset.ev));
 step(0,false);
 }

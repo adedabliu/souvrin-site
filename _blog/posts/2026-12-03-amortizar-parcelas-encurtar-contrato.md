@@ -61,6 +61,8 @@ Na quitação total de um crédito com garantia de imóvel, há ainda um passo: 
 
 Na Souvrin, tratamos a saída do contrato como parte da decisão de entrada. Se quiser olhar o seu caso com calma, [agende uma conversa reservada](/#atendimento). Antes de contratar, vale conhecer os critérios de [quando o home equity vale a pena](/conteudo/home-equity-vale-a-pena/).
 
+O contexto inteiro da operação está em [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Selic a 13,75%: o que muda para quem tem imóvel quitado](/conteudo/selic-13-75-credito-com-garantia-de-imovel/).
+
 ## Perguntas frequentes
 
 ### Posso amortizar qualquer valor?

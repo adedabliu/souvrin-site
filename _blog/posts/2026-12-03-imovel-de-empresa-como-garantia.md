@@ -67,6 +67,8 @@ Se a dívida não for paga, o imóvel pode ser consolidado em nome do credor e l
 
 Na Souvrin, conferimos poderes de assinatura e matrícula antes de levar o caso a uma instituição. [Agende uma conversa reservada](/#atendimento).
 
+O contexto inteiro da operação está em [empréstimo com garantia de imóvel, etapa por etapa](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Imóvel em inventário ou partilha pode ser garantia?](/conteudo/imovel-em-inventario-ou-partilha/).
+
 ## Perguntas frequentes
 
 ### Holding patrimonial pode dar o imóvel em garantia?

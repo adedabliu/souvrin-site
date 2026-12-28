@@ -83,6 +83,8 @@ Documentos pessoais e de renda dizem muito sobre o seu patrimônio e merecem cui
 
 Quer entender em que ponto do processo cada documento é usado? O guia [crédito com garantia de imóvel: o processo completo](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/) mostra as sete etapas. Para uma primeira estimativa, use o [simulador](/#simulador).
 
+Quem quer a visão completa encontra em [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Análise de crédito no home equity: o que é avaliado](/conteudo/esteira-analise-de-credito/).
+
 ## Perguntas frequentes
 
 ### Preciso mandar todos os documentos logo no início?

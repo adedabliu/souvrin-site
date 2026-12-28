@@ -67,7 +67,7 @@ Duas finalidades são frequentes entre donos de imóveis em condomínio.
 
 ### Construir no próprio lote
 
-Quem tem o terreno quitado pode usá-lo como garantia para levantar recursos para a obra. Aqui há uma escolha importante: o crédito com garantia libera o valor de uma vez, enquanto as linhas específicas para construção costumam liberar em etapas, conforme a obra avança e é vistoriada. A primeira dá mais autonomia; a segunda tende a casar melhor com o cronograma. Vale comparar as duas pelo CET e pelo fluxo da obra antes de decidir.
+Quem tem o terreno quitado pode usá-lo como garantia para levantar recursos para a obra. Aqui há uma escolha importante: o crédito com garantia libera o valor de uma vez, enquanto as [linhas de crédito para construção](/construcao/) costumam liberar em etapas, conforme a obra avança e é vistoriada. A primeira dá mais autonomia; a segunda tende a casar melhor com o cronograma. Vale comparar as duas pelo CET e pelo fluxo da obra antes de decidir.
 
 ### Capital para outro projeto
 
@@ -78,6 +78,8 @@ A casa em condomínio também pode garantir crédito para outra finalidade: capi
 A garantia é constituída por alienação fiduciária, prevista na [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). Até a quitação, a instituição tem a propriedade fiduciária do imóvel, e você mantém a posse e o uso. Se as parcelas não forem pagas, o credor pode consolidar a propriedade e levar o bem a leilão. Para quem dá a casa da família como garantia, essa é a primeira variável a pesar.
 
 Se o imóvel ainda tem saldo de financiamento, a conta muda; veja [empréstimo com garantia de imóvel financiado](/conteudo/emprestimo-garantia-imovel-financiado/). Para uma estimativa inicial com o seu caso, use o [simulador](/#simulador).
+
+O contexto inteiro da operação está em [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Mora no exterior? Seu imóvel pode ser garantia](/conteudo/brasileiro-no-exterior-imovel-como-garantia/).
 
 ## Perguntas frequentes
 

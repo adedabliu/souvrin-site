@@ -62,6 +62,8 @@ Em regra, não. O dinheiro só é liberado depois que a garantia é registrada n
 
 Na Souvrin, essa verificação faz parte do diagnóstico, antes de o caso chegar a qualquer instituição: é a etapa que evita descobrir o problema só no laudo. A lista completa do que é pedido sobre o imóvel está em [documentos para crédito com garantia de imóvel](/conteudo/documentos-credito-com-garantia-de-imovel/). Uma boa prática é comparar três documentos antes de pedir qualquer proposta: a matrícula atualizada, o carnê do IPTU e o imóvel como ele realmente está. Se houver diferença de área, você sabe de antemão se compensa regularizar primeiro. Quando quiser medir o potencial do seu bem já considerando esse ajuste, use o [simulador](/#simulador). Se o objetivo for reorganizar compromissos financeiros, veja também [como reorganizar dívidas com garantia de imóvel](/conteudo/reorganizar-dividas-com-garantia-de-imovel/).
 
+Quem quer a visão completa encontra em [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Imóvel em nome de empresa como garantia](/conteudo/imovel-de-empresa-como-garantia/).
+
 ## Perguntas frequentes
 
 ### Como descubro se a minha obra consta na matrícula?

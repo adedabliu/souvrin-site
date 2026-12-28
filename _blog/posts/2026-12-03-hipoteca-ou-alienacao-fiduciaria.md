@@ -66,6 +66,8 @@ Um imóvel em alienação fiduciária para um financiamento não está livre. Um
 
 Este conteúdo é informativo e não substitui análise jurídica. Na Souvrin, explicamos a garantia e o risco antes de qualquer proposta avançar. [Agende uma conversa reservada](/#atendimento).
 
+O contexto inteiro da operação está em [a estrutura completa do home equity](/emprestimo-com-garantia-de-imovel/), e a leitura complementar em [Empréstimo com garantia de imóvel financiado](/conteudo/emprestimo-garantia-imovel-financiado/).
+
 ## Perguntas frequentes
 
 ### Posso morar no imóvel nas duas modalidades?

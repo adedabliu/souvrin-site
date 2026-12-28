@@ -61,6 +61,8 @@ Envie os documentos apenas pelos canais indicados pela equipe Souvrin que acompa
 
 Com o imóvel completo, seguimos para os seus documentos de identificação e estado civil. Veja o que separar em [etapa 2: documentos pessoais](/conteudo/etapa-2-documentos-pessoais/).
 
+Este ponto faz parte de um desenho maior: [o passo a passo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Para aprofundar, leia também [Etapa 2: documentos pessoais, sem complicação](/conteudo/etapa-2-documentos-pessoais/).
+
 ## Perguntas frequentes
 
 ### Preciso ir ao cartório para pedir a matrícula?

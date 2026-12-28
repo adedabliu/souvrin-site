@@ -69,6 +69,8 @@ Documentos pessoais pedem cuidado redobrado. Envie apenas pelos canais indicados
 
 Com os documentos pessoais completos, passamos à comprovação de renda. Veja o que separar conforme o seu perfil em [etapa 3: comprovação de renda](/conteudo/etapa-3-comprovacao-de-renda/).
 
+Quem quer a visão completa encontra em [como funciona o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/); o tema vizinho está em [Etapa 3: como comprovar a renda na análise](/conteudo/etapa-3-comprovacao-de-renda/).
+
 ## Perguntas frequentes
 
 ### A CNH digital vale como documento de identificação?
