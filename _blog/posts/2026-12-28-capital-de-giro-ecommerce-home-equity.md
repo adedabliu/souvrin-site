@@ -33,7 +33,7 @@ O calendário comercial é um calendário de caixa. Liquidações de janeiro ped
 
 Quem entra nessas datas sem giro estruturado compra estoque caro, anuncia no limite do cartão e antecipa recebível na urgência. Quem se prepara compra melhor, negocia prazo e escolhe onde anunciar. A diferença não é talento comercial. É fôlego financeiro.
 
-Dois contextos de 2027 apertam ainda mais esse ciclo. A escala 5x2 reorganiza custo e cobertura de armazém e expedição, tema do artigo [escala 5x2 e capital de giro](/conteudo/escala-5x2-capital-de-giro-empresario/). E a cobrança da CBS, que pelo calendário atual começa em 1º de março de 2027 no lugar de PIS e Cofins, mexe com preço, sistema fiscal e crédito tributário, com efeito que varia conforme o regime da empresa. O tema está em [CBS e IBS em 2027](/conteudo/cbs-ibs-2027-empresario-caixa-home-equity/).
+Dois contextos de 2027 apertam ainda mais esse ciclo. A escala 5x2 reorganiza custo e cobertura de armazém e expedição, tema do artigo [escala 5x2 e capital de giro](/conteudo/escala-5x2-capital-de-giro-empresario/). E a cobrança da CBS, que pelo calendário em vigor, ainda sujeito ao julgamento no STF, começa em 1º de março de 2027 no lugar de PIS e Cofins, mexe com preço, sistema fiscal e crédito tributário, com efeito que varia conforme o regime da empresa. O tema está em [CBS e IBS em 2027](/conteudo/cbs-ibs-2027-empresario-caixa-home-equity/).
 
 ## Capital de giro para e-commerce: as fontes usuais
 
@@ -52,7 +52,7 @@ Home equity é crédito com garantia de imóvel. A garantia é constituída por 
 
 Para o e-commerce, o uso saudável é específico: financiar estoque que gira, atravessar a preparação de uma data comercial, alongar um ciclo que hoje é pago com antecipação recorrente e dar previsibilidade para mídia e expedição. O uso que não recomendamos também é específico: cobrir prejuízo operacional, comprar estoque sem giro comprovado ou sustentar campanha que não se paga. Crédito não corrige margem negativa. Ele só dá tempo para uma operação que já funciona.
 
-Antes de qualquer estrutura, a leitura precisa responder quatro perguntas. A parcela cabe no fluxo mesmo num mês fraco? A reserva da empresa e da família continua preservada? O objetivo do recurso está definido, com destino e prazo de retorno? E qual é a saída, ou seja, de onde vem o pagamento quando o ciclo virar? Sem essas respostas, não é estrutura. É aposta com o imóvel da família.
+Antes de qualquer estrutura, a leitura precisa responder quatro perguntas. A parcela cabe no fluxo mesmo num mês fraco? A reserva da empresa e da família continua preservada? O objetivo do recurso está definido, com destino e prazo de retorno? E qual é a saída, ou seja, de onde vem o pagamento quando o ciclo virar? Sem essas respostas, não é estrutura.
 
 Veja também como o tema se conecta com a leitura geral de [capital de giro com garantia de imóvel](/conteudo/capital-de-giro-ou-garantia-de-imovel/) e com as etapas do [crédito com garantia de imóvel](/conteudo/como-funciona-credito-com-garantia-de-imovel-etapas/).
 
