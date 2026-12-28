@@ -61,13 +61,13 @@ Um terceiro caminho é usar patrimônio que já existe. O empresário com imóve
 
 **Custo.** Aumente o orçamento da obra. A margem continua cobrindo o custo do dinheiro?
 
-**Isolamento.** Suponha que o projeto pare. Os outros empreendimentos e a casa dos sócios ficam protegidos ou entram juntos na conta?
+**Isolamento.** Suponha que o projeto pare. Os outros empreendimentos e o patrimônio dos sócios ficam separados ou entram juntos na conta?
 
 Se um dos três falhar, o ajuste vem antes do crédito: fasear a obra, reduzir o lançamento, trazer sócio ou renegociar o terreno.
 
 ## Garantias e responsabilidade
 
-Nessas operações, a garantia costuma reunir o terreno ou as unidades, os recebíveis, as cotas da empresa do projeto e o aval dos sócios. Se a dívida não for paga, esses bens e direitos respondem por ela. Leia o que cada sócio assina e até quando a responsabilidade dura.
+Nessas operações, a garantia costuma reunir o terreno ou as unidades, os recebíveis, as cotas da empresa do projeto e o aval dos sócios. Leia o que cada garantia cobre, o que cada sócio assina e até quando a responsabilidade dura.
 
 ## O que levar para a primeira conversa
 
@@ -77,7 +77,7 @@ Nessas operações, a garantia costuma reunir o terreno ou as unidades, os receb
 - Orçamento por etapa, cronograma e estágio da obra.
 - Balanço da empresa e dívidas dos outros projetos.
 
-Com esses documentos, a conversa sai do "quanto consigo" e vai para "qual estrutura este projeto sustenta". A página de [crédito para construção](/construcao/) mostra as frentes da Souvrin e o que não entra. Para comparar com o crédito sobre patrimônio pronto, veja [o que é o empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/).
+Com esses documentos, a conversa sai do "quanto consigo" e vai para "qual estrutura este projeto sustenta". A página de [crédito para construção](/construcao/) mostra as frentes da Souvrin e o que não entra. Para comparar com o crédito sobre patrimônio pronto, veja [o que é o crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/).
 
 ## Perguntas frequentes
 
@@ -103,4 +103,4 @@ Não. A Souvrin origina e estrutura a operação e a apresenta a instituições.
 
 ### Como começo?
 
-[Agende uma conversa reservada](/#atendimento) e leve a viabilidade, a situação do registro e o fluxo de caixa do projeto.
+[Agende uma conversa reservada](/?objetivo=construcao#atendimento) e leve a viabilidade, a situação do registro e o fluxo de caixa do projeto.

@@ -68,7 +68,7 @@ Dá para iniciar a conversa sem o projeto aprovado. Para contratar e liberar rec
 - Compra de lote sem construção.
 - Terreno sem matrícula ou em área rural.
 
-Se o seu plano é reformar ou se você já tem um imóvel pronto, o caminho é outro. O [empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/) tem uso livre e segue outra lógica de liberação.
+Se o seu plano é reformar ou se você já tem um imóvel pronto, o caminho é outro. O [crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/) tem uso livre e segue outra lógica de liberação.
 
 ## Terminar a obra também tem papel
 
@@ -78,7 +78,7 @@ Inclua esse custo e esse tempo no cronograma desde o começo.
 
 ## A garantia, dita com clareza
 
-O terreno, com o que for construído nele, fica em garantia até a quitação do contrato e pode ir a leilão em caso de inadimplência, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). É por isso que a leitura de renda e de reserva vem antes da escolha do acabamento.
+O terreno, com o que for construído nele, fica em garantia até a quitação do contrato, por alienação fiduciária, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). É por isso que a leitura de renda e de reserva vem antes da escolha do acabamento. O que a lei prevê para atraso está em um [guia próprio](/conteudo/execucao-garantia-imovel-inadimplencia/).
 
 ## Quando ainda não é a hora
 
@@ -110,4 +110,4 @@ A análise considera a renda comprovada, que pode vir de Imposto de Renda, extra
 
 ### Como começo?
 
-[Agende uma conversa reservada](/#atendimento). Leve a matrícula do lote, a ideia do projeto e a sua renda dos últimos meses. A análise e a concessão são da instituição financeira.
+[Agende uma conversa reservada](/?objetivo=construcao#atendimento). Leve a matrícula do lote, a ideia do projeto e a sua renda dos últimos meses. A análise e a concessão são da instituição financeira.

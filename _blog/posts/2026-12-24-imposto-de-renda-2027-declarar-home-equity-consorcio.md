@@ -27,7 +27,7 @@ A mesma regra traz exceções relevantes: não vão nessa ficha os financiamento
 
 ## E o home equity, em qual ficha?
 
-Aqui mora o cuidado que este artigo existe para registrar. Home equity é [empréstimo com garantia de imóvel](/emprestimo-com-garantia-de-imovel/), e a leitura tributária depende da natureza do contrato: empréstimo em que o imóvel garante uma dívida de outra finalidade, ou financiamento atrelado ao próprio bem, nas condições que a regra exceptua. É essa distinção, empréstimo de um lado e financiamento atrelado ao bem do outro, que define a ficha.
+Aqui mora o cuidado que este artigo existe para registrar. Home equity é empréstimo com garantia de imóvel, e a leitura tributária depende da natureza do contrato: empréstimo em que o imóvel garante uma dívida de outra finalidade, ou financiamento atrelado ao próprio bem, nas condições que a regra exceptua. É essa distinção, empréstimo de um lado e financiamento atrelado ao bem do outro, que define a ficha.
 
 Por isso, não existe uma resposta única e segura para todos os contratos, e desconfie de quem cravar uma. O caminho correto é levar o contrato ao contador, conferir a natureza da operação e o manual da Receita do exercício de 2027 quando publicado, e declarar de forma consistente com o que o credor informa. O que nunca é caminho é omitir a operação: a instituição financeira reporta movimentações, o registro da garantia está na matrícula do imóvel e a evolução patrimonial precisa fechar.
 
