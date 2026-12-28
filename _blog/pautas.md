@@ -2,6 +2,7 @@
 
 ## Fila
 
+- 28/12/2026 · artigo · consórcio de imóveis em 2027 projeção ABAC · /conteudo/consorcio-imoveis-2027-abac/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
 - 28/12/2026 · artigo · imóvel com usufruto pode ser garantia · /conteudo/imovel-com-usufruto-pode-ser-garantia/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
 - Sem data · artigo · renda de aluguel e dividendos na análise do crédito com garantia: como comprovar
 
