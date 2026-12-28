@@ -2,7 +2,7 @@
 
 ## Fila
 
-- Sem data · artigo · imóvel com usufruto pode ser garantia: o que a matrícula precisa mostrar
+- 28/12/2026 · artigo · imóvel com usufruto pode ser garantia · /conteudo/imovel-com-usufruto-pode-ser-garantia/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
 - Sem data · artigo · renda de aluguel e dividendos na análise do crédito com garantia: como comprovar
 
 - Sem data · artigo · dinheiro inteligente com estrutura: alavancagem sem euforia (desdobramento do artigo Alfredo/Lásaro/Galleria de 16/12)
