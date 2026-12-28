@@ -16,6 +16,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 06/01/2027 (previsto) · artigo · imóvel dado em garantia posso alugar · /conteudo/imovel-dado-em-garantia-morar-alugar-vender/ (lote de SEO de 27/12; tese "patrimônio já construído gera liquidez mantendo posse e uso", com palavra-chave própria para não disputar com a pilar; aguarda aprovação do Andrew)
 - 04/01/2027 (previsto) · artigo · crédito ponte para incorporadora · /conteudo/credito-ponte-para-incorporadora/ (lote de SEO de 27/12; aguarda aprovação do Andrew)
 - 30/12/2026 (previsto) · artigo · financiamento para construir a própria casa · /conteudo/financiamento-para-construir-lote-e-obra/ (lote de SEO de 27/12; aguarda aprovação do Andrew)
 - 25/12/2026 · artigo · comprar imóvel sem vender o atual · /conteudo/comprar-outro-imovel-sem-vender-o-atual/ (cauda longa seg/qua/sex; fila da agenda já coberta, pauta nova de busca relacionada; revisão Claude Duet aprovado com ajustes e revisão independente aprovada)
