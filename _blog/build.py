@@ -267,6 +267,10 @@ def paginas():
                       lambda x: x.group(2) if (x.group(1) == 'soberania') == SOBERANIA else '', page, flags=re.S)
         if meta.get('connect'):  # ex.: a home envia o formulário ao intake do CRM
             page = page.replace("connect-src 'self'", "connect-src 'self' " + meta['connect'], 1)
+        if u in ('/', '/carta-contemplada/'):  # rodapé aprovado em 29/12/2026 só para estas duas páginas
+            antigo = 'atua na originação, consultoria e intermediação'
+            assert antigo in page, 'rodapé legal mudou no molde: revise esta troca'
+            page = page.replace(antigo, 'atua na consultoria e intermediação')
         if u == '/404.html':
             # Link do indicador /i/<codigo-opaco>[/he|/sfi|/obra]: o GitHub Pages
             # serve este 404; o script cai na trilha estática /i/ com ?c=.

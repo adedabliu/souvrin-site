@@ -1,0 +1,19 @@
+# Só confere os PRs. Não publica nada: a publicação continua sendo o GitHub Pages a partir da main.
+name: copy-home
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  home:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy aprovada, frases retiradas, links e build a partir da fonte
+        run: python3 _blog/testes/copy_home.py
+      - name: Home no navegador (celular e desktop) contra página antiga íntegra
+        run: |
+          npm install --prefix /tmp/pw --no-save playwright-core@1.56.1
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          PW=/tmp/pw/node_modules/playwright-core/index.mjs node _blog/testes/home.mjs
