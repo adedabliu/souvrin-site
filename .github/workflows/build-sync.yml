@@ -1,5 +1,5 @@
 name: build-sync
-on: workflow_dispatch
+on: {push: {branches: [feat-o-que-estruturamos]}}
 permissions:
   contents: write
 jobs:
