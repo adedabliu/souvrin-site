@@ -170,7 +170,7 @@ const obra=()=>$('#s-obj').value===OBRA;
 const extrasForm=()=>obra()?{perfil:$('#s-perfil').value,objetivo:OBRA,terreno:$('#s-terr').value,etapa_obra:$('#s-etapa').value,faixa_orcamento:$('#s-orc').value,cidade:$('#s-cid').value}:{perfil:$('#s-perfil').value,objetivo:$('#s-obj').value,faixa_imovel:$('#s-imo').value,cidade:$('#s-cid').value};
 const fora=()=>REGRA.destino(extrasForm())==='shield';
 const btEnviar=$('#f-sim button[type=submit]'),rotulo=btEnviar.textContent;
-const ajusta=()=>{const o=obra();$('#s-imo-campo').style.display=o?'none':'';document.querySelectorAll('#f-sim .obra').forEach(l=>{l.style.display=o?'':'none'});$('#s-cid-rot').textContent=o?'Cidade e estado do terreno ou da obra':'Cidade e estado do imóvel';btEnviar.textContent=o?'Agendar conversa reservada':rotulo};
+const ajusta=()=>{const o=obra();$('#s-imo-campo').style.display=o?'none':'';document.querySelectorAll('#f-sim .obra').forEach(l=>{l.style.display=o?'':'none'});$('#s-cid-rot').textContent=o?'Cidade e estado do imóvel':'Cidade e estado do imóvel';btEnviar.textContent=o?'Enviar para análise':rotulo};
 $('#s-obj').addEventListener('change',ajusta);
 if(new URLSearchParams(location.search).get('objetivo')==='construcao')$('#s-obj').value=OBRA;
 ajusta();addEventListener('pageshow',ajusta);
