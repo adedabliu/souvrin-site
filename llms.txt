@@ -1,12 +1,15 @@
 # SOUVRIN Soluções Financeiras
 
-> Boutique de crédito patrimonial em São Paulo: crédito com garantia de imóvel (home equity) e cartas de consórcio contempladas para empresas e famílias. A Souvrin atua na originação; a análise, a concessão e a cobrança do crédito são da instituição financeira.
+> Boutique de crédito patrimonial em São Paulo: crédito com garantia de imóvel (home equity) e crédito para construção, para empresas e famílias. A Souvrin atua na originação; a análise, a concessão e a cobrança do crédito são da instituição financeira.
 
 Os guias abaixo são escritos pela Equipe Souvrin, com data de publicação e de atualização em cada página. Taxas, prazos e limites citados são referências e dependem da análise de cada instituição.
 
 ## Páginas
 
 - [Início](https://www.souvrin.com.br/): o que a Souvrin faz e como conduz cada operação
+- [Crédito com garantia de imóvel](https://www.souvrin.com.br/emprestimo-com-garantia-de-imovel/): guia completo do home equity
+- [Crédito com garantia de imóvel em São Paulo](https://www.souvrin.com.br/emprestimo-com-garantia-de-imovel-sao-paulo/): cartório, IPTU e avaliação na capital
+- [Crédito para construção](https://www.souvrin.com.br/construcao/): lote e obra, apoio à produção e o que não entra
 - [Simulador](https://www.souvrin.com.br/simulador/): simulação prévia de parcela, sem valor de proposta
 - [Política de Privacidade](https://www.souvrin.com.br/privacidade/)
 

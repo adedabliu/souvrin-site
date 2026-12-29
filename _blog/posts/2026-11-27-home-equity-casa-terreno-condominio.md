@@ -67,7 +67,7 @@ Duas finalidades são frequentes entre donos de imóveis em condomínio.
 
 ### Construir no próprio lote
 
-Quem tem o terreno quitado pode usá-lo como garantia para levantar recursos para a obra. Aqui há uma escolha importante: o crédito com garantia libera o valor de uma vez, enquanto as linhas específicas para construção costumam liberar em etapas, conforme a obra avança e é vistoriada. A primeira dá mais autonomia; a segunda tende a casar melhor com o cronograma. Vale comparar as duas pelo CET e pelo fluxo da obra antes de decidir.
+Quem tem o terreno quitado pode usá-lo como garantia para levantar recursos para a obra. Aqui há uma escolha importante: o crédito com garantia libera o valor de uma vez, enquanto as [linhas de crédito para construção](/construcao/) costumam liberar em etapas, conforme a obra avança e é vistoriada. A primeira dá mais autonomia; a segunda tende a casar melhor com o cronograma. Vale comparar as duas pelo CET e pelo fluxo da obra antes de decidir.
 
 ### Capital para outro projeto
 

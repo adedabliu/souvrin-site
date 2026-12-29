@@ -63,11 +63,11 @@ A leitura olha o caixa da empresa no mês fraco, a parcela contra a geração re
 
 ## Construção sobre terreno próprio
 
-Quem tem terreno não precisa esperar juntar o custo inteiro da obra para construir. A estrutura de construção financia a obra sobre o terreno próprio, com liberações acompanhando a evolução da construção, para morar, para compor patrimônio ou para vender.
+Quem tem terreno não precisa esperar juntar o custo inteiro da obra para construir. A [estrutura de crédito para construção](/construcao/) financia a obra sobre o terreno próprio, com liberações acompanhando a evolução da construção, para morar ou para vender.
 
 Faz sentido para quem tem terreno regular, projeto e orçamento realistas e renda que sustenta a parcela durante e depois da obra. Não faz sentido começar com orçamento otimista, sem reserva para o desvio que toda obra tem, ou com terreno cuja matrícula ainda não sustenta a operação.
 
-A leitura examina o terreno e a matrícula, o projeto e o custo da obra, a parcela no mês fraco durante a construção e a saída: moradia, locação ou venda. Terreno, projeto e capacidade precisam fechar juntos antes da primeira liberação.
+A leitura examina o terreno e a matrícula, o projeto e o custo da obra, a parcela no mês fraco durante a construção e a saída: moradia ou venda. Terreno, projeto e capacidade precisam fechar juntos antes da primeira liberação.
 
 ## O risco, dito uma vez
 

@@ -29,7 +29,7 @@ A provisão também protege a reserva de emergência, que existe para imprevisto
 
 Há anos em que a conta de janeiro vem acompanhada de algo maior: uma reorganização de compromissos, uma oportunidade, uma mudança de escola ou de imóvel, um movimento patrimonial que pede caixa. Nesses casos, a liquidez sobre o imóvel pode compor a estrutura.
 
-No home equity, o bem é dado em garantia por alienação fiduciária, registrada na matrícula nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm), mantendo posse e uso da família. A operação passa por análise de crédito, avaliação do imóvel e leitura jurídica, e o custo que importa é o custo efetivo total. A liquidez recebida atravessa janeiro e ainda sustenta o movimento maior, sem [desmontar investimentos](/conteudo/janeiro-sem-desmontar-carteira-investimentos/) em momento ruim.
+No [home equity, explicado do começo ao fim](/emprestimo-com-garantia-de-imovel/), o bem é dado em garantia por alienação fiduciária, registrada na matrícula nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm), mantendo posse e uso da família. A operação passa por análise de crédito, avaliação do imóvel e leitura jurídica, e o custo que importa é o custo efetivo total. A liquidez recebida atravessa janeiro e ainda sustenta o movimento maior, sem [desmontar investimentos](/conteudo/janeiro-sem-desmontar-carteira-investimentos/) em momento ruim.
 
 O que ela não deve ser é o financiamento anual da matrícula e dos impostos. Se todo janeiro a família capta crédito para pagar a mesma conta, a estrutura está invertida: o correto é provisionar, e o crédito, quando existir, serve ao objetivo patrimonial, com a conta de janeiro apenas atravessada no caminho.
 
