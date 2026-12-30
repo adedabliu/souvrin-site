@@ -17,7 +17,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
-- 06/01/2027 (previsto) · artigo · imóvel dado em garantia posso alugar · /conteudo/imovel-dado-em-garantia-morar-alugar-vender/ (lote de SEO de 27/12; tese "patrimônio já construído gera liquidez mantendo posse e uso", com palavra-chave própria para não disputar com a pilar; aguarda aprovação do Andrew)
+- 30/12/2026 · artigo · imóvel dado em garantia posso alugar · /conteudo/imovel-dado-em-garantia-morar-alugar-vender/ (lote de SEO de 27/12, previsto para 06/01/2027; tese "patrimônio já construído gera liquidez mantendo posse e uso", com palavra-chave própria para não disputar com a pilar; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #101)
 - 30/12/2026 · artigo · crédito ponte para incorporadora · /conteudo/credito-ponte-para-incorporadora/ (lote de SEO de 27/12, previsto para 04/01/2027; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #100)
 - 30/12/2026 · artigo · financiamento para construir a própria casa · /conteudo/financiamento-para-construir-lote-e-obra/ (lote de SEO de 27/12; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #99)
 - 29/12/2026 · artigo · consórcio vale a pena vender carta contemplada ágio · /conteudo/consorcio-tres-cenarios-estrutura/ (texto aprovado por Andrew em 18/12/2026 para a fila de 29/12; revisão do Claude e revisão independente aprovadas em 29/12/2026; gerador autorizado expressamente por Andrew em 29/12/2026 às 20:46 America/Sao_Paulo; cron souvrin-blog-consorcio-tres-cenarios-2026-12-29)

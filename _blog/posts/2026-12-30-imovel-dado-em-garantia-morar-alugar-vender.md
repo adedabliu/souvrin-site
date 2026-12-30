@@ -1,7 +1,7 @@
 ---
 titulo: Imóvel dado em garantia: posso morar, alugar, vender?
 descricao: Imóvel dado em garantia continua em uso pelo dono. Veja o que a lei diz sobre morar, alugar, reformar e vender durante o contrato e quando avisar o credor.
-data: 2027-01-06
+data: 2026-12-30
 categoria: home-equity
 formato: artigo
 palavra_chave: imóvel dado em garantia posso alugar
@@ -9,7 +9,7 @@ resumo: Patrimônio já construído gera liquidez sem sair das suas mãos. Veja 
 imagem: sala-varanda
 imagem_alt: Sala de estar aberta para a varanda em uma casa habitada
 ---
-Sim, você continua morando no imóvel dado em garantia e pode alugá-lo. Na alienação fiduciária, a posse e o uso ficam com você durante o contrato. Alugar por mais de um ano e transferir o imóvel a outra pessoa pedem atenção, porque dependem de concordância escrita do credor.
+Sim, você continua morando no imóvel dado em garantia e pode alugá-lo. Na alienação fiduciária, a posse e o uso ficam com você durante o contrato. Alugar por mais de um ano pede a concordância escrita do credor, e transferir o imóvel a outra pessoa pede a anuência expressa dele.
 
 ## O que muda quando o imóvel vira garantia
 
