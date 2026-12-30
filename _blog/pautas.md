@@ -17,6 +17,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 29/12/2026 · artigo · consórcio vale a pena vender carta contemplada ágio · /conteudo/consorcio-tres-cenarios-estrutura/ (texto aprovado por Andrew em 18/12/2026 para a fila de 29/12; revisão do Claude e revisão independente aprovadas em 29/12/2026; gerador autorizado expressamente por Andrew em 29/12/2026 às 20:46 America/Sao_Paulo; cron souvrin-blog-consorcio-tres-cenarios-2026-12-29)
 - 28/12/2026 · artigo · capital de giro para e-commerce · /conteudo/capital-de-giro-ecommerce-home-equity/ (texto aprovado em revisão independente em 15/12/2026 e versão exata aprovada por Andrew em 28/12/2026; gerador aprovado por Andrew em 15/12/2026 às 11:02 America/Sao_Paulo; cron souvrin-blog-ecommerce-2026-12-28)
 - 25/12/2026 · artigo · comprar imóvel sem vender o atual · /conteudo/comprar-outro-imovel-sem-vender-o-atual/ (cauda longa seg/qua/sex; fila da agenda já coberta, pauta nova de busca relacionada; revisão Claude Duet aprovado com ajustes e revisão independente aprovada)
 
