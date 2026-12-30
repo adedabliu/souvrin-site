@@ -2,7 +2,7 @@
 titulo: Negativado pode ter crédito com garantia de imóvel?
 descricao: Restrição no CPF, processos ou risco no SCR não impedem a análise quando há um bom imóvel em garantia. Veja o que pesa, os riscos e como evitar golpes.
 data: 2026-11-27
-atualizado: 2026-12-12
+atualizado: 2026-12-30
 categoria: home-equity
 formato: artigo
 palavra_chave: empréstimo com garantia de imóvel para negativado
@@ -32,7 +32,7 @@ Ações de cobrança, execuções e outras demandas aparecem nas certidões pedi
 
 ### Apontamentos de risco no SCR
 
-O **SCR**, Sistema de Informações de Créditos, é administrado pelo Banco Central e reúne informações remetidas pelas instituições sobre operações de crédito, conforme a [Resolução CMN 4.571/2017](https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50378/Res_4571_v1_O.pdf). Ele registra operações em dia e em atraso; não é uma lista de negativados, mas atrasos e prejuízos registrados ali influenciam a análise. Você pode consultar o próprio relatório gratuitamente no [Registrato](https://www.bcb.gov.br/meubc/registrato), do Banco Central. Vale fazer isso antes de iniciar qualquer pedido, para saber exatamente o que a instituição vai ver.
+O **SCR**, Sistema de Informações de Créditos, é administrado pelo Banco Central e reúne informações remetidas pelas instituições sobre operações de crédito, conforme a [Resolução CMN 5.037/2022](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5037). Ele registra operações em dia e em atraso; não é uma lista de negativados, mas atrasos e prejuízos registrados ali influenciam a análise. Você pode consultar o próprio relatório gratuitamente no [Registrato](https://www.bcb.gov.br/meubc/registrato), do Banco Central. Vale fazer isso antes de iniciar qualquer pedido, para saber exatamente o que a instituição vai ver.
 
 ## A renda continua decisiva
 

@@ -46,7 +46,7 @@ Em geral, uma **aprovação condicionada**: o crédito está aprovado em princí
 ## O que você pode fazer para ajudar
 
 - Envie os documentos de renda completos, em PDF legível, de uma só vez.
-- Consulte o seu Registrato antes, para não ser surpreendido por alguma informação.
+- [Consulte o seu Registrato](/conteudo/registrato-o-que-tem-no-seu-cpf/) antes, para não ser surpreendido por alguma informação.
 - Se houver restrição, explique a origem logo no início. Contexto ajuda a análise.
 - Responda às pendências no mesmo dia, sempre que possível.
 
