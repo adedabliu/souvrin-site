@@ -2,6 +2,7 @@
 
 ## Fila
 
+- 30/12/2026 · artigo · previsão da Selic para 2027 · /conteudo/previsao-selic-2027-focus/ (produção aprovada por Andrew; não publicar sem aprovação exata; números do Focus publicado em 28/12/2026: conferir de novo se a aprovação vier depois da edição de 04/01/2027)
 - 28/12/2026 · artigo · consórcio de imóveis em 2027 projeção ABAC · /conteudo/consorcio-imoveis-2027-abac/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
 - 28/12/2026 · artigo · imóvel com usufruto pode ser garantia · /conteudo/imovel-com-usufruto-pode-ser-garantia/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
 - Sem data · artigo · renda de aluguel e dividendos na análise do crédito com garantia: como comprovar
@@ -17,7 +18,6 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
-- 30/12/2026 · artigo · previsão da Selic para 2027 · /conteudo/previsao-selic-2027-focus/ (aprovação exata de Andrew em 30/12/2026 09:40: "Aprovo o artigo da Selic, publica hoje"; números do Focus publicado em 28/12/2026: conferir de novo se a aprovação vier depois da edição de 04/01/2027)
 - 30/12/2026 · artigo · crédito ponte para incorporadora · /conteudo/credito-ponte-para-incorporadora/ (lote de SEO de 27/12, previsto para 04/01/2027; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #100)
 - 30/12/2026 · artigo · financiamento para construir a própria casa · /conteudo/financiamento-para-construir-lote-e-obra/ (lote de SEO de 27/12; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #99)
 - 29/12/2026 · artigo · consórcio vale a pena vender carta contemplada ágio · /conteudo/consorcio-tres-cenarios-estrutura/ (texto aprovado por Andrew em 18/12/2026 para a fila de 29/12; revisão do Claude e revisão independente aprovadas em 29/12/2026; gerador autorizado expressamente por Andrew em 29/12/2026 às 20:46 America/Sao_Paulo; cron souvrin-blog-consorcio-tres-cenarios-2026-12-29)
