@@ -17,6 +17,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 30/12/2026 · artigo · crédito ponte para incorporadora · /conteudo/credito-ponte-para-incorporadora/ (lote de SEO de 27/12, previsto para 04/01/2027; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #100)
 - 30/12/2026 · artigo · financiamento para construir a própria casa · /conteudo/financiamento-para-construir-lote-e-obra/ (lote de SEO de 27/12; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #99)
 - 29/12/2026 · artigo · consórcio vale a pena vender carta contemplada ágio · /conteudo/consorcio-tres-cenarios-estrutura/ (texto aprovado por Andrew em 18/12/2026 para a fila de 29/12; revisão do Claude e revisão independente aprovadas em 29/12/2026; gerador autorizado expressamente por Andrew em 29/12/2026 às 20:46 America/Sao_Paulo; cron souvrin-blog-consorcio-tres-cenarios-2026-12-29)
 - 28/12/2026 · artigo · capital de giro para e-commerce · /conteudo/capital-de-giro-ecommerce-home-equity/ (texto aprovado em revisão independente em 15/12/2026 e versão exata aprovada por Andrew em 28/12/2026; gerador aprovado por Andrew em 15/12/2026 às 11:02 America/Sao_Paulo; cron souvrin-blog-ecommerce-2026-12-28)
