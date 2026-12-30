@@ -131,8 +131,9 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
  <div class="sit">
   <div class="card" id="empresa"><h3>Capital para a empresa</h3><p>Giro, expansão ou sede própria, com o patrimônio como base, em vez das linhas mais curtas e caras.</p><button type="button" data-o="0">Começar por aqui →</button></div>
   <div class="card" id="familia"><h3>Liquidez para a família</h3><p>Recursos para um projeto ou uma reorganização, sem vender um imóvel às pressas.</p><button type="button" data-o="1">Começar por aqui →</button></div>
-  <div class="card" id="sucessao"><h3>Sucessão e transições</h3><p>Inventário, partilha ou saída de sócio exigem caixa em prazos que não esperam a venda de um imóvel.</p><button type="button" data-o="2">Começar por aqui →</button></div>
-  <div class="card" id="investimento"><h3>Oportunidades de investimento</h3><p>Comprar à vista ou fazer um aporte sem desmontar o que já rende.</p><button type="button" data-o="3">Começar por aqui →</button></div>
+  <div class="card" id="construcao"><h3>Construir o próximo imóvel</h3><p>Lote e obra na mesma estrutura, com o recurso acompanhando o avanço da construção.</p><button type="button" data-o="2">Começar por aqui →</button></div>
+  <div class="card" id="sucessao"><h3>Sucessão e transições</h3><p>Inventário, partilha ou saída de sócio exigem caixa em prazos que não esperam a venda de um imóvel.</p><button type="button" data-o="3">Começar por aqui →</button></div>
+  <div class="card" id="investimento"><h3>Oportunidades de investimento</h3><p>Comprar à vista ou fazer um aporte sem desmontar o que já rende.</p><button type="button" data-o="4">Começar por aqui →</button></div>
  </div>
 
  <h2>Conheça a Souvrin</h2>
@@ -148,17 +149,24 @@ h2{font:400 21px/1.2 Jost,sans-serif;margin:40px 0 6px;text-align:center}
  <p class="lg">© SOUVRIN · <a href="https://www.instagram.com/souvrin.co/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/souvrin/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/privacidade/">Política de privacidade</a></p>
 </main>
 
+<script src="../assets/regra-destino.js"></script>
 <script>
 {
 /* Destino do WhatsApp: o mesmo já configurado nesta página antes da revisão.
    Fica só no link (wa.me), nunca aparece na tela. Para trocar, altere WA. */
 const WA='5512991346990';
-const TOT=6;
-const Q=[
- {k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando']},
- {k:'tipo',t:'Qual imóvel seria a garantia?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)']},
- {k:'valor',t:'Valor aproximado do imóvel',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa']}
-];
+const K=()=>A.obj==='Crédito para construção';
+const seq=()=>(K()?['nome','obj','obra','tel','orc','final']:['nome','obj','tipo','tel','valor','final']).filter(k=>!(A.pre&&k==='obj'));
+const TOT=()=>seq().length;
+const Q={
+ obj:{k:'obj',t:'O que você busca hoje?',o:['Capital para a empresa','Liquidez para a família','Crédito para construção','Sucessão ou partilha','Oportunidade de investimento','Ainda estou avaliando'],tt:n=>'Prazer, '+n+'.',ex:'Para onde essa liquidez precisa trabalhar?'},
+ tipo:{k:'tipo',t:'Qual imóvel seria a garantia?',o:['Casa ou sobrado','Apartamento ou cobertura','Imóvel comercial','Terreno','Outro (galpão, rural, prédio)'],tt:n=>n+', qual imóvel sustenta essa estrutura?'},
+ valor:{k:'valor',t:'Valor aproximado do imóvel',o:['Até R$ 1 milhão','De R$ 1 a 3 milhões','De R$ 3 a 10 milhões','Acima de R$ 10 milhões','Prefiro falar na conversa'],tt:n=>n+', qual o valor aproximado do imóvel?'},
+ obra:{k:'terreno',t:'O terreno',o:['Já tenho o terreno','Ainda vou comprar o terreno','Ainda estou avaliando'],tt:n=>n+', você já tem o terreno?'},
+ orc:{k:'orc',t:'Faixa de orçamento, lote e obra',o:['Até R$ 500 mil','De R$ 500 mil a R$ 1 milhão','De R$ 1 a 3 milhões','Acima de R$ 3 milhões','Prefiro falar na conversa'],tt:n=>n+', qual a faixa de orçamento, lote e obra?'}
+};
+const ETAPA={k:'etapa',t:'Etapa do projeto ou da obra',o:['Ainda no projeto','Projeto aprovado','Obra em andamento','Ainda não sei'],tt:n=>n+', em que etapa está o projeto ou a obra?'};
+const abaixo=()=>window.SouvrinRegra.destino(K()?{objetivo:window.SouvrinRegra.OBRA,faixa_orcamento:A.orc}:{objetivo:A.obj,faixa_imovel:A.valor})==='shield'; /* regra única: assets/regra-destino.js */
 const A={},box=document.getElementById('q'),$=id=>document.getElementById(id);
 const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const primeiro=()=>esc((A.nome||'').trim().split(/\s+/)[0]||'');
@@ -170,20 +178,22 @@ const utm=()=>{const p=new URLSearchParams(location.search),o={utm_source:'insta
 async function registrar(){
  const perfil=A.obj==='Capital para a empresa'?'Empresa':'Pessoa física';
  const objetivo=A.obj==='Ainda estou avaliando'?'Outro':A.obj;
- const destino=A.valor==='Até R$ 1 milhão'?'shield':'souvrin';
+ const destino=abaixo()?'shield':'souvrin';
+ /* construção: terreno, etapa e orçamento no lugar de imóvel e valor; o produto é derivado no servidor a partir do objetivo */
+ const extras=K()?{perfil,objetivo,terreno:A.terreno,etapa_obra:A.etapa,faixa_orcamento:A.orc,canal:'instagram_bio',destino}:{perfil,objetivo,faixa_imovel:A.valor,tipo_imovel:A.tipo,canal:'instagram_bio',destino};
  const r=await fetch(INTAKE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
   chave,website:'',nome:A.nome,telefone:A.tel,
   consentimento:{aceito:true,texto:A.consentimento,versao:'links-termos-2026-12-19'},
   pagina:location.origin+location.pathname,referrer:document.referrer||'',utm:utm(),
-  extras:{perfil,objetivo,faixa_imovel:A.valor,tipo_imovel:A.tipo,canal:'instagram_bio',destino}})});
+  extras})});
  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(r.status===429?'limite':'falha');
 }
 const ICO='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
 let tela=0,abriu=false,lead=false;
 addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.op button');if(!b)return;const r=b.getBoundingClientRect();b.style.transformOrigin=(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px'},{passive:true});
 
-const bar=i=>'<div class="pg" aria-hidden="true">'+Array.from({length:TOT},(_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>';
-const head=(i,lbl)=>'<div class="hd"><p class="mi">'+(lbl||'Etapa '+(i+1)+' de '+TOT)+'</p>'+(i>0?'<button class="bk" type="button" id="bk">Voltar</button>':'')+'</div>'+bar(i);
+const bar=i=>'<div class="pg" aria-hidden="true">'+Array.from({length:TOT()},(_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'</div>';
+const head=(i,lbl)=>'<div class="hd"><p class="mi">'+(lbl||'Etapa '+(i+1)+' de '+TOT())+'</p>'+(i>0?'<button class="bk" type="button" id="bk">Voltar</button>':'')+'</div>'+bar(i);
 
 function show(html,i,foco){
  box.innerHTML=html;
@@ -200,59 +210,72 @@ function nome(foco){
  const seguir=()=>{
   const nome=$('nome').value.trim();
   if(nome.length<2){$('err').textContent='Informe seu nome para continuar.';$('nome').focus();return}
-  A.nome=nome;ev('nome');step(A.obj?2:1)};
+  A.nome=nome;ev('nome');step(1)};
  $('cont').onclick=seguir;
  $('nome').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
 }
 function step(i,foco=true){
- if(i===0)return nome(foco);
- if(i===3)return telefone(foco);
- if(i>4)return final(foco);
- tela=i;const q=i===4?Q[2]:Q[i-1],n=primeiro();
- const titulo=i===1?'Prazer, '+n+'.':i===2?n+', qual imóvel sustenta essa estrutura?':n+', qual o valor aproximado do imóvel?';
- const apoio=i===1?'<p class="ex">Para onde essa liquidez precisa trabalhar?</p>':q.ex?'<p class="ex">'+q.ex+'</p>':'';
+ const kind=seq()[i];
+ if(kind==='nome')return nome(foco);
+ if(kind==='tel')return telefone(foco);
+ if(kind==='obra')return obra(i,foco);
+ if(!kind||kind==='final')return final(foco);
+ const ult=seq().length-2; /* última pergunta: registra no CRM ao tocar */
+ tela=i;const q=Q[kind],n=primeiro();
+ const titulo=q.tt(n);
+ const apoio=q.ex?'<p class="ex">'+q.ex+'</p>':'';
  show(head(i)+'<h1>'+titulo+'</h1>'+apoio
   +(q.why?'<p class="why">'+q.why+'</p>':'')
   +'<div class="op'+(q.two?' two':'')+'" role="group" aria-label="'+esc(q.t)+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>'
-  +(i===4?'<p class="err" id="err" role="alert"></p>':''),i,foco);
+  +(i===ult?'<p class="err" id="err" role="alert"></p>':''),i,foco);
  box.querySelectorAll('.op button').forEach(b=>b.onclick=async()=>{
   A[q.k]=q.o[b.dataset.k];ev('passo'+(i+1));
-  if(i!==4){step(i+1);return}
-  // Clique no valor: grava no CRM antes de qualquer tela de WhatsApp.
+  if(i!==ult){step(i+1);return}
+  // Clique na última pergunta (valor ou orçamento): grava no CRM antes de qualquer tela de WhatsApp.
   box.querySelectorAll('.op button').forEach(x=>x.disabled=true);
   const err=$('err');err.textContent='Enviando…';
   try{await registrar();ev('crm_registrado');final(true)}
   catch(e){box.querySelectorAll('.op button').forEach(x=>x.disabled=false);
-   err.textContent=e.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e toque no valor novamente.':'Não conseguimos enviar agora. Toque no valor novamente.'}
+   err.textContent=e.message==='limite'?'Muitas tentativas. Aguarde alguns minutos e toque na opção novamente.':'Não conseguimos enviar agora. Toque na opção novamente.'}
  });
 }
+function obra(i,foco){
+ /* uma tela só para terreno e etapa: mesmas duas perguntas, mesmos textos, sem texto novo */
+ tela=i;const n=primeiro(),T=Q.obra;
+ const grupo=(q,id)=>'<div class="op" id="'+id+'" role="group" aria-label="'+esc(q.t)+'">'+q.o.map((o,k)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(A[q.k]===o)+'">'+o+'</button>').join('')+'</div>';
+ show(head(i)+'<h1>'+T.tt(n)+'</h1>'+grupo(T,'g-terr')+'<h2 class="ex" style="margin-top:26px;font-size:inherit">'+ETAPA.tt(n)+'</h2>'+grupo(ETAPA,'g-etapa'),i,foco);
+ const tenta=()=>{if(A.terreno&&A.etapa){ev('passo'+(i+1));step(i+1)}};
+ box.querySelectorAll('#g-terr button').forEach(b=>b.onclick=()=>{A.terreno=T.o[b.dataset.k];box.querySelectorAll('#g-terr button').forEach(x=>x.setAttribute('aria-pressed',x===b));tenta()});
+ box.querySelectorAll('#g-etapa button').forEach(b=>b.onclick=()=>{A.etapa=ETAPA.o[b.dataset.k];box.querySelectorAll('#g-etapa button').forEach(x=>x.setAttribute('aria-pressed',x===b));tenta()});
+}
+const i_tel=()=>seq().indexOf('tel');
 function telefone(foco){
- tela=3;const n=primeiro();
- show(head(3)+'<h1>'+n+', qual seu WhatsApp?</h1><p class="ex">Para te enviar a leitura.</p>'
+ const it=i_tel();tela=it;const n=primeiro();
+ show(head(it)+'<h1>'+n+', qual seu WhatsApp?</h1><p class="ex">Para te enviar a leitura.</p>'
   +'<div class="fld"><label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value=""></label>'
   +'<label class="okc"><input id="okc" type="checkbox"><span id="okc-txt">Aceito os <a href="/privacidade/#termos" target="_blank" rel="noopener">termos</a> e a <a href="/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Souvrin a registrar meu pedido e entrar em contato pelo WhatsApp.</span></label></div>'
-  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',3,foco);
+  +'<p class="err" id="err" role="alert"></p><button class="btn" type="button" id="cont">Continuar</button>',it,foco);
  if(A.tel)$('tel').value=A.tel;if(A.consentimento)$('okc').checked=true;
  const seguir=()=>{
   const tel=$('tel').value.trim(),digitos=tel.replace(/\D/g,'');
   if(digitos.length<10||digitos.length>13){$('err').textContent='Confira o WhatsApp com DDD.';$('tel').focus();return}
   if(!$('okc').checked){$('err').textContent='Marque a autorização para continuar.';$('okc').focus();return}
-  A.tel=tel;A.consentimento=$('okc-txt').textContent.trim();ev('telefone');step(4)};
+  A.tel=tel;A.consentimento=$('okc-txt').textContent.trim();ev('telefone');step(i_tel()+1)};
  $('cont').onclick=seguir;
  $('tel').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();seguir()}};
 }
 const msg=()=>'Olá, vim pelo Instagram da Souvrin e gostaria de agendar uma conversa reservada.\n'
- +'Objetivo: '+(A.obj||'-')+'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-');
+ +'Objetivo: '+(A.obj||'-')+(K()?'\nTerreno: '+(A.terreno||'-')+'\nEtapa: '+(A.etapa||'-')+'\nOrçamento aproximado: '+(A.orc||'-'):'\nImóvel: '+(A.tipo||'-')+'\nValor aproximado: '+(A.valor||'-'));
 function final(foco){
- tela=5;abriu=false;const i=5,n=primeiro();
- if(A.valor==='Até R$ 1 milhão'){
+ const i=seq().length-1;tela=i;abriu=false;const n=primeiro();
+ if(abaixo()){
   show(head(i,'Obrigado')+'<h1>Obrigado, '+n+'.</h1><p class="ex">Neste momento, o seu caso está fora das políticas de atendimento da Souvrin. A Shield Crédito, que atende casos como o seu, entrará em contato pelo WhatsApp informado.</p><a class="btn" href="/conteudo/">Ler os guias da Souvrin</a>',i,foco);
-  $('bk').onclick=()=>step(4);return}
+  $('bk').onclick=()=>step(i-1);return}
  show(head(i)+'<h1>'+n+', quer continuar pelo WhatsApp?</h1><p class="ex">A mensagem já vai pronta. É só enviar.</p>'
   +'<a class="btn" id="go" target="_blank" rel="noopener" href="'+zap(msg())+'">'+ICO+'Abrir WhatsApp</a>',i,foco);
  $('go').onclick=()=>{ev('whatsapp');if(!lead){lead=true;document.dispatchEvent(new Event('souvrin:lead'))}};
 }
-document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q[0].o[b.dataset.o];ev('situacao');step(0)});
+document.querySelectorAll('.sit button').forEach(b=>b.onclick=()=>{A.obj=Q.obj.o[b.dataset.o];A.pre=true;ev('situacao');step(0)});
 document.querySelectorAll('.ln a').forEach(a=>a.onclick=()=>ev('link_'+a.dataset.ev));
 step(0,false);
 }
