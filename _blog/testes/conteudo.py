@@ -17,6 +17,14 @@ PROIBIDO = {
 }
 # Nome oficial do relatório do Banco Central e caminho de uma página que já está no ar.
 EXCECOES = ['Empréstimos e financiamentos (SCR)', 'Posso perder o imóvel?', 'execução da garantia']  # FAQ da home aprovado em 29/12
+# Percentual do Banco Central, só na página que o explica. Passa o número exato, nenhum outro, e a página é obrigada a
+# trazer as fontes, a data e a ressalva. Frase com percentual não pode citar a Souvrin nem soar como oferta.
+OFICIAIS = {'conteudo/previsao-selic-2027-focus/index.html': {
+    'numeros': ['15,00%', '13,75%', '13,50%', '13,25%', '13,00%', '12,75%', '12,25%', '11,00%'],
+    'fontes': ['https://www.bcb.gov.br/publicacoes/focus/24122026', 'https://www.bcb.gov.br/controleinflacao/historicotaxasjuros'],
+    'textos': ['mediana do Relatório Focus publicado pelo Banco Central em 28 de dezembro de 2026',
+               'É expectativa de mercado, não promessa', 'Não são taxa, proposta nem condição da Souvrin']}}
+OFERTA = r'souvrin|ofert|oferec|proposta|a partir de|garant|noss[ao]|sua (taxa|parcela)'
 falhas = []
 
 
@@ -34,6 +42,17 @@ def visivel(h, com_form=False):
     return re.sub(r'\s+', ' ', t)
 
 
+def sem_oficiais(f, h, texto):
+    regra = OFICIAIS[f]
+    falhas.extend(f'{f}: falta a fonte {u}' for u in regra['fontes'] if f'href="{u}"' not in h)
+    falhas.extend(f'{f}: falta "{t}"' for t in regra['textos'] if t not in texto)
+    for bloco in re.split(r'</?(?:p|li|h\d|t[dh]|div|span)\b[^>]*>', re.search(r'<main.*?</main>', h, re.S).group(0)):
+        for frase in re.split(r'(?<=[.!?])\s', html.unescape(re.sub(r'<[^>]+>', '', bloco))):
+            if '%' in frase and re.search(OFERTA, frase, re.I):
+                falhas.append(f'{f}: percentual em frase que cita a Souvrin ou soa como oferta: "{frase.strip()}"')
+    return re.sub(r'(?<![\d,.])(' + '|'.join(regra['numeros']) + ')', '', texto)
+
+
 novos = [p for p in sorted((ROOT / '_blog/posts').glob('*.md')) if p.name[:10] >= INICIO]
 paginas = ['index.html', 'construcao/index.html'] + [f'conteudo/{p.stem[11:]}/index.html' for p in novos]
 folha = lambda h: re.search(r'assets/site\.css\?v=\w+', h).group(0)
@@ -43,6 +62,8 @@ ref = (ROOT / REFERENCIA).read_text()
 for f in paginas:
     h = (ROOT / f).read_text()
     texto = visivel(h) + ' ' + f
+    if f in OFICIAIS:
+        texto = sem_oficiais(f, h, texto)
     for regra, rx in PROIBIDO.items():
         for m in re.finditer(rx, texto, re.I):
             falhas.append(f'{f}: {regra}: "...{texto[max(0, m.start() - 40):m.end() + 40]}..."')
