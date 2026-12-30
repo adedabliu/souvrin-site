@@ -17,14 +17,24 @@ PROIBIDO = {
 }
 # Nome oficial do relatório do Banco Central e caminho de uma página que já está no ar.
 EXCECOES = ['Empréstimos e financiamentos (SCR)', 'Posso perder o imóvel?', 'execução da garantia']  # FAQ da home aprovado em 29/12
-# Percentual do Banco Central, só na página que o explica. Passa o número exato, nenhum outro, e a página é obrigada a
-# trazer as fontes, a data e a ressalva. Frase com percentual não pode citar a Souvrin nem soar como oferta.
+# Percentual do Banco Central, só na página que o explica e só nestes trechos exatos. Todos são obrigatórios, com as fontes;
+# qualquer outro percentual, em qualquer campo da página, cai na regra da taxa. Mudou o texto aprovado, muda aqui.
 OFICIAIS = {'conteudo/previsao-selic-2027-focus/index.html': {
-    'numeros': ['15,00%', '13,75%', '13,50%', '13,25%', '13,00%', '12,75%', '12,25%', '11,00%'],
-    'fontes': ['https://www.bcb.gov.br/publicacoes/focus/24122026', 'https://www.bcb.gov.br/controleinflacao/historicotaxasjuros'],
-    'textos': ['mediana do Relatório Focus publicado pelo Banco Central em 28 de dezembro de 2026',
-               'É expectativa de mercado, não promessa', 'Não são taxa, proposta nem condição da Souvrin']}}
-OFERTA = r'souvrin|ofert|oferec|proposta|a partir de|garant|noss[ao]|sua (taxa|parcela)'
+    'fontes': ['https://www.bcb.gov.br/publicacoes/focus/24122026', 'https://www.bcb.gov.br/controleinflacao/historicotaxasjuros',
+               'https://www.bcb.gov.br/publicacoes/focus/26122025', 'https://www.bcb.gov.br/detalhenoticia/21173/nota',
+               'https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado/resource/27f17add-29cd-446d-8c1a-7194b53dc790'],
+    'trechos': [
+        'A previsão da Selic para 2027 é de 12,75% ao ano no fim do ano, segundo a mediana do Relatório Focus publicado pelo Banco Central em 28 de dezembro de 2026. '
+        'Hoje a taxa básica está em 13,75% ao ano. É expectativa de mercado, não promessa, e nenhum dos dois números é a taxa de um contrato de crédito.',
+        'Reunião Mediana do Focus 26 e 27 jan 13,75% 16 e 17 mar 13,75% 27 e 28 abr 13,75% 15 e 16 jun 13,75% 3 e 4 ago 13,50% 21 e 22 set 13,25% 26 e 27 out 13,00% 7 e 8 dez 12,75% '
+        'Fonte: Banco Central do Brasil, Sistema Expectativas de Mercado, estatísticas de 24 de dezembro de 2026. Percentuais ao ano.',
+        'entre as 149 respostas para o fim de 2027, a menor era de 11,00% e a maior, de 15,00% ao ano, acima da taxa atual.',
+        'Não são taxa, proposta nem condição da Souvrin ou de qualquer instituição.',
+        'No Focus publicado em 29 de dezembro de 2025, a mediana para a Selic no fim de 2026 era de 12,25% ao ano, com a taxa básica em 15,00%. O ano termina com ela em 13,75%.',
+        'leia também Selic a 13,75%: o que muda para quem tem imóvel quitado.',
+        '12,75% ao ano, pela mediana do Relatório Focus publicado pelo Banco Central em 28 de dezembro de 2026. É uma projeção de mercado, recalculada toda semana.',
+        'Não. São a taxa básica de juros e projeções de mercado divulgadas pelo Banco Central. A Souvrin não promete aprovação, taxa ou condição: cada operação tem custo próprio',
+    ]}}
 falhas = []
 
 
@@ -43,14 +53,13 @@ def visivel(h, com_form=False):
 
 
 def sem_oficiais(f, h, texto):
-    regra = OFICIAIS[f]
-    falhas.extend(f'{f}: falta a fonte {u}' for u in regra['fontes'] if f'href="{u}"' not in h)
-    falhas.extend(f'{f}: falta "{t}"' for t in regra['textos'] if t not in texto)
-    for bloco in re.split(r'</?(?:p|li|h\d|t[dh]|div|span)\b[^>]*>', re.search(r'<main.*?</main>', h, re.S).group(0)):
-        for frase in re.split(r'(?<=[.!?])\s', html.unescape(re.sub(r'<[^>]+>', '', bloco))):
-            if '%' in frase and re.search(OFERTA, frase, re.I):
-                falhas.append(f'{f}: percentual em frase que cita a Souvrin ou soa como oferta: "{frase.strip()}"')
-    return re.sub(r'(?<![\d,.])(' + '|'.join(regra['numeros']) + ')', '', texto)
+    texto = re.sub(r' ([.,])', r'\1', texto)  # a troca de tag por espaço separa a pontuação que vem depois de um link
+    falhas.extend(f'{f}: falta a fonte {u}' for u in OFICIAIS[f]['fontes'] if f'href="{u}"' not in h)
+    for t in OFICIAIS[f]['trechos']:
+        if t not in texto:
+            falhas.append(f'{f}: falta o trecho aprovado "{t}"')
+        texto = texto.replace(t, ' ')
+    return texto
 
 
 novos = [p for p in sorted((ROOT / '_blog/posts').glob('*.md')) if p.name[:10] >= INICIO]
