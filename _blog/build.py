@@ -452,7 +452,7 @@ def build():
         page = page.replace("connect-src 'self'", METRICA_FONTES, 1)
         page = page.replace('</body>', '<script src="../../assets/conteudo-metrica.js" defer></script></body>', 1)
         (d / 'index.html').write_text(page)
-        (d / '.gerado').write_text('')
+        (d / '.gerado').write_text('gerado\n')  # conteúdo: push via conector recusa arquivo vazio e o CI confere o gerado contra as fontes
 
     # índice /conteudo/
     title = 'Crédito com garantia de imóvel, explicado | SOUVRIN'
