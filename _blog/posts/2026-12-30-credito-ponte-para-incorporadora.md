@@ -1,13 +1,13 @@
 ---
 titulo: Crédito ponte para incorporadora: antes do repasse
 descricao: Crédito ponte para incorporadora: como cobrir o intervalo entre o lançamento e o primeiro repasse, o que a análise olha e quando a ponte vira dívida longa.
-data: 2027-01-04
+data: 2026-12-30
 categoria: construcao
 formato: artigo
 palavra_chave: crédito ponte para incorporadora
 resumo: Terreno, projeto, registro e vendas custam antes de a receita entrar. A ponte cobre esse intervalo quando a saída está demonstrada.
 imagem: mesa-trabalho-documentos
-imagem_alt: Mesa de trabalho com documentos e plantas de um projeto imobiliário
+imagem_alt: Mesa de trabalho com documentos diante de janela com vista da cidade
 ---
 O crédito ponte para incorporadora cobre o intervalo de caixa entre o lançamento do empreendimento e a entrada dos primeiros repasses. Ele paga o que vem antes da receita e é quitado por uma saída definida no contrato. Sem saída demonstrada, deixa de ser ponte e vira dívida longa.
 
@@ -24,9 +24,9 @@ Uma incorporação gasta muito antes de receber. A ordem costuma ser esta:
 | Início da obra | Fundação, estrutura e equipe | Parcelas dos compradores, ainda pequenas |
 | Avanço e entrega | Acabamento, Habite-se e averbação | Repasse do financiamento dos compradores |
 
-O repasse é o momento em que o banco do comprador paga à incorporadora o saldo da unidade. Em muitos projetos ele se concentra perto da entrega. Até lá, a empresa financia o próprio sucesso: quanto mais vende, mais obra precisa executar.
+O repasse é o momento em que o banco do comprador paga à incorporadora o saldo da unidade. Em muitos projetos ele se concentra perto da entrega. Até lá, vendendo muito ou pouco, a empresa precisa manter a obra inteira andando.
 
-É nesse intervalo que muitos incorporadores usam o caixa de um projeto para sustentar outro. Funciona até o dia em que os dois precisam de dinheiro ao mesmo tempo.
+É nesse intervalo que muitos incorporadores usam o caixa de um projeto para sustentar outro. Funciona até o dia em que os dois precisam de dinheiro ao mesmo tempo. E, quando há patrimônio de afetação, a Lei 4.591/1964 nem permite: o dinheiro necessário à obra só paga as despesas daquele empreendimento.
 
 ## Uma regra que vem antes da venda
 
@@ -99,7 +99,7 @@ A ponte cobre um intervalo e é quitada por outra fonte. O financiamento à prod
 
 ### A Souvrin financia o empreendimento?
 
-Não. A Souvrin origina e estrutura a operação e a apresenta a instituições. A análise, a decisão e a concessão são da instituição financeira.
+Não. A Souvrin origina e estrutura a operação e a apresenta às instituições disponíveis para o caso. A análise, a decisão e a concessão são da instituição financeira.
 
 ### Como começo?
 
