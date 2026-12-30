@@ -7,7 +7,7 @@ formato: artigo
 palavra_chave: Registrato consultar CPF
 resumo: Duas consultas gratuitas mostram contas esquecidas, dívidas e pendências fiscais no seu CPF. Faça antes de estruturar um crédito de alto valor.
 imagem: mesa-escritorio
-imagem_alt: Mesa de escritório organizada para conferir documentos
+imagem_alt: Mesa de escritório com papéis empilhados, caderno e luminária
 ---
 O Registrato, do Banco Central, mostra de graça as contas, as operações de crédito e as chaves Pix ligadas ao seu CPF. A Receita Federal mostra a situação cadastral e as pendências fiscais. Vale consultar os dois antes de pedir crédito, porque a instituição também vai olhar parte dessas informações.
 
