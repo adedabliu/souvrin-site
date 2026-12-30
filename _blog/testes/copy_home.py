@@ -51,6 +51,7 @@ APROVADAS = [
     'Para resolver sem vender o que você construiu.',
     'Para trocar dívida cara e prazo curto por uma parcela que cabe no mês, continuando no imóvel e sabendo o custo inteiro antes de assinar.',
     'Construir o próximo imóvel', 'Terreno e obra na mesma estrutura, com o recurso acompanhando a construção.', 'Começar por aqui →',
+    'Construir a casa da família, no seu ritmo', 'Construir para vender, com a obra avançando por etapas', 'Apoio à produção para quem incorpora',
     'Preciso me mudar ou deixar de usar o imóvel?',
     'Você não precisa juntar tudo de uma vez. A gente pede por etapa e diz exatamente o que falta para a próxima.',
     'A gente combina um horário reservado com você',
