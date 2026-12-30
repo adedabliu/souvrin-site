@@ -1,7 +1,7 @@
 ---
 titulo: Registrato: o que tem no seu CPF que você nem sabe
 descricao: Registrato e Receita Federal mostram de graça contas, dívidas e pendências ligadas ao seu CPF. Veja o que consultar e como corrigir antes de pedir crédito.
-data: 2027-01-08
+data: 2026-12-30
 categoria: geral
 formato: artigo
 palavra_chave: Registrato consultar CPF
@@ -9,7 +9,7 @@ resumo: Duas consultas gratuitas mostram contas esquecidas, dívidas e pendênci
 imagem: mesa-escritorio
 imagem_alt: Mesa de escritório organizada para conferir documentos
 ---
-O Registrato, do Banco Central, mostra de graça as contas, as operações de crédito e as chaves Pix ligados ao seu CPF. A Receita Federal mostra a situação cadastral e as pendências fiscais. Vale consultar os dois antes de pedir crédito, porque a instituição também vai olhar essas informações.
+O Registrato, do Banco Central, mostra de graça as contas, as operações de crédito e as chaves Pix ligadas ao seu CPF. A Receita Federal mostra a situação cadastral e as pendências fiscais. Vale consultar os dois antes de pedir crédito, porque a instituição também vai olhar parte dessas informações.
 
 ## O que pode aparecer sem você saber
 
@@ -18,11 +18,10 @@ Poucas pessoas conferem o próprio CPF antes de precisar dele. As surpresas mais
 - uma conta antiga que nunca foi encerrada;
 - um limite de cartão ou de cheque especial que você não usa, mas que aparece como crédito disponível;
 - uma dívida pequena esquecida, que virou atraso;
-- uma garantia dada a outra pessoa ou empresa;
 - uma chave Pix ou conta que você não reconhece;
 - uma declaração de Imposto de Renda que faltou.
 
-Nenhuma delas impede um crédito automaticamente. O problema é descobri-las pela boca do analista, no meio da operação.
+Cada instituição avalia esses pontos de um jeito. O problema é descobri-los pela boca do analista, no meio da operação.
 
 ## Consulta 1: Registrato
 
