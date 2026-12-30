@@ -19,3 +19,5 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 2
           PW=/tmp/pw/node_modules/playwright-core/index.mjs node _blog/testes/destino.mjs
+      - name: Trilhas de interesse (home e bio)
+        run: PW=/tmp/pw/node_modules/playwright-core/index.mjs node _blog/testes/trilhas.mjs

@@ -16,7 +16,7 @@ PROIBIDO = {
     'Shield': r'shield',
 }
 # Nome oficial do relatório do Banco Central e caminho de uma página que já está no ar.
-EXCECOES = ['Empréstimos e financiamentos (SCR)']
+EXCECOES = ['Empréstimos e financiamentos (SCR)', 'Posso perder o imóvel?', 'execução da garantia']  # FAQ da home aprovado em 29/12
 falhas = []
 
 
