@@ -1,7 +1,7 @@
 ---
 titulo: Previsão da Selic para 2027: o que o Focus projeta
 descricao: Previsão da Selic para 2027 no Focus de 28/12/2026, reunião a reunião do Copom, e como decidir um crédito com garantia de imóvel sem apostar na queda.
-data: 2026-12-30
+data: 2026-12-31
 categoria: home-equity
 formato: artigo
 palavra_chave: previsão da Selic para 2027
@@ -28,15 +28,15 @@ O Comitê de Política Monetária (Copom), do Banco Central, define a Selic em [
 | 26 e 27 out | 13,00% |
 | 7 e 8 dez | 12,75% |
 
-Fonte: Banco Central do Brasil, Sistema Expectativas de Mercado, estatísticas de 24 de dezembro de 2026. Percentuais ao ano.
+Fonte: Banco Central do Brasil, [Sistema Expectativas de Mercado](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado/resource/27f17add-29cd-446d-8c1a-7194b53dc790), estatísticas de 24 de dezembro de 2026. Percentuais ao ano.
 
 Pela mediana, a taxa fica parada até junho e só começa a cair em agosto. Quem adia em janeiro uma decisão para esperar o primeiro corte projetado está, na prática, adiando por mais de meio ano. E a mediana é recalculada toda semana: antes de decidir, confira a [edição mais recente do Focus](https://www.bcb.gov.br/publicacoes/focus).
 
 ## O que a mediana do Focus não é
 
-**Não é previsão do Banco Central.** A página do relatório é explícita: "As projeções são do mercado, não do BC." O Banco Central coleta as respostas, calcula as estatísticas e divulga o resultado, em regra às segundas-feiras.
+**Não é previsão do Banco Central.** A [página do relatório](https://www.bcb.gov.br/publicacoes/focus) é explícita: "As projeções são do mercado, não do BC." Quem responde são [bancos, gestores de recursos e outras instituições](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado), como empresas, corretoras e consultorias. O Banco Central coleta as respostas, calcula as estatísticas e divulga o resultado, em regra às segundas-feiras.
 
-**Não é consenso.** Mediana é o valor do meio da lista. Nas mesmas estatísticas, entre as 149 respostas para o fim de 2027, a menor era de 11,00% e a maior, de 15,00% ao ano, acima da taxa atual. Há quem espere uma queda maior e há quem espere alta.
+**Não é consenso.** Mediana não é média: é o valor do meio da lista. Nas [estatísticas da mesma data](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado/resource/57d46ecb-4d27-45e9-8145-c173e0b94ff5), com as respostas de 149 instituições nos 30 dias anteriores, a menor projeção para o fim de 2027 era de 11,00% e a maior, de 15,00% ao ano, acima da taxa atual. Há quem espere uma queda maior e há quem espere alta.
 
 **Não é promessa.** É a fotografia de um momento. O Copom decide a cada reunião, com os dados que tiver, e não está obrigado a seguir a expectativa do mercado.
 
@@ -67,33 +67,33 @@ Se a espera custa mais do que o ganho possível, esperar é a opção cara. Se e
 
 1. **Faça a parcela caber agora.** Se a conta só fecha com a Selic que o mercado espera para dezembro, a operação ainda não está pronta.
 2. **Trate a queda como ganho, não como premissa.** Se vier, a estrutura melhora. Se não vier, o plano continua de pé.
-3. **Compare o custo efetivo total.** Ele reúne juros, tributos, tarifas, seguros e outras despesas da proposta. Veja [o que olhar além da taxa](/conteudo/cet-o-que-olhar-alem-da-taxa/).
+3. **Compare o custo efetivo total.** Ele reúne juros, tributos, tarifas, seguros e outras despesas da proposta, como define a [Resolução CMN 4.881/2020](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4881). Veja [o que olhar além da taxa](/conteudo/cet-o-que-olhar-alem-da-taxa/).
 4. **Escolha o indexador pelo risco que você suporta.** Em contrato prefixado, a parcela não muda com a Selic. Em contrato corrigido pela inflação, quem pesa é o IPCA. Entenda a [diferença entre as duas opções](/conteudo/ipca-ou-taxa-prefixada/).
 5. **Deixe a saída prevista.** Você pode [antecipar parcelas](/conteudo/amortizar-parcelas-encurtar-contrato/) quando tiver recurso e, se o custo do crédito cair de fato, pedir a portabilidade para outra instituição, disciplinada pela [Resolução CMN 5.057/2022](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5057) e sujeita a nova análise e a custos.
 
-No crédito com garantia de imóvel, também chamado de home equity, o bem fica vinculado ao contrato por alienação fiduciária até a quitação, nos termos da [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). Você continua usando o imóvel, mas a garantia é real. Por isso a parcela precisa caber com folga, na taxa de hoje. O que a lei prevê para atraso está em um [guia próprio](/conteudo/execucao-garantia-imovel-inadimplencia/).
+No crédito com garantia de imóvel, também chamado de home equity, o bem fica vinculado ao contrato por alienação fiduciária até a dívida ser quitada, como prevê a [Lei 9.514/1997](https://www.planalto.gov.br/ccivil_03/leis/l9514.htm). Você continua usando o imóvel, mas a garantia é real. Por isso a parcela precisa caber com folga, na taxa de hoje. As regras da lei para atraso estão [explicadas em outro artigo](/conteudo/execucao-garantia-imovel-inadimplencia/).
 
 ## Quem constrói tem outro relógio
 
 Em uma obra, a data do dinheiro pesa tanto quanto o preço dele. Uma construção de 18 meses que começa em janeiro de 2027 atravessa as oito reuniões do Copom do ano e só termina em 2028. O cronograma depende de recurso liberado na etapa certa, não da próxima edição do Focus. Se o seu caso é [lote e obra](/conteudo/financiamento-para-construir-lote-e-obra/), conheça também o [crédito para construção](/construcao/).
 
-Na Souvrin, colocamos os dois cenários do seu caso lado a lado, decidir agora e esperar, com as premissas escritas. A análise e a concessão são sempre da instituição financeira. [Agende uma conversa reservada](/#atendimento).
+Na Souvrin, colocamos os dois cenários do seu caso lado a lado, decidir agora e esperar, com as premissas escritas. Quem analisa e concede o crédito é sempre a instituição financeira. [Agende uma conversa reservada](/#atendimento).
 
-Este ponto faz parte de um desenho maior: [o guia completo do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Sobre a decisão do Copom de dezembro, leia também [Selic a 13,75%: o que muda para quem tem imóvel quitado](/conteudo/selic-13-75-credito-com-garantia-de-imovel/).
+Para entender a operação completa, leia o [guia do crédito com garantia de imóvel](/emprestimo-com-garantia-de-imovel/). Sobre a decisão do Copom de dezembro, leia também [Selic a 13,75%: o que muda para quem tem imóvel quitado](/conteudo/selic-13-75-credito-com-garantia-de-imovel/).
 
 ## Perguntas frequentes
 
 ### Qual é a previsão da Selic para o fim de 2027?
 
-12,75% ao ano, pela mediana do Relatório Focus publicado pelo Banco Central em 28 de dezembro de 2026. É uma projeção de mercado, recalculada toda semana.
+12,75% ao ano, segundo a mediana do [Focus que o Banco Central divulgou em 28 de dezembro de 2026](https://www.bcb.gov.br/publicacoes/focus/24122026). É uma projeção de mercado, recalculada toda semana.
 
 ### O Focus é a previsão do Banco Central?
 
-Não. O Banco Central coleta as projeções do mercado, calcula as estatísticas e publica o relatório. As projeções do próprio Banco Central, principalmente para a inflação, ficam no [Relatório de Política Monetária](https://www.bcb.gov.br/publicacoes/rpm), publicado a cada trimestre.
+Não. As projeções são das instituições que participam da pesquisa; o Banco Central reúne e publica. As projeções próprias dele, principalmente para a inflação, ficam no [Relatório de Política Monetária](https://www.bcb.gov.br/publicacoes/rpm), publicado a cada trimestre.
 
 ### Quando a Selic deve começar a cair?
 
-Pelas medianas de 24 de dezembro de 2026, a primeira queda aparece na reunião do Copom de 3 e 4 de agosto de 2027. É expectativa: o Copom decide a cada reunião, e a queda pode vir antes, depois, em outro tamanho ou não vir.
+Pelas [medianas de 24 de dezembro de 2026](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado/resource/27f17add-29cd-446d-8c1a-7194b53dc790), a primeira queda aparece na reunião do Copom de 3 e 4 de agosto de 2027. É expectativa, não calendário: a queda pode vir antes, depois, em outro tamanho ou não vir.
 
 ### Vale a pena esperar a Selic cair para contratar crédito com garantia de imóvel?
 
@@ -105,4 +105,4 @@ Só se o contrato for atrelado a uma taxa que acompanhe a Selic. Em contrato pre
 
 ### Esses percentuais são a taxa da Souvrin?
 
-Não. São a taxa básica de juros e projeções de mercado divulgadas pelo Banco Central. A Souvrin não promete aprovação, taxa ou condição: cada operação tem custo próprio, definido pela instituição financeira depois da análise.
+Não. Nenhum deles é taxa de contrato. A Souvrin não promete taxa, aprovação nem condição: cada operação tem custo próprio, definido pela instituição financeira depois da análise.

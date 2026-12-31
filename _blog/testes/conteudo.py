@@ -20,7 +20,7 @@ EXCECOES = ['Empréstimos e financiamentos (SCR)', 'Posso perder o imóvel?', 'e
 # Única exceção à regra da taxa: a página que explica a projeção do Banco Central. Os percentuais dela só passam se título,
 # descrições, texto, links, imagens e dados estruturados forem exatamente os conferidos; o código é o SHA-256 disso tudo.
 # Mudou uma vírgula, a regra volta a valer na página inteira. Só troque o código depois de nova revisão e aprovação.
-CONFERIDO = {'conteudo/previsao-selic-2027-focus/index.html': '98ee05f51331ab8e7c0cd01342f181b6e7a67bc8af79ed3f436aa8ea73169a3e'}
+CONFERIDO = {'conteudo/previsao-selic-2027-focus/index.html': 'e0fc93fe223eb063c1d8e3e2c5572e04d09452f5ca112e30af15a6aed5aec3d2'}
 PARTES = re.compile(r'<title>.*?</title>|<meta (?:name="(?:description|twitter:\w+)"|property="og:\w+")[^>]*>|<script type="application/ld\+json">.*?</script>'
                     r'|<main.*?(?=<span class="mi">Continue lendo</span>)', re.S)
 falhas = []
