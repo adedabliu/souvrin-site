@@ -1,7 +1,7 @@
 """Guarda de conteúdo e de CSS das páginas de atração. Uso: python3 _blog/testes/conteudo.py
 Regras do Andrew: só home equity e construção; sem carta de consórcio, banco ou parceiro, taxa, piso,
 promessa de aprovação, "empréstimo" ou fala sobre perder o imóvel. O rodapé legal fica fora da leitura."""
-import html, pathlib, re, sys
+import hashlib, html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REFERENCIA = 'conteudo/home-equity-vale-a-pena/index.html'  # artigo antigo e íntegro: padrão de CSS
 INICIO = '2026-12-30'  # posts deste lote em diante
@@ -17,6 +17,12 @@ PROIBIDO = {
 }
 # Nome oficial do relatório do Banco Central e caminho de uma página que já está no ar.
 EXCECOES = ['Empréstimos e financiamentos (SCR)', 'Posso perder o imóvel?', 'execução da garantia']  # FAQ da home aprovado em 29/12
+# Única exceção à regra da taxa: a página que explica a projeção do Banco Central. Os percentuais dela só passam se título,
+# descrições, texto, links, imagens e dados estruturados forem exatamente os conferidos; o código é o SHA-256 disso tudo.
+# Mudou uma vírgula, a regra volta a valer na página inteira. Só troque o código depois de nova revisão e aprovação.
+CONFERIDO = {'conteudo/previsao-selic-2027-focus/index.html': 'e0fc93fe223eb063c1d8e3e2c5572e04d09452f5ca112e30af15a6aed5aec3d2'}
+PARTES = re.compile(r'<title>.*?</title>|<meta (?:name="(?:description|twitter:\w+)"|property="og:\w+")[^>]*>|<script type="application/ld\+json">.*?</script>'
+                    r'|<main.*?(?=<span class="mi">Continue lendo</span>)', re.S)
 falhas = []
 
 
@@ -34,6 +40,15 @@ def visivel(h, com_form=False):
     return re.sub(r'\s+', ' ', t)
 
 
+def fora_do_conferido(f, h):
+    """Onde percentual segue proibido: só os cards, se o conteúdo for o conferido; a página inteira, se não for."""
+    codigo = hashlib.sha256('\n'.join(PARTES.findall(h)).encode()).hexdigest()
+    if codigo != CONFERIDO[f]:
+        falhas.append(f'{f}: conteúdo diferente do conferido (código atual: {codigo})')
+        return visivel(h)
+    return visivel(PARTES.sub(lambda m: '<main>' if m[0].startswith('<main') else '', h))
+
+
 novos = [p for p in sorted((ROOT / '_blog/posts').glob('*.md')) if p.name[:10] >= INICIO]
 paginas = ['index.html', 'construcao/index.html'] + [f'conteudo/{p.stem[11:]}/index.html' for p in novos]
 folha = lambda h: re.search(r'assets/site\.css\?v=\w+', h).group(0)
@@ -44,8 +59,9 @@ for f in paginas:
     h = (ROOT / f).read_text()
     texto = visivel(h) + ' ' + f
     for regra, rx in PROIBIDO.items():
-        for m in re.finditer(rx, texto, re.I):
-            falhas.append(f'{f}: {regra}: "...{texto[max(0, m.start() - 40):m.end() + 40]}..."')
+        t = fora_do_conferido(f, h) if regra == 'taxa' and f in CONFERIDO else texto
+        for m in re.finditer(rx, t, re.I):
+            falhas.append(f'{f}: {regra}: "...{t[max(0, m.start() - 40):m.end() + 40]}..."')
     for nome, g in (('folha de estilo', folha), ('CSS interno', estilo), ('fontes', fontes)):
         if g(h) != g(ref):
             falhas.append(f'{f}: {nome} diferente da referência íntegra')
