@@ -17,7 +17,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
-- 30/12/2026 · artigo · mercado imobiliário de luxo 2027 · /conteudo/mercado-imobiliario-de-luxo-2027/ (Lote F; dados da Brain e do Radar Pilar, em matéria do Valor Econômico publicada pela ABECIP em 23/12/2026; aprovação do Andrew e veredito do Duet registrados no PR)
+- 31/12/2026 · artigo · mercado imobiliário de luxo 2027 · /conteudo/mercado-imobiliario-de-luxo-2027/ (Lote F; dados da Brain e do Radar Pilar, em matéria do Valor Econômico publicada pela ABECIP em 23/12/2026; só entra no ar com a aprovação exata do Andrew, que fica registrada no PR junto com o veredito do Duet)
 - 30/12/2026 · artigo · Registrato consultar CPF · /conteudo/registrato-o-que-tem-no-seu-cpf/ (lote de SEO de 27/12, previsto para 08/01/2027; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #102)
 - 30/12/2026 · artigo · imóvel dado em garantia posso alugar · /conteudo/imovel-dado-em-garantia-morar-alugar-vender/ (lote de SEO de 27/12, previsto para 06/01/2027; tese "patrimônio já construído gera liquidez mantendo posse e uso", com palavra-chave própria para não disputar com a pilar; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #101)
 - 30/12/2026 · artigo · crédito ponte para incorporadora · /conteudo/credito-ponte-para-incorporadora/ (lote de SEO de 27/12, previsto para 04/01/2027; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #100)

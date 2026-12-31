@@ -17,11 +17,11 @@ PROIBIDO = {
 }
 # Nome oficial do relatório do Banco Central e caminho de uma página que já está no ar.
 EXCECOES = ['Empréstimos e financiamentos (SCR)', 'Posso perder o imóvel?', 'execução da garantia']  # FAQ da home aprovado em 29/12
-# Variação de mercado, só na página e na frase exata indicadas, e só com o link da fonte no texto.
+# Variação de mercado, só na célula de tabela e na página indicadas, e só com o link da fonte no texto.
 # Taxa, custo e condição de crédito continuam proibidos, inclusive nessa página.
 DADOS_DE_MERCADO = {'conteudo/mercado-imobiliario-de-luxo-2027/index.html': {
     'fonte': 'https://abecip.org.br/p/mercado-imobiliario-de-luxo-em-2027-menor-ritmo-de-lancamentos-e-compradores-mais-seletivos-devem-orientar-o-setor-valor-economico',
-    'frases': ['Queda de 60,8%', 'Alta de 10% no número de transações']}}
+    'celulas': ['<td>Queda de 60,8%</td>', '<td>Alta de 10% no número de transações</td>']}}
 falhas = []
 
 
@@ -47,14 +47,16 @@ fontes = lambda h: sorted(re.findall(r'assets/fonts/\w+\.woff2', h))
 ref = (ROOT / REFERENCIA).read_text()
 for f in paginas:
     h = (ROOT / f).read_text()
-    texto = visivel(h) + ' ' + f
+    lido = h
     if f in DADOS_DE_MERCADO:
         dado = DADOS_DE_MERCADO[f]
-        falhas.extend(f'{f}: falta "{x}"' for x in dado['frases'] if x not in texto)
         if f'href="{dado["fonte"]}"' not in h:
             falhas.append(f'{f}: dado de mercado sem o link da fonte')
-        for x in dado['frases']:
-            texto = texto.replace(x, '')
+        for x in dado['celulas']:
+            if h.count(x) != 1:
+                falhas.append(f'{f}: a célula "{x}" tem de aparecer uma vez, e aparece {h.count(x)}')
+            lido = lido.replace(x, '<td></td>', 1)
+    texto = visivel(lido) + ' ' + f
     for regra, rx in PROIBIDO.items():
         for m in re.finditer(rx, texto, re.I):
             falhas.append(f'{f}: {regra}: "...{texto[max(0, m.start() - 40):m.end() + 40]}..."')

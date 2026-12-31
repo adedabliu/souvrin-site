@@ -1,7 +1,7 @@
 ---
 titulo: Mercado imobiliário de luxo 2027: vender ou ficar?
 descricao: Mercado imobiliário de luxo 2027 para quem já tem o imóvel: o que os números de São Paulo medem e como comparar vender, trocar ou ficar.
-data: 2026-12-30
+data: 2026-12-31
 categoria: home-equity
 formato: artigo
 palavra_chave: mercado imobiliário de luxo 2027
@@ -24,9 +24,9 @@ A própria matéria avisa que os períodos, as faixas de preço e os mercados s�
 
 ## O que eles não dizem sobre o seu imóvel
 
-**Menos lançamento não quer dizer falta de imóvel.** Em setembro, uma reportagem com dados da Brain mostrava um estoque de alto padrão e luxo equivalente a 18 meses de vendas, depois de um 2025 recorde em lançamentos e vendas ([Estadão, publicado pela ABECIP](https://abecip.org.br/p/vendas-de-apartamentos-de-luxo-caem-pela-metade-na-cidade-de-sao-paulo-apos-boom-de-2025-estadao)).
+**Menos lançamento não quer dizer falta de imóvel.** Em setembro, uma reportagem com dados da Brain mostrava um estoque de alto padrão e luxo equivalente a 18 meses de vendas, depois de um 2025 recorde em lançamentos e vendas ([Estadão, publicado pela ABECIP](https://abecip.org.br/p/vendas-de-apartamentos-de-luxo-caem-pela-metade-na-cidade-de-sao-paulo-apos-boom-de-2025-estadao)). A mesma reportagem traz duas leituras: a Brain considera o patamar razoável, e dados do Secovi-SP, por tamanho de apartamento, mostram estoque acima da média.
 
-**Mais negócios não quer dizer preço maior.** No mesmo Radar Pilar, o valor médio por transação recuou um pouco, para R$ 5,95 milhões.
+**Mais negócios não quer dizer preço maior.** No Radar Pilar, o valor médio por transação recuou um pouco, para R$ 5,95 milhões. No levantamento da Brain foi o contrário: as vendas caíram junto com os lançamentos, e o preço médio do metro quadrado subiu.
 
 **A cidade não avalia a sua rua.** No terceiro trimestre, o valor movimentado em revendas caiu no Itaim Bibi e subiu no Jardim Paulista.
 
@@ -62,7 +62,7 @@ Esse caminho não combina com dinheiro sem destino nem com orçamento que só fe
 |---|---|---|---|
 | Vender | Corretagem e imposto sobre o ganho | O comprador | Escolher onde colocar o valor |
 | Trocar | Os custos da venda, mais ITBI, escritura e registro | O comprador e o outro vendedor | Conciliar duas datas |
-| Ficar e usar crédito | Juros, IOF, seguros, avaliação e registro | A análise e o cartório | Pagar a parcela até a quitação |
+| Ficar e usar crédito | Juros, IOF, seguros, avaliação e registro, mais condomínio, IPTU e manutenção | A análise e o cartório | Pagar a parcela até a quitação |
 
 Preencha com os seus números e use a mesma data nas três linhas. Uma venda prevista para agosto não resolve uma necessidade de março.
 
