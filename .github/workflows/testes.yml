@@ -13,6 +13,8 @@ jobs:
         run: python3 _blog/build.py && git add -A && git diff --cached --exit-code --stat -- . ':(exclude)sitemap.xml'
       - name: Conteúdo e CSS
         run: python3 _blog/testes/conteudo.py
+      - name: Página Quem somos (texto aprovado e dados da empresa)
+        run: python3 _blog/testes/sobre.py
       - name: Destino dos leads e CSS no navegador
         run: |
           npm install --prefix /tmp/pw --no-save playwright-core@1.56.1

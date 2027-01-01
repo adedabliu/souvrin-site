@@ -38,7 +38,7 @@ for (const [tela, vp] of [['celular', { width: 390, height: 844 }], ['desktop', 
   const r = await nova(vp); await r.page.goto(BASE + REF, { waitUntil: 'load' }); const base = await css(r.page), baseArt = await artigo(r.page)
   ok(base.fontes.includes('Jost') && base.fontes.includes('Manrope'), `${tela}: a referência não carregou as fontes (${base.fontes})`)
   if (OUT) await r.page.screenshot({ path: `${OUT}/referencia-${tela}.png`, fullPage: true }); await r.ctx.close()
-  for (const [nome, url, art] of [['home', '/'], ['construcao', '/construcao/'], ...posts.map((p) => [p.slug, `/conteudo/${p.slug}/`, true])]) {
+  for (const [nome, url, art] of [['home', '/'], ['construcao', '/construcao/'], ['sobre', '/sobre/'], ...posts.map((p) => [p.slug, `/conteudo/${p.slug}/`, true])]) {
     const { ctx, page, erros } = await nova(vp); await page.goto(BASE + url, { waitUntil: 'load' }); const c = await css(page)
     for (const k in base) ok(c[k] === base[k], `${tela} ${nome}: CSS "${k}" difere da referência: ${c[k]} x ${base[k]}`)
     if (art) ok(await artigo(page) === baseArt, `${tela} ${nome}: CSS do artigo difere da referência`)
