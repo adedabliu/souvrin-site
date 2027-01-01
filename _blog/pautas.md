@@ -4,7 +4,8 @@
 
 - 28/12/2026 · artigo · consórcio de imóveis em 2027 projeção ABAC · /conteudo/consorcio-imoveis-2027-abac/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
 - 28/12/2026 · artigo · imóvel com usufruto pode ser garantia · /conteudo/imovel-com-usufruto-pode-ser-garantia/ (texto aprovado por Andrew em 28/12; Duet APROVADO; publicado no mesmo dia)
-- Sem data · artigo · renda de aluguel e dividendos na análise do crédito com garantia: como comprovar
+- Sem data · artigo · vacância do imóvel alugado e reserva para a parcela: quantos meses guardar antes de contratar (desdobramento do artigo de 01/01/2027)
+- Sem data · artigo · pró-labore ou distribuição de lucros: como o sócio organiza a própria renda antes do home equity (desdobramento do artigo de 01/01/2027)
 
 - Sem data · artigo · dinheiro inteligente com estrutura: alavancagem sem euforia (desdobramento do artigo Alfredo/Lásaro/Galleria de 16/12)
 - Sem data · artigo · audiência de empresário e crédito patrimonial: o que muda na captura de demanda em 2027
@@ -17,6 +18,7 @@ Novas pautas seguem o espelho diário da Shield, produzidas à medida que Andrew
 
 ## Publicadas
 
+- 01/01/2027 · artigo · renda de aluguel e dividendos no crédito com garantia de imóvel · /conteudo/renda-aluguel-dividendos-credito-garantia-imovel/ (cauda longa seg/qua/sex; revisão do Claude em conversa nova em 01/01/2027; franquia semana 84% antes, 85% depois)
 - 30/12/2026 · artigo · Registrato consultar CPF · /conteudo/registrato-o-que-tem-no-seu-cpf/ (lote de SEO de 27/12, previsto para 08/01/2027; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #102)
 - 30/12/2026 · artigo · imóvel dado em garantia posso alugar · /conteudo/imovel-dado-em-garantia-morar-alugar-vender/ (lote de SEO de 27/12, previsto para 06/01/2027; tese "patrimônio já construído gera liquidez mantendo posse e uso", com palavra-chave própria para não disputar com a pilar; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #101)
 - 30/12/2026 · artigo · crédito ponte para incorporadora · /conteudo/credito-ponte-para-incorporadora/ (lote de SEO de 27/12, previsto para 04/01/2027; merge do lote ordenado por Andrew em 29/12/2026; veredito do Duet no PR #100)
