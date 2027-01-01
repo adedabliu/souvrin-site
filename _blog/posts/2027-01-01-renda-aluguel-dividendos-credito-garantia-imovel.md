@@ -77,11 +77,9 @@ Proventos oscilam com o resultado das empresas e com o mercado. Por isso, a leit
 
 Imagine uma família com três fontes de renda documentadas. Os valores são fictícios: médias mensais de doze meses, já descontados impostos, taxa de administração e despesas do imóvel. Não representam critério, simulação nem proposta de qualquer instituição.
 
-| Fonte | Média mensal líquida | Leitura prudente |
-|---|---|---|
-| Aluguel de um imóvel | R$ 18.000 | Prever meses de vacância |
-| Dividendos da empresa | R$ 12.000 | Usar a média, sem contar com os picos |
-| Proventos de investimentos | R$ 4.000 | Tratar como complemento, porque oscilam |
+- **Aluguel de um imóvel.** Média mensal líquida: R$ 18.000. Leitura prudente: prever meses de vacância.
+- **Dividendos da empresa.** Média mensal líquida: R$ 12.000. Leitura prudente: usar a média, sem contar com os picos.
+- **Proventos de investimentos.** Média mensal líquida: R$ 4.000. Leitura prudente: tratar como complemento, porque oscilam.
 
 A soma é de R$ 34.000. Se o imóvel ficar vazio e as outras fontes se mantiverem na média, a entrada cai para R$ 16.000, e os custos do imóvel continuam. É nesse segundo cenário que a parcela deve ser testada, depois das despesas da família e com uma reserva fora da operação.
 
