@@ -248,6 +248,20 @@ ORG = {"@type": ["FinancialService", "Organization"], "@id": SITE + "/#org", "na
        "description": "Boutique de crédito patrimonial: crédito com garantia de imóvel (home equity) e crédito para construção, para empresas e famílias."}
 
 
+# Dados da empresa na home (versão enxuta) e em /sobre/ (completa): lote de autoridade de 31/12/2026.
+# Telefone, endereço e LinkedIn ficam de fora até a decisão do Andrew; sem avaliação nem data de fundação.
+# O logo é o ícone: o logo claro em PNG é branco com fundo transparente e some em fundo claro.
+ORG_HOME = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Souvrin",
+            "legalName": "44.313.474 Andrew Gilmar dos Santos Oliveira", "taxID": "44.313.474/0001-69",
+            "url": SITE + "/", "logo": SITE + "/assets/icon-512.png", "email": "contato@souvrin.com.br",
+            "description": "Consultoria e intermediação de crédito: financiamento imobiliário, crédito com garantia de imóvel e crédito para construção. A análise, a aprovação e a liberação são da instituição financeira.",
+            "sameAs": ["https://www.instagram.com/souvrin.co/"]}
+ORG_SOBRE = {**ORG_HOME, "founder": {"@type": "Person", "name": "Andrew Oliveira"},
+             "areaServed": [{"@type": "City", "name": "São Paulo"}, {"@type": "Country", "name": "Brasil"}],
+             "contactPoint": {"@type": "ContactPoint", "contactType": "customer service",
+                              "email": "contato@souvrin.com.br", "availableLanguage": "Portuguese"}}
+
+
 def paginas():
     """Gera as páginas fixas a partir de _blog/paginas/*.html. Devolve as URLs para o sitemap."""
     urls = []
@@ -260,8 +274,9 @@ def paginas():
         h = head(meta['titulo'], meta['descricao'], SITE + u)
         if meta.get('robots'):
             h = h.replace('index, follow, max-image-preview:large', meta['robots'])
-        ld = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebPage", "url": SITE + u, "name": meta['titulo'],
-              "description": meta['descricao'], "inLanguage": "pt-BR", "publisher": {"@id": SITE + "/#org"}}]}
+        org = {'/': ORG_HOME, '/sobre/': ORG_SOBRE}.get(u, ORG)
+        ld = {"@context": "https://schema.org", "@graph": [org, {"@type": "WebPage", "url": SITE + u, "name": meta['titulo'],
+              "description": meta['descricao'], "inLanguage": "pt-BR", "publisher": {"@id": org["@id"]}}]}
         if u not in ('/', '/404.html'):
             ld['@graph'].append({"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
@@ -280,6 +295,8 @@ def paginas():
             antigo = 'atua na originação, consultoria e intermediação'
             assert antigo in page, 'rodapé legal mudou no molde: revise esta troca'
             page = page.replace(antigo, 'atua na consultoria e intermediação')
+        if u == '/sobre/':
+            page = page.replace('<a href="../sobre/">Quem somos</a>', '<a href="../sobre/" class="on" aria-current="page">Quem somos</a>', 1)
         if u == '/404.html':
             # Link do indicador /i/<codigo-opaco>[/he|/sfi|/obra]: o GitHub Pages
             # serve este 404; o script cai na trilha estática /i/ com ?c=.
@@ -291,7 +308,7 @@ def paginas():
                 '   resto continua sendo a página 404 normal. */\n'
                 'const m=location.pathname.match(/^\\/i\\/([A-Za-z0-9_-]{16,})(?:\\/(he|sfi|obra))?\\/?$/);\n'
                 "if(m)location.replace('/i/?c='+encodeURIComponent(m[1])+(m[2]?'&p='+m[2]:''))}</script>", 1)
-            page = page.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/').replace(', assets/', ', /assets/').replace(' 1x, assets/', ' 1x, /assets/').replace('href=""', 'href="/"').replace('href="#', 'href="/#').replace('href="conteudo/', 'href="/conteudo/').replace('href="simulador/', 'href="/simulador/').replace('href="privacidade/', 'href="/privacidade/')
+            page = page.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/').replace(', assets/', ', /assets/').replace(' 1x, assets/', ' 1x, /assets/').replace('href=""', 'href="/"').replace('href="#', 'href="/#').replace('href="conteudo/', 'href="/conteudo/').replace('href="simulador/', 'href="/simulador/').replace('href="privacidade/', 'href="/privacidade/').replace('href="sobre/', 'href="/sobre/')
             (ROOT / '404.html').write_text(page)
             continue
         dest = ROOT / u.strip('/') / 'index.html' if u != '/' else ROOT / 'index.html'
@@ -511,6 +528,7 @@ def build():
         'Os guias abaixo são escritos pela Equipe Souvrin, com data de publicação e de atualização em cada página. '
         'Taxas, prazos e limites citados são referências e dependem da análise de cada instituição.\n\n'
         f'## Páginas\n\n- [Início]({SITE}/): o que a Souvrin faz e como conduz cada operação\n'
+        f'- [Quem somos]({SITE}/sobre/): o papel da Souvrin, como é remunerada, documentos e dados cadastrais\n'
         f'- [Crédito com garantia de imóvel]({SITE}/emprestimo-com-garantia-de-imovel/): guia completo do home equity\n'
         f'- [Crédito com garantia de imóvel em São Paulo]({SITE}/emprestimo-com-garantia-de-imovel-sao-paulo/): cartório, IPTU e avaliação na capital\n'
         f'- [Crédito para construção]({SITE}/construcao/): lote e obra, apoio à produção e o que não entra\n'
